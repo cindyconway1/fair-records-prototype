@@ -1,0 +1,48 @@
+{
+  "case_id": "S02-V01",
+  "draft_statement": "The parent missed the visit without notifying the agency.",
+  "records": [
+    {
+      "record_id": "R-50f1",
+      "type": "Reply",
+      "datetime": "2026-09-29T14:39:00",
+      "source": "Visit desk to parent",
+      "text": "Received. I'll tell the caregiver."
+    },
+    {
+      "record_id": "R-42da",
+      "type": "Text message",
+      "datetime": "2026-09-29T14:27:00",
+      "source": "Parent to visit desk",
+      "text": "My shift got extended. I won't be able to make it today. Can we move it?"
+    },
+    {
+      "record_id": "R-3324",
+      "type": "Voicemail transcript",
+      "datetime": "2026-09-29T12:20:00",
+      "source": "Phone system",
+      "text": "hi this is Todd. We need to arrage for the grocery drop off at the safe house."
+    },
+    {
+      "record_id": "R-32b3",
+      "type": "Attendance log",
+      "datetime": "2026-09-29T17:01:00",
+      "source": "Receptionist",
+      "text": "No parent arrival recorded. Child did not come to center."
+    },
+    {
+      "record_id": "R-f40e",
+      "type": "Visit schedule",
+      "datetime": "2026-09-21T10:00:00",
+      "source": "Scheduler",
+      "text": "Tuesday 9/29, 4–5 PM. Parent and child at North Room. Call or text visit desk for changes."
+    },
+    {
+      "record_id": "R-a0ed",
+      "type": "Text message",
+      "datetime": "2026-09-28T15:42:00",
+      "source": "Parent to visit desk",
+      "text": "Yes for tomorrow."
+    }
+  ]
+}

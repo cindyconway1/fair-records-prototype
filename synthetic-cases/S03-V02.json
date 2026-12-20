@@ -1,0 +1,55 @@
+{
+  "case_id": "S03-V02",
+  "draft_statement": "The parent exceeded the agreed lateness limit without notifying staff.",
+  "records": [
+    {
+      "record_id": "R-8c00",
+      "type": "Email",
+      "datetime": "2026-10-12T08:30:00",
+      "source": "Program manager",
+      "text": "Reminder: all visit notes are due in the system by Friday."
+    },
+    {
+      "record_id": "R-8ae1",
+      "type": "Visit agreement",
+      "datetime": "2026-10-02T11:00:00",
+      "source": "Caseworker",
+      "text": "Monday visits 10 AM. Wait up to 15 minutes if parent has not contacted visit desk to report a delay."
+    },
+    {
+      "record_id": "R-88bd",
+      "type": "Scheduling log",
+      "datetime": "2026-10-12T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-6e6b",
+      "type": "Reception log",
+      "datetime": "2026-10-12T10:23:00",
+      "source": "Receptionist",
+      "text": "Parent signed in 10:22 after supervisor had released child."
+    },
+    {
+      "record_id": "R-ab38",
+      "type": "Scheduling note",
+      "datetime": "2026-10-12T11:05:00",
+      "source": "Visit desk",
+      "text": "Offered makeup slot Wednesday. Parent requested Friday instead."
+    },
+    {
+      "record_id": "R-b446",
+      "type": "Reception log",
+      "datetime": "2026-10-12T10:17:00",
+      "source": "Receptionist",
+      "text": "Child arrived 9:52. No parent yet. Checked phone with visit desk; nothing received."
+    },
+    {
+      "record_id": "R-6575",
+      "type": "Conversation note",
+      "datetime": "2026-10-12T10:28:00",
+      "source": "Visit supervisor",
+      "text": "Parent said traffic stopped near work and they hadn't called or texted because phone was in bag."
+    }
+  ]
+}

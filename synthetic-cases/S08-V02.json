@@ -1,0 +1,62 @@
+{
+  "case_id": "S08-V02",
+  "draft_statement": "The parent cancelled three visits within 90 days.",
+  "records": [
+    {
+      "record_id": "R-329f",
+      "type": "Scheduling log",
+      "datetime": "2026-11-29T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-5c74",
+      "type": "Text exchange",
+      "datetime": "2026-09-08T10:24:00",
+      "source": "Parent and visit desk",
+      "text": "Parent: Training added today. I need to cancel. Desk: Received."
+    },
+    {
+      "record_id": "R-81a7",
+      "type": "Register extract",
+      "datetime": "2026-11-29T17:00:00",
+      "source": "Scheduler",
+      "text": "Reviewed all visits Sep 1-Nov 29. Three cxl: Sep 8, Ocotber 6, Nov 3. Rest completed."
+    },
+    {
+      "record_id": "R-5633",
+      "type": "Phone note",
+      "datetime": "2026-11-03T13:47:00",
+      "source": "Visit desk",
+      "text": "Pt called 1:45 req cxl, work shift confl. Notified CG. (Nov 3)"
+    },
+    {
+      "record_id": "R-e1d6",
+      "type": "Email",
+      "datetime": "2026-10-06T11:15:00",
+      "source": "Parent to visit desk",
+      "text": "I won't be able to make it today, please cancel. Can we try next week instead?"
+    },
+    {
+      "record_id": "R-4880",
+      "type": "Text message",
+      "datetime": "2026-11-29T11:02:00",
+      "source": "Visit desk to family K.",
+      "text": "Confirming Thursday 10 AM. Reply YES to confirm."
+    },
+    {
+      "record_id": "R-0037",
+      "type": "Text message",
+      "datetime": "2026-10-27T09:12:00",
+      "source": "Parent to visit desk",
+      "text": "Running 5 min late today, sorry!"
+    },
+    {
+      "record_id": "R-7645",
+      "type": "Visit agreement",
+      "datetime": "2026-08-20T10:00:00",
+      "source": "Caseworker",
+      "text": "Weekly Tuesday visit at 3 PM; cancellation history review covers Sep 1 through Nov 29."
+    }
+  ]
+}

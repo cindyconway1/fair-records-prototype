@@ -1,0 +1,62 @@
+{
+  "case_id": "S01-V02",
+  "draft_statement": "The parent failed to confirm the visit by the required deadline.",
+  "records": [
+    {
+      "record_id": "R-57a4",
+      "type": "Email",
+      "datetime": "2026-09-17T08:30:00",
+      "source": "Program manager",
+      "text": "Reminder: all visit notes are due in the system by Friday."
+    },
+    {
+      "record_id": "R-b320",
+      "type": "Scheduling entry",
+      "datetime": "2026-09-16T15:20:00",
+      "source": "Visit desk",
+      "text": "No confirmation visible in scheduling system."
+    },
+    {
+      "record_id": "R-db5b",
+      "type": "Attendance note",
+      "datetime": "2026-09-10T16:10:00",
+      "source": "Visit supervisor",
+      "text": "Previous week: visit completed. Parent brought a picture book; good engagement."
+    },
+    {
+      "record_id": "R-dfcf",
+      "type": "Email",
+      "datetime": "2026-09-17T08:15:00",
+      "source": "Caseworker",
+      "text": "I was out yesterday and just saw parent's message. Need to check whether someone at the desk answered their call."
+    },
+    {
+      "record_id": "R-8c02",
+      "type": "Text message",
+      "datetime": "2026-09-16T14:51:00",
+      "source": "Parent to caseworker",
+      "text": "I tried calling the desk twice. Please let them know I'm coming."
+    },
+    {
+      "record_id": "R-721b",
+      "type": "Call log export",
+      "datetime": "2026-09-16T15:04:00",
+      "source": "Phone system",
+      "text": "Inbound desk line 9/16: 13:58 answered (0:42) | 14:22 answered (1:10) | 14:31 -- | 15:00 answered (0:35) | 15:03 missed"
+    },
+    {
+      "record_id": "R-abec",
+      "type": "Scheduling log",
+      "datetime": "2026-09-17T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-b0ef",
+      "type": "Visit agreement",
+      "datetime": "2026-09-03T09:00:00",
+      "source": "Caseworker",
+      "text": "Thursday visits at 3 PM. Confirm by 3 PM Wednesday through visit desk, phone or text."
+    }
+  ]
+}

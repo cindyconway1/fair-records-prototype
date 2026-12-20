@@ -1,0 +1,9 @@
+ID,Situation,Draft statement being reviewed
+S01,Required advance confirmation,Parent didn't call me to confirm the visit by the deadline.
+S02,No-show versus communicated cancellation,The parent no showed-for the second time this month.
+S03,Late arrival,The parent was 15 minutes late and didn't contact this case worker.
+S04,Child transportation failure,The parent was a no-show and the visit was cancelled. No notice by the parent was provided.
+S05,Child refusal to participate,The parent cancelled the visit.
+S06,Emergency cancellation,The parent cancelled the visit. The reason given: mom went into the hospital. The parent did not provide any supporting documentation.
+S07,Parent transportation failure,The parent was absent from the agreed pickup location when the driver arrived.
+S08,Repeated cancellations,The parent cancelled three visits in the last 90 days.

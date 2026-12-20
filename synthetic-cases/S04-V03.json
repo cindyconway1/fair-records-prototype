@@ -1,0 +1,55 @@
+{
+  "case_id": "S04-V03",
+  "draft_statement": "The visit was cancelled because the parent did not attend.",
+  "records": [
+    {
+      "record_id": "R-b609",
+      "type": "Transportation log",
+      "datetime": "2026-10-14T13:26:00",
+      "source": "Transportation provider",
+      "text": "Vehicle breakdown. Dispatch checking whether spare driver can make pickup. Final status not entered."
+    },
+    {
+      "record_id": "R-98f9",
+      "type": "Visitation plan",
+      "datetime": "2026-10-01T10:00:00",
+      "source": "Caseworker",
+      "text": "Supervised visit October 14, 2–3 PM. Agency transports child. Mother travels independently."
+    },
+    {
+      "record_id": "R-3565",
+      "type": "Voicemail transcript",
+      "datetime": "2026-10-14T12:20:00",
+      "source": "Phone system",
+      "text": "hi this is the pharmacy calling about a refill for uh, please call us back. [possible misdial]"
+    },
+    {
+      "record_id": "R-3a58",
+      "type": "Email",
+      "datetime": "2026-10-14T15:14:00",
+      "source": "Visitation supervisor",
+      "text": "Today's visit off. Parent and transport both had issues."
+    },
+    {
+      "record_id": "R-8c77",
+      "type": "Text message",
+      "datetime": "2026-10-14T14:09:00",
+      "source": "Mother to caseworker",
+      "text": "Was told not to leave until they knew if child could come. Do I still need to head over?"
+    },
+    {
+      "record_id": "R-2abf",
+      "type": "Email",
+      "datetime": "2026-10-14T08:30:00",
+      "source": "Program manager",
+      "text": "Reminder: all visit notes are due in the system by Friday."
+    },
+    {
+      "record_id": "R-68c2",
+      "type": "Desk entry",
+      "datetime": "2026-10-14T14:03:00",
+      "source": "Receptionist",
+      "text": "No mother or child at front desk yet. Texted both worker and dispatch."
+    }
+  ]
+}

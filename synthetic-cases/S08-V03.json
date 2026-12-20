@@ -1,0 +1,55 @@
+{
+  "case_id": "S08-V03",
+  "draft_statement": "The parent cancelled three visits within 90 days.",
+  "records": [
+    {
+      "record_id": "R-3378",
+      "type": "Text exchange",
+      "datetime": "2026-09-08T10:24:00",
+      "source": "Parent and visit desk",
+      "text": "Parent: Training at work, please cancel today. Desk: Okay."
+    },
+    {
+      "record_id": "R-f961",
+      "type": "Register extract",
+      "datetime": "2026-11-29T17:00:00",
+      "source": "Scheduler",
+      "text": "All other visits completed. Only Sep 8, Oct 6 and Nov 3 marked cancelled. Nov 3 call notes not copied into new system."
+    },
+    {
+      "record_id": "R-d876",
+      "type": "Email",
+      "datetime": "2026-10-06T11:15:00",
+      "source": "Parent to visit desk",
+      "text": "I have to cancel today's visit. Can we do next week?"
+    },
+    {
+      "record_id": "R-012b",
+      "type": "Desk entry",
+      "datetime": "2026-11-03T13:20:00",
+      "source": "Visit desk",
+      "text": "Cancelled, PS. Initials may mean parent scheduling or provider staffing; older reason dropdown retired."
+    },
+    {
+      "record_id": "R-6962",
+      "type": "Visit agreement",
+      "datetime": "2026-08-20T10:00:00",
+      "source": "Caseworker",
+      "text": "Weekly Tuesday visits 3 PM. Review cancellation history Sep 1–Nov 29."
+    },
+    {
+      "record_id": "R-8cd8",
+      "type": "Scheduling log",
+      "datetime": "2026-11-29T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-6924",
+      "type": "Voicemail transcript",
+      "datetime": "2026-11-29T12:20:00",
+      "source": "Phone system",
+      "text": "hi this is the pharmacy calling about a refill for uh, please call us back. [possible misdial]"
+    }
+  ]
+}

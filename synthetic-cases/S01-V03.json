@@ -1,0 +1,62 @@
+{
+  "case_id": "S01-V03",
+  "draft_statement": "The parent failed to confirm the visit by the required deadline.",
+  "records": [
+    {
+      "record_id": "R-9a37",
+      "type": "Email",
+      "datetime": "2026-09-17T09:04:00",
+      "source": "Scheduler",
+      "text": "Room reassigned before confirmation came in; offered next Thursday."
+    },
+    {
+      "record_id": "R-f7b9",
+      "type": "Mileage log",
+      "datetime": "2026-09-17T17:45:00",
+      "source": "Transportation provider",
+      "text": "Driver 14: 3 trips, 41 mi. Fuel receipt attached."
+    },
+    {
+      "record_id": "R-72dc",
+      "type": "Email",
+      "datetime": "2026-09-17T08:30:00",
+      "source": "Program manager",
+      "text": "Reminder: all visit notes are due in the system by Friday."
+    },
+    {
+      "record_id": "R-6f45",
+      "type": "Voicemail transcript",
+      "datetime": "2026-09-17T12:20:00",
+      "source": "Phone system",
+      "text": "hi this is the pharmacy calling about a refill for uh, please call us back. [possible misdial]"
+    },
+    {
+      "record_id": "R-cc48",
+      "type": "Call log",
+      "datetime": "2026-09-16T12:10:00",
+      "source": "Visit desk",
+      "text": "Left reminder on parent's voicemail. No answer."
+    },
+    {
+      "record_id": "R-cd05",
+      "type": "Visit agreement",
+      "datetime": "2026-09-03T09:00:00",
+      "source": "Caseworker",
+      "text": "Thursday visits at 3 PM. Confirm by 3 PM Wednesday with the visit desk by text or phone."
+    },
+    {
+      "record_id": "R-6dd6",
+      "type": "Scheduling note",
+      "datetime": "2026-09-16T17:40:00",
+      "source": "Visit desk",
+      "text": "First confirmation received at 5:23 PM. Offered to check if the room was still available."
+    },
+    {
+      "record_id": "R-87bb",
+      "type": "Text message",
+      "datetime": "2026-09-16T17:23:00",
+      "source": "Parent to visit desk",
+      "text": "Sorry, just realized I needed to confirm by three. I can still make it tomorrow."
+    }
+  ]
+}

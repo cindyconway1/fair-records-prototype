@@ -1,0 +1,62 @@
+{
+  "case_id": "S05-V01",
+  "draft_statement": "The parent cancelled the visit.",
+  "records": [
+    {
+      "record_id": "R-0496",
+      "type": "Attendance note",
+      "datetime": "2026-10-03T16:10:00",
+      "source": "Visit supervisor",
+      "text": "Previous week: visit completed. Parent brought a picture book; good engagement."
+    },
+    {
+      "record_id": "R-5d08",
+      "type": "Text message",
+      "datetime": "2026-10-10T10:31:00",
+      "source": "Caregiver to visit desk",
+      "text": "Child refuses to go. Trying to talk through it."
+    },
+    {
+      "record_id": "R-e5e3",
+      "type": "Email",
+      "datetime": "2026-10-10T13:20:00",
+      "source": "Caseworker",
+      "text": "Mother says she was waiting on our decision. Supervisor off until Monday; need their phone note."
+    },
+    {
+      "record_id": "R-8fed",
+      "type": "Desk note",
+      "datetime": "2026-10-10T11:05:00",
+      "source": "Receptionist",
+      "text": "Visit cxl'd per sup after call."
+    },
+    {
+      "record_id": "R-c2bf",
+      "type": "Facilities notice",
+      "datetime": "2026-10-10T07:55:00",
+      "source": "Facilities",
+      "text": "Fire drill Thursday 10:15 AM. Visits may pause for 10 minutes."
+    },
+    {
+      "record_id": "R-e413",
+      "type": "Visit schedule",
+      "datetime": "2026-10-05T11:00:00",
+      "source": "Caseworker",
+      "text": "Visit scheduled Saturday Oct 10, 11 AM. Caregiver to bring child."
+    },
+    {
+      "record_id": "R-5e19",
+      "type": "Text message",
+      "datetime": "2026-10-10T10:43:00",
+      "source": "Mother to caseworker",
+      "text": "If they really don't want to come I don't want to make it worse. Can call when you know."
+    },
+    {
+      "record_id": "R-aeda",
+      "type": "Voicemail transcript",
+      "datetime": "2026-10-10T12:20:00",
+      "source": "Phone system",
+      "text": "hi this is the pharmacy calling about a refill for uh, please call us back. [possible misdial]"
+    }
+  ]
+}

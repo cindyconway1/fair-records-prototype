@@ -1,0 +1,55 @@
+{
+  "case_id": "S04-V02",
+  "draft_statement": "The visit was cancelled because the parent did not attend.",
+  "records": [
+    {
+      "record_id": "R-0ec4",
+      "type": "Text exchange",
+      "datetime": "2026-10-14T14:17:00",
+      "source": "Mother and visit desk",
+      "text": "Desk: Child is here, are you close? Mother: No, I'm still at work and won't get there today."
+    },
+    {
+      "record_id": "R-ee20",
+      "type": "Attendance note",
+      "datetime": "2026-10-07T16:10:00",
+      "source": "Visit supervisor",
+      "text": "Previous week: visit completed. Parent brought a picture book; good engagement."
+    },
+    {
+      "record_id": "R-8b02",
+      "type": "Visitation plan",
+      "datetime": "2026-10-01T10:00:00",
+      "source": "Caseworker",
+      "text": "Supervised visit October 14, 2–3 PM. Agency arranges child ride; mother arranges her own. Supervisor can hold room for 20 minutes if either party delayed."
+    },
+    {
+      "record_id": "R-0b1b",
+      "type": "Reception log",
+      "datetime": "2026-10-14T14:11:00",
+      "source": "Receptionist",
+      "text": "Child and backup driver checked in 2:08. Mother not here. Room available."
+    },
+    {
+      "record_id": "R-a6f5",
+      "type": "Supervisor note",
+      "datetime": "2026-10-14T14:30:00",
+      "source": "Visit supervisor",
+      "text": "Child's ride issue resolved, but mother unable to come. Ended wait and sent child back with driver at 2:24."
+    },
+    {
+      "record_id": "R-7d49",
+      "type": "Scheduling log",
+      "datetime": "2026-10-14T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-2e98",
+      "type": "Transportation log",
+      "datetime": "2026-10-14T13:25:00",
+      "source": "Transportation provider",
+      "text": "Van will not start. Backup van dispatched; advised desk child should arrive about 2:10."
+    }
+  ]
+}

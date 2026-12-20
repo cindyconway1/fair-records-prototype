@@ -1,0 +1,48 @@
+{
+  "case_id": "S05-V03",
+  "draft_statement": "The parent cancelled the visit.",
+  "records": [
+    {
+      "record_id": "R-840e",
+      "type": "Visit note",
+      "datetime": "2026-10-10T11:14:00",
+      "source": "Visit supervisor",
+      "text": "Offered brief greeting from doorway and quiet room. Child declined both and became upset. Ended visit attempt; mother remained available."
+    },
+    {
+      "record_id": "R-bc94",
+      "type": "Email",
+      "datetime": "2026-10-10T11:44:00",
+      "source": "Caseworker",
+      "text": "Will discuss a gradual return to visits with caregiver and supervisor."
+    },
+    {
+      "record_id": "R-4b97",
+      "type": "Email",
+      "datetime": "2026-10-10T08:30:00",
+      "source": "Program manager",
+      "text": "Reminder: all visit notes are due in the system by Friday."
+    },
+    {
+      "record_id": "R-ebba",
+      "type": "Text message",
+      "datetime": "2026-10-10T10:24:00",
+      "source": "Caregiver to visit desk",
+      "text": "We're outside with child; they don't want to go in. Giving them a few minutes."
+    },
+    {
+      "record_id": "R-03ab",
+      "type": "Visit schedule",
+      "datetime": "2026-10-05T11:00:00",
+      "source": "Caseworker",
+      "text": "Visit set for Saturday Oct 10, 11 AM. Mother plans to attend. Caregiver to bring child."
+    },
+    {
+      "record_id": "R-edef",
+      "type": "Text message",
+      "datetime": "2026-10-10T10:40:00",
+      "source": "Mother to visit desk",
+      "text": "I'm in the waiting room. I'll wait if they need more time."
+    }
+  ]
+}

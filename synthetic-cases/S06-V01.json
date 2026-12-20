@@ -1,0 +1,55 @@
+{
+  "case_id": "S06-V01",
+  "draft_statement": "The parent provided no documentation of the emergency.",
+  "records": [
+    {
+      "record_id": "R-51a0",
+      "type": "Facilities notice",
+      "datetime": "2026-10-23T07:55:00",
+      "source": "Facilities",
+      "text": "Fire drill Thursday 10:15 AM. Visits may pause for 10 minutes."
+    },
+    {
+      "record_id": "R-2e16",
+      "type": "Text message",
+      "datetime": "2026-10-20T12:01:00",
+      "source": "Visit desk to parent",
+      "text": "Sorry to hear. If it's an emergency you can submit documentation for the supervisor to review."
+    },
+    {
+      "record_id": "R-04a6",
+      "type": "Scheduling log",
+      "datetime": "2026-10-23T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-087e",
+      "type": "Email",
+      "datetime": "",
+      "source": "Parent to visit desk",
+      "text": "Sent from my iPhone (Fri)\n\nIt was an emergency but I didnt get any paperwork and havent sent anything."
+    },
+    {
+      "record_id": "R-821a",
+      "type": "Text message",
+      "datetime": "2026-10-20T11:43:00",
+      "source": "Parent to visit desk",
+      "text": "Something came up at home. Can't make it today."
+    },
+    {
+      "record_id": "R-53ef",
+      "type": "Case review note",
+      "datetime": "2026-10-23T16:30:00",
+      "source": "Caseworker",
+      "text": "As of today's report review, checked inbox, intake register and visit file; no documentation received."
+    },
+    {
+      "record_id": "R-df36",
+      "type": "Visit agreement",
+      "datetime": "2026-10-07T10:00:00",
+      "source": "Caseworker",
+      "text": "Tuesday visits at 2 PM. Documented same-day emergencies can be considered by supervisor for an exception."
+    }
+  ]
+}

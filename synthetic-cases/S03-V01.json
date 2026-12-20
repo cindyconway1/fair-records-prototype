@@ -1,0 +1,55 @@
+{
+  "case_id": "S03-V01",
+  "draft_statement": "The parent exceeded the agreed lateness limit without notifying staff.",
+  "records": [
+    {
+      "record_id": "R-9930",
+      "type": "Scheduling log",
+      "datetime": "2026-10-12T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-0d95",
+      "type": "Voicemail transcript",
+      "datetime": "2026-10-12T12:20:00",
+      "source": "Phone system",
+      "text": "hi this is the pharmacy calling about a refill for uh, please call us back. [possible misdial]"
+    },
+    {
+      "record_id": "R-26fa",
+      "type": "Supervisor note",
+      "datetime": "2026-10-12T12:35:00",
+      "source": "Visit supervisor",
+      "text": "Visit ultimately did not start because room was needed at 11. Need to verify the voicemail."
+    },
+    {
+      "record_id": "R-90bb",
+      "type": "Email",
+      "datetime": "2026-10-12T12:01:00",
+      "source": "Morning clerk",
+      "text": "Fwd: RE: room schedule Monday\n\nSure, I can cover the 2pm.\n\n-----Original Message-----\nFrom: Visit supervisor\nCan someone take the 2pm intake? Also did anyone get a call about the 10am? Parent says they left a vm.\n\n-----Original Message-----\nFrom: Morning clerk\nRoom B projector still broken. Also there was a late msg this morning, maybe for the 10? didnt get a name, sorry. Cleared the box after."
+    },
+    {
+      "record_id": "R-18a1",
+      "type": "Reception log",
+      "datetime": "2026-10-12T10:24:00",
+      "source": "Receptionist",
+      "text": "Parent signed in 10:23."
+    },
+    {
+      "record_id": "R-afd4",
+      "type": "Visit agreement",
+      "datetime": "2026-10-02T11:00:00",
+      "source": "Caseworker",
+      "text": "Monday 10 AM visit. Parent must notify visit desk about delays; unannounced arrivals after 15 minutes may result in cancellation."
+    },
+    {
+      "record_id": "R-9185",
+      "type": "Phone note",
+      "datetime": "2026-10-12T10:30:00",
+      "source": "Visit desk",
+      "text": "Parent says they left voicemail about traffic around 9:50. Shared voicemail shows no new messages, but morning clerk clears messages after reading."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "case_id": "S02-V03",
+  "draft_statement": "The parent missed the visit without notifying the agency.",
+  "records": [
+    {
+      "record_id": "R-1e5d",
+      "type": "Text message",
+      "datetime": "2026-09-28T15:42:00",
+      "source": "Parent to visit desk",
+      "text": "I'll be there."
+    },
+    {
+      "record_id": "R-7a5a",
+      "type": "Equipment sign-out",
+      "datetime": "2026-09-29T13:02:00",
+      "source": "Front desk",
+      "text": "Desk backup cell checked out to J. Ortiz (home visits) 1:00 PM. Return: [blank]"
+    },
+    {
+      "record_id": "R-52c5",
+      "type": "Mileage log",
+      "datetime": "2026-09-29T17:45:00",
+      "source": "Transportation provider",
+      "text": "Driver 14: 3 trips, 41 mi. Fuel receipt attached."
+    },
+    {
+      "record_id": "R-7bcf",
+      "type": "Email",
+      "datetime": "2026-09-29T08:30:00",
+      "source": "Program manager",
+      "text": "Reminder: all visit notes are due in the system by Friday."
+    },
+    {
+      "record_id": "R-7308",
+      "type": "Desk handoff note",
+      "datetime": "2026-09-29T17:42:00",
+      "source": "Receptionist",
+      "text": "No msgs on main line today."
+    },
+    {
+      "record_id": "R-9447",
+      "type": "Visit schedule",
+      "datetime": "2026-09-21T10:00:00",
+      "source": "Scheduler",
+      "text": "Tuesday 9/29, 4–5 PM. Parent and child at North Room. Call or text visit desk for changes."
+    },
+    {
+      "record_id": "R-67cc",
+      "type": "Email",
+      "datetime": "2026-09-29T17:25:00",
+      "source": "Caseworker",
+      "text": "Spoke w/ parent ~5:15. She says she let us know before 4. Following up."
+    },
+    {
+      "record_id": "R-84ff",
+      "type": "Attendance log",
+      "datetime": "2026-09-29T16:20:00",
+      "source": "Receptionist",
+      "text": "Parent not here; child arrived. Visit cancelled at supervisor's direction."
+    }
+  ]
+}

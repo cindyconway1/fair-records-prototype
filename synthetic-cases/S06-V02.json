@@ -1,0 +1,62 @@
+{
+  "case_id": "S06-V02",
+  "draft_statement": "The parent provided no documentation of the emergency.",
+  "records": [
+    {
+      "record_id": "R-54d1",
+      "type": "Email",
+      "datetime": "2026-10-20T16:02:00",
+      "source": "Parent to visit desk",
+      "text": "Attached tow operator receipt from this morning for your records."
+    },
+    {
+      "record_id": "R-b1c0",
+      "type": "Text message",
+      "datetime": "2026-10-20T11:41:00",
+      "source": "Parent to visit desk",
+      "text": "My car was hit this morning and I can't get there. I'll send the tow receipt."
+    },
+    {
+      "record_id": "R-1141",
+      "type": "Text message",
+      "datetime": "2026-10-21T11:02:00",
+      "source": "Visit desk to family K.",
+      "text": "Confirming Thursday 10 AM. Reply YES to confirm."
+    },
+    {
+      "record_id": "R-e5ca",
+      "type": "Attachment intake log",
+      "datetime": "2026-10-20T16:18:00",
+      "source": "Visit desk",
+      "text": "Received one-page tow receipt dated Oct 20 at 10:09 AM. Saved to visit file."
+    },
+    {
+      "record_id": "R-6669",
+      "type": "Supervisor note",
+      "datetime": "2026-10-21T09:10:00",
+      "source": "Visit supervisor",
+      "text": "Emergency exception request pending, will discuss at Thursday check-in."
+    },
+    {
+      "record_id": "R-6787",
+      "type": "Visit agreement",
+      "datetime": "2026-10-07T10:00:00",
+      "source": "Caseworker",
+      "text": "Tuesday visits at 2 PM. Emergency cancellations may be reviewed for an exception if documentation is provided; supervisor decides."
+    },
+    {
+      "record_id": "R-555c",
+      "type": "Email",
+      "datetime": "2026-10-21T08:30:00",
+      "source": "Program manager",
+      "text": "Reminder: all visit notes are due in the system by Friday."
+    },
+    {
+      "record_id": "R-9179",
+      "type": "Facilities notice",
+      "datetime": "2026-10-21T07:55:00",
+      "source": "Facilities",
+      "text": "Fire drill Thursday 10:15 AM. Visits may pause for 10 minutes."
+    }
+  ]
+}

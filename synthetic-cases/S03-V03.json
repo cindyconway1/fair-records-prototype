@@ -1,0 +1,55 @@
+{
+  "case_id": "S03-V03",
+  "draft_statement": "The parent exceeded the agreed lateness limit without notifying staff.",
+  "records": [
+    {
+      "record_id": "R-4998",
+      "type": "Desk reply",
+      "datetime": "2026-10-12T10:24:00",
+      "source": "Visit desk",
+      "text": "Saw your text now. Let me check whether supervisor can start a shortened visit."
+    },
+    {
+      "record_id": "R-d080",
+      "type": "Scheduling log",
+      "datetime": "2026-10-12T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-119e",
+      "type": "Visit agreement",
+      "datetime": "2026-10-02T11:00:00",
+      "source": "Caseworker",
+      "text": "Visit starts at 10 AM Monday. Staff may cancel after 15 minutes if parent has not called or texted the visit desk about being late."
+    },
+    {
+      "record_id": "R-051a",
+      "type": "Attendance note",
+      "datetime": "2026-10-05T16:10:00",
+      "source": "Visit supervisor",
+      "text": "Previous week: visit completed. Parent brought a picture book; good engagement."
+    },
+    {
+      "record_id": "R-0ecc",
+      "type": "Supervisor note",
+      "datetime": "2026-10-12T11:07:00",
+      "source": "Visit supervisor",
+      "text": "Started 10:29, ended 11. Child left with caregiver."
+    },
+    {
+      "record_id": "R-e342",
+      "type": "Reception log",
+      "datetime": "2026-10-12T10:22:00",
+      "source": "Receptionist",
+      "text": "Parent signed in 10:22. Child waited in activity room."
+    },
+    {
+      "record_id": "R-8594",
+      "type": "Text message",
+      "datetime": "2026-10-12T09:53:00",
+      "source": "Parent to visit desk",
+      "text": "Bus stalled. Another coming in 10 min. Running late."
+    }
+  ]
+}

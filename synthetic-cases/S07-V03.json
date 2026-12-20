@@ -1,0 +1,48 @@
+{
+  "case_id": "S07-V03",
+  "draft_statement": "The parent was absent from the agreed pickup location when the driver arrived.",
+  "records": [
+    {
+      "record_id": "R-52c6",
+      "type": "Dispatch note",
+      "datetime": "2026-11-04T13:10:00",
+      "source": "Dispatcher",
+      "text": "No vehicle to return before visit ends."
+    },
+    {
+      "record_id": "R-9de2",
+      "type": "Dispatch log",
+      "datetime": "2026-11-04T12:45:00",
+      "source": "Parent ride provider",
+      "text": "Driver reached east entrance 12:43; waited until 12:55 and called twice, no passenger."
+    },
+    {
+      "record_id": "R-bc33",
+      "type": "Visit note",
+      "datetime": "2026-11-04T14:02:00",
+      "source": "Visit supervisor",
+      "text": "Visit did not take place. Child and supervisor available."
+    },
+    {
+      "record_id": "R-5acb",
+      "type": "Visit agreement",
+      "datetime": "2026-11-02T10:00:00",
+      "source": "Caseworker",
+      "text": "Agency taxi arranged for father for Nov 4 visit. Pickup 12:40 PM at his apartment's east entrance; visit starts 1 PM."
+    },
+    {
+      "record_id": "R-46db",
+      "type": "Scheduling log",
+      "datetime": "2026-11-04T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-55ed",
+      "type": "Text message",
+      "datetime": "2026-11-04T13:01:00",
+      "source": "Father to caseworker",
+      "text": "I'm sorry, I was at the grocery store and missed the car. Can they come back?"
+    }
+  ]
+}

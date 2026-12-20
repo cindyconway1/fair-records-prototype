@@ -1,0 +1,62 @@
+{
+  "case_id": "S01-V01",
+  "draft_statement": "The parent failed to confirm the visit by the required deadline.",
+  "records": [
+    {
+      "record_id": "R-8977",
+      "type": "Visit agreement",
+      "datetime": "2026-09-03T09:00:00",
+      "source": "Caseworker",
+      "text": "Thursday visits at 3 PM. Parent must confirm by 3 PM Wednesday by phone or text to the visit desk."
+    },
+    {
+      "record_id": "R-9daa",
+      "type": "Attendance note",
+      "datetime": "2026-09-10T16:10:00",
+      "source": "Visit supervisor",
+      "text": "Previous week: visit completed. Parent brought a picture book; good engagement."
+    },
+    {
+      "record_id": "R-3522",
+      "type": "Scheduling log",
+      "datetime": "2026-09-17T09:05:00",
+      "source": "Scheduler",
+      "text": "Room B booked for family T. visit 4-5 PM."
+    },
+    {
+      "record_id": "R-9d87",
+      "type": "Text message",
+      "datetime": "2026-09-16T14:42:00",
+      "source": "Parent to visit desk",
+      "text": "yes i can make tmrw at 3. see u then"
+    },
+    {
+      "record_id": "R-7603",
+      "type": "Text message",
+      "datetime": "2026-09-16T15:07:00",
+      "source": "Visit desk to parent",
+      "text": "Thanks, got it. Please check in 10 minutes early."
+    },
+    {
+      "record_id": "R-84c1",
+      "type": "Voicemail transcript",
+      "datetime": "2026-09-17T12:20:00",
+      "source": "Phone system",
+      "text": "hi this is the pharmacy calling about a refill for uh, please call us back. [possible misdial]"
+    },
+    {
+      "record_id": "R-ff52",
+      "type": "Scheduling log",
+      "datetime": "2026-09-17T08:40:00",
+      "source": "Scheduler",
+      "text": "Conf field blank for Thurs 3pm."
+    },
+    {
+      "record_id": "R-bb6f",
+      "type": "Attendance note",
+      "datetime": "2026-09-17T16:05:00",
+      "source": "Visit supervisor",
+      "text": "Visit took place 3–4 PM. Both checked in."
+    }
+  ]
+}
