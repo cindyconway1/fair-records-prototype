@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(../evaluation)",
+      "Read(../evaluation/**)",
+      "Edit(../evaluation)",
+      "Edit(../evaluation/**)",
+      "Read(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation)",
+      "Read(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation/**)",
+      "Edit(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation)",
+      "Edit(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [
+        "../evaluation",
+        "/<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation"
+      ],
+      "denyWrite": [
+        "../evaluation",
+        "/<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation"
+      ]
+    }
+  }
+}

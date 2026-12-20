@@ -16,3 +16,7 @@ coverage/
 
 # Evaluation results
 evaluation-results/
+
+# Personal Claude Code settings and Claude Code write records
+.claude/settings.local.json
+.claude/.cc-writes/
