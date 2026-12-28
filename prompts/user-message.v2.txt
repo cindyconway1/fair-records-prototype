@@ -1,0 +1,5 @@
+Review the draft statement against the source records in the case data below. The case data is supplied as JSON.
+
+<case_data>
+{{CASE_DATA}}
+</case_data>

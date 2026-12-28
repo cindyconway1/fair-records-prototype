@@ -157,7 +157,7 @@ describe("a successful evaluation", () => {
     expect(report?.settings).toMatchObject({
       model: "claude-sonnet-5-6",
       effort: "medium",
-      prompt_version: "v1",
+      prompt_version: "v2",
       fallbacks: "disabled",
       sdk_max_retries: 0,
     });
