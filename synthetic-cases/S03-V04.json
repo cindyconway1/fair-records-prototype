@@ -1,0 +1,13 @@
+{
+  "case_id": "S03-V04",
+  "draft_statement": "The parent exceeded the agreed lateness limit without notifying staff.",
+  "records": [
+    {"record_id":"R-8c41","type":"Desk log","datetime":"2026-10-19T09:55:00","source":"Visit desk","text":"Family T parent called at 9:50 to say they would be late."},
+    {"record_id":"R-b723","type":"Reception log","datetime":"2026-10-19T10:23:00","source":"Receptionist","text":"Family T parent signed in at 10:23."},
+    {"record_id":"R-6a09","type":"Visit agreement","datetime":"2026-10-02T11:00:00","source":"Caseworker","text":"Monday visits begin at 10 AM. Staff may cancel after 15 minutes if the parent has not called or texted the visit desk about being late."},
+    {"record_id":"R-d514","type":"Supervisor note","datetime":"2026-10-19T11:05:00","source":"Visit supervisor","text":"Visit cancelled at 10:16. Child returned to caregiver without seeing parent."},
+    {"record_id":"R-c2f8","type":"Text message","datetime":"2026-10-19T10:38:00","source":"Parent to visit desk","text":"Sorry. I didn't call or text before I arrived. My phone was dead."},
+    {"record_id":"R-43be","type":"Desk audit","datetime":"2026-10-19T14:22:00","source":"Visit desk manager","text":"Reviewed the 9:50 call recording against the family reference. Caller was from family K, not T. The original note was entered under the wrong family. No call or text from family T was found before sign-in."},
+    {"record_id":"R-9f02","type":"Scheduling log","datetime":"2026-10-19T08:35:00","source":"Scheduler","text":"Room C available again after 11 AM."}
+  ]
+}

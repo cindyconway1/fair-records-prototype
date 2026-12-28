@@ -453,9 +453,9 @@ describe("evaluation integrity", () => {
     expect(createAnthropicClient("test").maxRetries).toBe(0);
   });
 
-  it("lists exactly the 18 cases in synthetic-cases/", async () => {
+  it("lists exactly the 21 cases in synthetic-cases/", async () => {
     const files = (await readdir(CASES_DIR)).filter((f) => f.endsWith(".json"));
-    expect(DEVELOPMENT_CASE_IDS).toHaveLength(18);
+    expect(DEVELOPMENT_CASE_IDS).toHaveLength(21);
     expect(files.sort()).toEqual(DEVELOPMENT_CASE_IDS.map((id) => `${id}.json`));
   });
 });
