@@ -11,7 +11,7 @@ export const DEFAULT_EFFORT: Effort = "medium";
 export const MAX_TOKENS = 16_000;
 
 /** Version of the prompt files in prompts/ (system-prompt.<v>.txt, user-message.<v>.txt). */
-export const PROMPT_VERSION = "v1";
+export const PROMPT_VERSION = "v2";
 
 /** Version of the structured response schema in src/schema.ts. Bump when it changes. */
 export const SCHEMA_VERSION = "v1";

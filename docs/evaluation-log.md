@@ -77,7 +77,7 @@ Under these rules, the three missing records were model omissions: two agreement
 - [x] Check all 18 keys against the citation rules and correct them.
 - [x] Decide the cause of finding 3.
 - [x] Decide the cause of finding 4.
-- [ ] Add the material conflict definition and citation rules to a new prompt version (v2).
+- [x] Add the material conflict definition and citation rules to a new prompt version (v2).
 - [x] Add development cases that contain a real material conflict.
 - [x] Decide whether to give the model a review date. Decision: no.
 - [x] Re-check all 21 keys against the final wording of the citation rules.
