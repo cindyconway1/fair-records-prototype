@@ -89,6 +89,22 @@ interface CliOptions {
   effort: Effort;
 }
 
+/** Applies the defaults to --model and --effort and validates them. */
+export function parseModelSettings(values: { model?: string; effort?: string }): {
+  model: string;
+  effort: Effort;
+} {
+  const model = values.model ?? DEFAULT_MODEL;
+  if (model.trim() === "") {
+    throw new ReviewError("usage", "--model must not be empty.");
+  }
+  const effort = values.effort ?? DEFAULT_EFFORT;
+  if (!(EFFORT_LEVELS as readonly string[]).includes(effort)) {
+    throw new ReviewError("usage", `--effort must be one of: ${EFFORT_LEVELS.join(", ")}.`);
+  }
+  return { model, effort: effort as Effort };
+}
+
 export function parseCliArguments(argv: string[]): CliOptions {
   let parsed;
   try {
@@ -105,15 +121,7 @@ export function parseCliArguments(argv: string[]): CliOptions {
   if (parsed.positionals.length !== 1) {
     throw new ReviewError("usage", "Provide exactly one case file.");
   }
-  const model = parsed.values.model ?? DEFAULT_MODEL;
-  if (model.trim() === "") {
-    throw new ReviewError("usage", "--model must not be empty.");
-  }
-  const effort = parsed.values.effort ?? DEFAULT_EFFORT;
-  if (!(EFFORT_LEVELS as readonly string[]).includes(effort)) {
-    throw new ReviewError("usage", `--effort must be one of: ${EFFORT_LEVELS.join(", ")}.`);
-  }
-  return { caseArgument: parsed.positionals[0]!, model, effort: effort as Effort };
+  return { caseArgument: parsed.positionals[0]!, ...parseModelSettings(parsed.values) };
 }
 
 export async function runReview(argv: string[], deps: RunDependencies): Promise<RunOutcome> {

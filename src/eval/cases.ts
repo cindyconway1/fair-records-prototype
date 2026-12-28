@@ -1,0 +1,25 @@
+/**
+ * The development cases, listed explicitly. The harness reads only these case
+ * files and their answer keys, so a reserved case copied into
+ * synthetic-cases/ by mistake stops the evaluation instead of being run.
+ */
+export const DEVELOPMENT_CASE_IDS: readonly string[] = [
+  "S01-V01",
+  "S01-V02",
+  "S01-V03",
+  "S02-V01",
+  "S02-V03",
+  "S03-V01",
+  "S03-V02",
+  "S03-V03",
+  "S04-V02",
+  "S04-V03",
+  "S05-V01",
+  "S05-V03",
+  "S06-V01",
+  "S06-V02",
+  "S07-V02",
+  "S07-V03",
+  "S08-V02",
+  "S08-V03",
+];
