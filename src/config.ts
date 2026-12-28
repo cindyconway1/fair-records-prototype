@@ -10,8 +10,8 @@ export const DEFAULT_EFFORT: Effort = "medium";
 /** Non-streaming request; leaves room for adaptive thinking plus the JSON reply. */
 export const MAX_TOKENS = 16_000;
 
-/** Version of the prompt files in prompts/ (system-prompt.<v>.txt, user-message.<v>.txt). */
-export const PROMPT_VERSION = "v2";
+/** Default version of the prompt files in prompts/ (system-prompt.<v>.txt, user-message.<v>.txt); --prompt overrides it. */
+export const DEFAULT_PROMPT_VERSION = "v2";
 
 /** Version of the structured response schema in src/schema.ts. Bump when it changes. */
 export const SCHEMA_VERSION = "v1";

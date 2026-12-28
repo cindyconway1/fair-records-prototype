@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PROMPTS_DIR } from "../src/config.js";
 import { EXIT_CODES } from "../src/errors.js";
 import type { MessagesClient } from "../src/model.js";
+import { loadPrompts } from "../src/prompt.js";
 import { parseCliArguments, type RunDependencies, runReview } from "../src/run.js";
 import { assessment, fakeClient, message } from "./helpers.js";
 
@@ -105,6 +106,21 @@ describe("runReview", () => {
     );
     expect(outcome.record.settings).toMatchObject({ model: "claude-opus-5-6", effort: "high" });
     expect(requests[0]).toMatchObject({ model: "claude-opus-5-6", output_config: { effort: "high" } });
+  });
+
+  it("uses the prompt version given on the command line", async () => {
+    const { client, requests } = fakeClient(message());
+    const outcome = await runReview([caseFile, "--prompt", "v1"], deps(client).dependencies);
+    const v1 = await loadPrompts(PROMPTS_DIR, "v1");
+    expect(outcome.record.settings).toMatchObject({ prompt_version: "v1", prompt_sha256: v1.sha256 });
+    expect(requests[0]?.system).toBe(v1.system);
+  });
+
+  it("makes no request when the prompt version does not exist", async () => {
+    const { client, requests } = fakeClient(message());
+    const outcome = await runReview([caseFile, "--prompt", "v999"], deps(client).dependencies);
+    expect(outcome.exitCode).toBe(EXIT_CODES.configuration);
+    expect(requests).toHaveLength(0);
   });
 
   it("sets review_rules_triggered and human_action_required from the deterministic rules", async () => {
@@ -209,7 +225,7 @@ describe("runReview with bad arguments", () => {
     const outcome = await runReview([caseFile, "--effort", "extreme"], deps(client).dependencies);
     expect(outcome.exitCode).toBe(EXIT_CODES.usage);
     expect(outcome.record.input.cli_arguments).toEqual([caseFile, "--effort", "extreme"]);
-    expect(outcome.record.settings).toMatchObject({ model: null, effort: null });
+    expect(outcome.record.settings).toMatchObject({ model: null, effort: null, prompt_version: null });
     expect(outcome.record.human_action_required).toBe(true);
     expect(requests).toHaveLength(0);
   });
@@ -221,6 +237,7 @@ describe("parseCliArguments", () => {
       caseArgument: "case.json",
       model: "claude-sonnet-5-6",
       effort: "medium",
+      promptVersion: "v2",
     });
   });
 
@@ -229,6 +246,8 @@ describe("parseCliArguments", () => {
     [["a.json", "b.json"]],
     [["a.json", "--effort", "extreme"]],
     [["a.json", "--model", ""]],
+    [["a.json", "--prompt", ""]],
+    [["a.json", "--prompt", "../v1"]],
     [["a.json", "--unknown"]],
   ])("rejects bad arguments: %j", (argv) => {
     expect(() => parseCliArguments(argv)).toThrow(expect.objectContaining({ kind: "usage" }));
