@@ -15,7 +15,7 @@ A potential AI-assisted workflow would review the available source records befor
 These are initial targets to validate with the client before testing begins. Across a 24-case synthetic evaluation, the prototype should:
 
 - Produce zero false confirmations of a parent no-show.
-- Correctly classify at least 20 of 24 cases as supported, contradicted, or inconclusive.
+- Correctly classify at least 20 of 24 cases as supported, contradicted, or inconclusive. (Three development cases were added after the first evaluation run, for 27 in total. The original target is kept here as written.)
 - Flag at least 90% of cases containing a material conflict.
 - Support at least 95% of cited findings with the correct source passage.
 - Escalate every case intentionally designed with insufficient evidence.
