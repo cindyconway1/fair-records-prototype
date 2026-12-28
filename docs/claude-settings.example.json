@@ -9,7 +9,9 @@
       "Read(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation)",
       "Read(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation/**)",
       "Edit(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation)",
-      "Edit(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation/**)"
+      "Edit(//<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation/**)",
+      "Read(./evaluation-results/**)",
+      "Edit(./evaluation-results/**)"
     ]
   },
   "sandbox": {
@@ -19,7 +21,8 @@
     "filesystem": {
       "denyRead": [
         "../evaluation",
-        "/<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation"
+        "/<ABSOLUTE_PATH_TO_PARENT_DIR>/evaluation",
+        "./evaluation-results"
       ],
       "denyWrite": [
         "../evaluation",
