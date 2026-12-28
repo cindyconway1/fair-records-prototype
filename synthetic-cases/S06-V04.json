@@ -1,0 +1,13 @@
+{
+  "case_id": "S06-V04",
+  "draft_statement": "The parent did not provide documentation of the emergency by the agreed deadline.",
+  "records": [
+    {"record_id":"R-7a36","type":"Caseworker note","datetime":"2026-11-05T16:35:00","source":"Caseworker","text":"Family M: no emergency documentation received by today's noon deadline."},
+    {"record_id":"R-1d92","type":"Text message","datetime":"2026-11-03T08:12:00","source":"Parent to visit desk","text":"At urgent care this morning. Can't make the 10 AM visit. Can I bring a note tomorrow?"},
+    {"record_id":"R-e842","type":"Desk reply","datetime":"2026-11-03T08:25:00","source":"Visit desk","text":"Please submit the urgent care attendance note by noon Thursday, Nov 5, for review."},
+    {"record_id":"R-5c10","type":"Intake receipt","datetime":"2026-11-05T10:48:00","source":"Agency reception","text":"Family M: urgent care attendance note received in person. Receipt 1842. Copy placed in the emergency documentation tray."},
+    {"record_id":"R-2b64","type":"Document register","datetime":"2026-11-05T11:20:00","source":"Records coordinator","text":"Receipt 1842 matched to Family M. Reviewed attendance note dated Nov 3; scanned into case record. Legible date and provider signature."},
+    {"record_id":"R-f903","type":"Attendance log","datetime":"2026-11-03T10:15:00","source":"Visit supervisor","text":"10 AM visit cancelled following parent's message. No visit took place."},
+    {"record_id":"R-4e81","type":"Scheduling log","datetime":"2026-11-05T13:20:00","source":"Scheduler","text":"Family M next Tuesday booking unchanged."}
+  ]
+}

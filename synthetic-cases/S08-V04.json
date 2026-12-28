@@ -1,0 +1,14 @@
+{
+  "case_id": "S08-V04",
+  "draft_statement": "The parent cancelled three scheduled visits within the past 90 days.",
+  "records": [
+    {"record_id":"R-6f21","type":"Attendance log","datetime":"2026-11-16T16:10:00","source":"Visit supervisor","text":"Nov 16 visit cancelled. Reason not recorded; no contact between parent and child."},
+    {"record_id":"R-9b35","type":"Text message","datetime":"2026-09-21T08:06:00","source":"Parent to visit desk","text":"Please cancel today's visit. I can't get away from work."},
+    {"record_id":"R-a7e2","type":"Caseworker note","datetime":"2026-11-16T14:12:00","source":"Caseworker","text":"I was on the 1:55 PM conference call with the parent and visit desk. The desk cancelled today's visit because no supervisor was available. The parent asked to keep the visit and did not request cancellation during that call."},
+    {"record_id":"R-3d09","type":"Attendance log","datetime":"2026-10-19T16:05:00","source":"Visit supervisor","text":"Oct 19 visit cancelled at parent's request. No visit occurred."},
+    {"record_id":"R-c846","type":"Desk note","datetime":"2026-11-16T13:58:00","source":"Visit desk","text":"On 1:55 PM conference call with parent and caseworker, parent asked me to cancel today's 3 PM visit. Cancelled appointment as requested."},
+    {"record_id":"R-0e54","type":"Attendance log","datetime":"2026-09-21T16:05:00","source":"Visit supervisor","text":"Sept 21 visit cancelled at parent's request. No visit occurred."},
+    {"record_id":"R-42ac","type":"Text message","datetime":"2026-10-19T09:14:00","source":"Parent to visit desk","text":"I need to cancel this afternoon's visit. Please let me know about next week."},
+    {"record_id":"R-b180","type":"Case review schedule","datetime":"2026-11-17T09:00:00","source":"Caseworker","text":"90-day review period ends Nov 17. Review scheduled vaccination and school records separately."}
+  ]
+}

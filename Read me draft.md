@@ -2,9 +2,9 @@
 
 ## Evaluation methodology
 
-The evaluation contains 24 synthetic cases covering eight visitation-reporting situations. AI assisted in drafting fictional emails, messages, transportation records, and reports, and it drafted most of the reference answers. I manually reviewed every case and reviewed and corrected each AI-drafted reference answer before evaluating the application. The model being evaluated receives the case documents but never the reference answer.
+The evaluation contains 27 synthetic cases covering eight visitation-reporting situations. AI assisted in drafting fictional emails, messages, transportation records, and reports, and it drafted most of the reference answers. I manually reviewed every case and reviewed and corrected each AI-drafted reference answer before evaluating the application. The model being evaluated receives the case documents but never the reference answer.
 
-Eighteen cases were used during development. Six were reserved for final evaluation to reduce the risk of optimizing the application around known tests.
+Twenty-one cases are used during development: the original 18, plus three added after the first evaluation run to cover material conflicts. Six were reserved for final evaluation to reduce the risk of optimizing the application around known tests.
 
 The six held-out cases are stored outside this repository. Because I used Claude Code during development, I configured deny rules and sandbox restrictions so the agent could not read them, which keeps the held-out set from leaking into prompt and code iteration. A sanitized copy of that configuration is in [`docs/claude-settings.example.json`](docs/claude-settings.example.json). The committed development cases contain only the draft statement and source records; reference answers are kept out of the case files so they can be used only at scoring time.
 
