@@ -12,6 +12,7 @@ import {
   type EvaluatedCase,
   type FailureCategory,
   failureCategory,
+  type MeasuredCaseList,
   type Ratio,
   runCost,
   scoreCase,
@@ -49,6 +50,14 @@ export interface EvaluationReport {
   evaluation: EvaluationInfo;
   /** Settings recorded by the runs: prompt version and hash, schema version, retries, fallbacks. */
   settings: RunRecord["settings"] | null;
+  /** Set when an API error that would affect every case ended the evaluation. */
+  stopped_early: {
+    case_id: string;
+    status: number;
+    reason: string;
+    /** Never sent, so they are in no count or denominator. */
+    not_attempted: string[];
+  } | null;
   /** Cases answered by a different model than the one requested. */
   model_mismatches: { case_id: string; model_responded: string }[];
   pricing: { source: string; as_of: string };
@@ -84,12 +93,17 @@ function buildCaseReport({ case_id, key, run }: EvaluatedCase): CaseReport {
   };
 }
 
-export function buildReport(cases: readonly EvaluatedCase[], info: EvaluationInfo): EvaluationReport {
+export function buildReport(
+  cases: readonly EvaluatedCase[],
+  stoppedEarly: EvaluationReport["stopped_early"],
+  info: EvaluationInfo,
+): EvaluationReport {
   // Prefer a run that got as far as loading the prompts, so the hash is present.
   const settingsRun = cases.find((c) => c.run.settings.prompt_sha256 !== null) ?? cases[0];
   return {
     evaluation: info,
     settings: settingsRun?.run.settings ?? null,
+    stopped_early: stoppedEarly,
     model_mismatches: cases.flatMap(({ case_id, run }) =>
       run.api && run.api.model_responded !== info.model
         ? [{ case_id, model_responded: run.api.model_responded }]
@@ -105,8 +119,12 @@ export function formatRatio({ count, total, rate }: Ratio): string {
   return `${count}/${total} (${rate === null ? "n/a" : `${(rate * 100).toFixed(1)}%`})`;
 }
 
-function formatList(list: CaseList): string {
-  return formatRatio(list) + (list.count > 0 ? `: ${list.case_ids.join(", ")}` : "");
+function formatList(list: CaseList | MeasuredCaseList): string {
+  const cases = list.count > 0 ? `: ${list.case_ids.join(", ")}` : "";
+  const failed = "not_measured" in list ? list.not_measured : [];
+  const notMeasured =
+    failed.length > 0 ? `; ${failed.length} not measured (run failed): ${failed.join(", ")}` : "";
+  return formatRatio(list) + cases + notMeasured;
 }
 
 function formatSeconds(ms: number | null): string {
@@ -138,7 +156,7 @@ const ACCURACY_ROWS: readonly [string, (metrics: AccuracyMetrics) => Ratio][] = 
   ["Contradicting citation recall", (m) => m.contradicting_citations.recall],
 ];
 
-const CASE_LISTS: readonly [string, (metrics: AggregateMetrics) => CaseList][] = [
+const CASE_LISTS: readonly [string, (metrics: AggregateMetrics) => CaseList | MeasuredCaseList][] = [
   ["MISSED ESCALATIONS", (m) => m.missed_escalations],
   ["False confirmations", (m) => m.false_confirmations],
   ["Missed conflicts", (m) => m.missed_conflicts],
@@ -149,6 +167,16 @@ const CASE_LISTS: readonly [string, (metrics: AggregateMetrics) => CaseList][] =
 function warnings(report: EvaluationReport): string[] {
   const lines: string[] = [];
   const { runs } = report.metrics;
+  const stopped = report.stopped_early;
+  if (stopped) {
+    lines.push(
+      `STOPPED EARLY at ${stopped.case_id}: ${stopped.reason} (HTTP ${stopped.status}) would affect every case. ` +
+        `Check the API key, billing, permissions and model ID. Not attempted: ${stopped.not_attempted.join(", ") || "none"}`,
+    );
+  }
+  if (runs.completed === 0) {
+    lines.push("NO RUN COMPLETED, so these figures say nothing about the model. See the failures.");
+  }
   if (runs.unscored.length > 0) {
     lines.push(
       `${runs.unscored.length} case(s) NOT SCORED because the answer key is missing or invalid: ${runs.unscored.join(", ")}`,
@@ -279,6 +307,8 @@ export function renderMarkdown(report: EvaluationReport): string {
     "",
     ...warningLines.flatMap((line) => [`**Warning:** ${inline(line)}`, ""]),
     "## Errors that matter most",
+    "",
+    "False confirmations, missed conflicts and unnecessary escalations are counted over completed runs only. Cases whose run failed are listed as not measured.",
     "",
     ...table(["Measure", "Cases"], CASE_LISTS.map(([label, get]) => [label, formatList(get(metrics))])),
     "## Accuracy",

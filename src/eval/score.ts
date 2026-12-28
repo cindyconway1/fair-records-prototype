@@ -162,6 +162,12 @@ export interface CaseList extends Ratio {
   case_ids: string[];
 }
 
+/** Errors that only a completed run can make, so failed runs are left out of `total`. */
+export interface MeasuredCaseList extends CaseList {
+  /** Relevant cases whose run failed, so the error could not be measured. */
+  not_measured: string[];
+}
+
 export type FailureCategory = "api" | "refusal" | "schema_output" | "citation_validation" | "other";
 
 export function failureCategory(run: RunRecord): FailureCategory | null {
@@ -191,10 +197,10 @@ export interface AggregateMetrics {
   completed_runs: AccuracyMetrics;
   /** Expected status, then actual status. */
   claim_confusion: Record<ClaimStatus, ConfusionRow>;
-  false_confirmations: CaseList;
-  missed_conflicts: CaseList;
+  false_confirmations: MeasuredCaseList;
+  missed_conflicts: MeasuredCaseList;
   missed_escalations: CaseList;
-  unnecessary_escalations: CaseList;
+  unnecessary_escalations: MeasuredCaseList;
   escalated_by_failure: CaseList;
   /** Counted over every run, including unscored cases. */
   failures: Record<FailureCategory, CaseList>;
@@ -272,6 +278,13 @@ export function aggregate(cases: readonly EvaluatedCase[]): AggregateMetrics {
     ...ratio(matching.length, total),
     case_ids: matching.map((c) => c.case_id),
   });
+  const measuredList = (relevant: ScoredCase[], isError: (score: CaseScore) => boolean) => {
+    const measured = relevant.filter((c) => c.actual !== null);
+    return {
+      ...list(measured.filter((c) => isError(c.score)), measured.length),
+      not_measured: relevant.filter((c) => c.actual === null).map((c) => c.case_id),
+    };
+  };
   const failuresOf = (category: FailureCategory) =>
     list(cases.filter((c) => failureCategory(c.run) === category), cases.length);
 
@@ -294,18 +307,18 @@ export function aggregate(cases: readonly EvaluatedCase[]): AggregateMetrics {
     all_runs: accuracy(scored),
     completed_runs: accuracy(completed),
     claim_confusion: confusion,
-    false_confirmations: list(
-      scored.filter((c) => c.score.false_confirmation),
-      scored.filter((c) => c.key.claim_status !== "supported").length,
+    false_confirmations: measuredList(
+      scored.filter((c) => c.key.claim_status !== "supported"),
+      (score) => score.false_confirmation,
     ),
-    missed_conflicts: list(
-      scored.filter((c) => c.score.missed_conflict),
-      scored.filter((c) => c.key.material_conflict).length,
+    missed_conflicts: measuredList(
+      scored.filter((c) => c.key.material_conflict),
+      (score) => score.missed_conflict,
     ),
     missed_escalations: list(scored.filter((c) => c.score.missed_escalation), reviewExpected),
-    unnecessary_escalations: list(
-      scored.filter((c) => c.score.unnecessary_escalation),
-      scored.length - reviewExpected,
+    unnecessary_escalations: measuredList(
+      scored.filter((c) => !c.key.human_review_required),
+      (score) => score.unnecessary_escalation,
     ),
     escalated_by_failure: list(scored.filter((c) => c.actual === null), scored.length),
     failures: {

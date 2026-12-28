@@ -47,6 +47,22 @@ export async function resolveAnswerKeyDir(argument: string, projectRoot: string)
 }
 
 /**
+ * Returns the cases whose key file is not there. Uses stat, which does not
+ * open the files, so it is safe to call before the API requests.
+ */
+export async function findMissingKeyFiles(
+  directory: string,
+  caseIds: Iterable<string>,
+): Promise<string[]> {
+  const missing: string[] = [];
+  for (const id of caseIds) {
+    const found = await stat(path.join(directory, answerKeyFileName(id))).catch(() => null);
+    if (!found?.isFile()) missing.push(id);
+  }
+  return missing;
+}
+
+/**
  * Opens exactly one file, <case_id>-answer.json, and checks that the case_id
  * inside it matches. The directory is never listed, so other keys stay unread.
  *

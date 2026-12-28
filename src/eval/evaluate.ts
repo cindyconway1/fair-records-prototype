@@ -6,7 +6,13 @@ import { type Case, loadCase, resolveCasePath } from "../case.js";
 import { DEFAULT_EFFORT, DEFAULT_MODEL, EFFORT_LEVELS, type Effort } from "../config.js";
 import { EXIT_CODES, ReviewError } from "../errors.js";
 import { parseModelSettings, type RunDependencies, type RunRecord, runReview } from "../run.js";
-import { answerKeyFileName, type KeyResult, loadAnswerKey, resolveAnswerKeyDir } from "./answer-key.js";
+import {
+  answerKeyFileName,
+  findMissingKeyFiles,
+  type KeyResult,
+  loadAnswerKey,
+  resolveAnswerKeyDir,
+} from "./answer-key.js";
 import { DEVELOPMENT_CASE_IDS } from "./cases.js";
 import { buildReport, type EvaluationReport, formatSummary, renderMarkdown } from "./report.js";
 import type { EvaluatedCase } from "./score.js";
@@ -64,15 +70,17 @@ export function parseEvaluateArguments(argv: string[]): EvaluateOptions {
   return { answerKeys, ...parseModelSettings(values), checkKeys: values["check-keys"] ?? false };
 }
 
+type LoadedCase = { case: Case; problem: null } | { case: null; problem: string };
+
 /**
  * Checks that the case directory holds exactly the expected cases, and loads
- * each one. A case that cannot be loaded maps to null: it still runs, so that
- * its failure is recorded like any other.
+ * each one. A case that cannot be loaded keeps its problem, so the user is
+ * told before any request. It still runs, so its failure is also recorded.
  */
 async function loadExpectedCases(
   casesDir: string,
   caseIds: readonly string[],
-): Promise<Map<string, Case | null>> {
+): Promise<Map<string, LoadedCase>> {
   const names = await readdir(casesDir).catch(() => {
     throw new ReviewError("configuration", "The synthetic-cases/ directory was not found.");
   });
@@ -89,13 +97,19 @@ async function loadExpectedCases(
     );
   }
 
-  const cases = new Map<string, Case | null>();
+  const cases = new Map<string, LoadedCase>();
   for (const id of caseIds) {
     // resolveCasePath refuses a symbolic link that leads outside the directory.
     const loaded = await resolveCasePath(path.join(casesDir, `${id}.json`), casesDir)
       .then(loadCase)
-      .catch(() => null);
-    if (loaded && loaded.case_id !== id) {
+      .then(
+        (value): LoadedCase => ({ case: value, problem: null }),
+        (error: unknown): LoadedCase => ({
+          case: null,
+          problem: error instanceof ReviewError ? error.message : "The case file could not be read.",
+        }),
+      );
+    if (loaded.case && loaded.case.case_id !== id) {
       throw new ReviewError("configuration", `The case_id inside ${id}.json does not match its file name.`);
     }
     cases.set(id, loaded);
@@ -105,33 +119,65 @@ async function loadExpectedCases(
 
 async function loadKeys(
   directory: string,
-  cases: ReadonlyMap<string, Case | null>,
+  cases: ReadonlyMap<string, LoadedCase>,
 ): Promise<Map<string, KeyResult>> {
   const keys = new Map<string, KeyResult>();
   for (const [id, loaded] of cases) {
-    const recordIds = loaded && new Set(loaded.records.map((record) => record.record_id));
+    const recordIds = loaded.case && new Set(loaded.case.records.map((record) => record.record_id));
     keys.set(id, await loadAnswerKey(directory, id, recordIds));
   }
   return keys;
 }
 
-/** Prints which keys are usable, never what they say. */
-function reportKeyCheck(keys: ReadonlyMap<string, KeyResult>, log: (line: string) => void): number {
+function brokenCaseLines(cases: ReadonlyMap<string, LoadedCase>): string[] {
+  return [...cases].flatMap(([id, { problem }]) =>
+    problem === null ? [] : [`${id}  CASE FILE PROBLEM: ${problem}`],
+  );
+}
+
+/** Prints which keys and case files are usable, never what the keys say. */
+function reportKeyCheck(
+  keys: ReadonlyMap<string, KeyResult>,
+  cases: ReadonlyMap<string, LoadedCase>,
+  log: (line: string) => void,
+): number {
   let unusable = 0;
   for (const [id, key] of keys) {
     if (key.status === "valid") {
-      log(`${id}  valid`);
+      const unchecked = cases.get(id)?.case === null;
+      log(`${id}  valid${unchecked ? " (cited record IDs could not be checked)" : ""}`);
     } else {
       unusable += 1;
       log(`${id}  ${key.status.toUpperCase()}: ${key.reason}`);
     }
   }
   log(`\n${keys.size - unusable}/${keys.size} answer keys (${answerKeyFileName("<case_id>")}) are valid.`);
-  return unusable === 0 ? 0 : EXIT_CODES.input;
+  const broken = brokenCaseLines(cases);
+  if (broken.length > 0) log(`\n${broken.join("\n")}`);
+  return unusable === 0 && broken.length === 0 ? 0 : EXIT_CODES.input;
 }
 
 /**
- * Runs every case, then scores the runs.
+ * API errors that every later request would hit too: bad API key (401),
+ * billing (402), no permission (403) and unknown model (404).
+ */
+const FATAL_API_STATUSES: readonly unknown[] = [401, 402, 403, 404];
+
+/** Other failures, such as an overloaded API or a refusal, may affect only one case. */
+function isFatalForAllCases({ error }: RunRecord): boolean {
+  return error?.kind === "api" && FATAL_API_STATUSES.includes(error.details.status);
+}
+
+/** Some failed runs are a valid result. Stopping early, no completed runs, or unscored cases are a problem. */
+function evaluationExitCode({ stopped_early, metrics: { runs, failures } }: EvaluationReport): number {
+  if (stopped_early) return EXIT_CODES.api;
+  if (runs.completed === 0) return failures.api.count > 0 ? EXIT_CODES.api : EXIT_CODES.internal;
+  return runs.unscored.length > 0 ? EXIT_CODES.input : 0;
+}
+
+/**
+ * Runs every case, then scores the runs. It stops early only on an API error
+ * that every remaining case would hit too.
  *
  * The answer keys are opened only after the last API request has finished,
  * and runReview is given only a case path and model settings, so no answer
@@ -147,18 +193,36 @@ export async function runEvaluation(
 
   let options: EvaluateOptions;
   let keyDir: string;
-  let cases: Map<string, Case | null>;
+  let cases: Map<string, LoadedCase>;
   let reportDir: string;
   const startedAt = now();
   try {
     options = parseEvaluateArguments(argv);
     keyDir = await resolveAnswerKeyDir(options.answerKeys, deps.projectRoot);
     cases = await loadExpectedCases(deps.casesDir, deps.caseIds ?? DEVELOPMENT_CASE_IDS);
-    if (options.checkKeys) return stopped(reportKeyCheck(await loadKeys(keyDir, cases), log));
+    if (options.checkKeys) {
+      return stopped(reportKeyCheck(await loadKeys(keyDir, cases), cases, log));
+    }
 
     if (!deps.env.ANTHROPIC_API_KEY?.trim()) {
       throw new ReviewError("configuration", "ANTHROPIC_API_KEY is not set.");
     }
+    // Checked before the first request, so a wrong folder costs nothing.
+    const missingKeys = await findMissingKeyFiles(keyDir, cases.keys());
+    if (missingKeys.length === cases.size) {
+      throw new ReviewError(
+        "input",
+        "None of the expected answer keys are in the --answer-keys directory. " +
+          `It must directly contain files named ${answerKeyFileName("<case_id>")}.`,
+      );
+    }
+    if (missingKeys.length > 0) {
+      log(`WARNING: no answer key for ${missingKeys.join(", ")}. These cases will run but not be scored.`);
+    }
+    for (const line of brokenCaseLines(cases)) {
+      log(`WARNING: ${line} This run will fail and count as incorrect.`);
+    }
+
     // Created before the first request, so an unwritable folder costs nothing.
     reportDir = path.join(
       deps.resultsDir,
@@ -177,6 +241,7 @@ export async function runEvaluation(
 
   const runs = new Map<string, RunRecord>();
   const unsavedRuns: string[] = [];
+  let stoppedEarly: EvaluationReport["stopped_early"] = null;
   for (const id of cases.keys()) {
     const casePath = path.join(deps.casesDir, `${id}.json`);
     const reviewArgs = [casePath, `--model=${options.model}`, `--effort=${options.effort}`];
@@ -186,15 +251,24 @@ export async function runEvaluation(
     const status = outcome.record.error ? `FAILED (${outcome.record.error.kind})` : "completed";
     const seconds = (outcome.record.total_duration_ms / 1000).toFixed(1);
     log(`[${runs.size}/${cases.size}] ${id}  ${status}  ${seconds}s`);
+    if (isFatalForAllCases(outcome.record)) {
+      stoppedEarly = {
+        case_id: id,
+        status: Number(outcome.record.error?.details.status),
+        reason: String(outcome.record.error?.details.error_class ?? "API error"),
+        not_attempted: [...cases.keys()].filter((other) => !runs.has(other)),
+      };
+      break;
+    }
   }
 
-  const keys = await loadKeys(keyDir, cases);
+  const keys = await loadKeys(keyDir, new Map([...cases].filter(([id]) => runs.has(id))));
   const evaluated: EvaluatedCase[] = [...runs].map(([id, run]) => ({
     case_id: id,
     key: keys.get(id)!,
     run,
   }));
-  const report = buildReport(evaluated, {
+  const report = buildReport(evaluated, stoppedEarly, {
     evaluation_id: randomUUID(),
     started_at: startedAt.toISOString(),
     finished_at: now().toISOString(),
@@ -216,7 +290,5 @@ export async function runEvaluation(
   }
   log(`\nReport saved: ${path.join(reportDir, "report.md")}`);
 
-  // Failed runs are results, not harness errors. Unscored cases are not.
-  const exitCode = report.metrics.runs.unscored.length > 0 ? EXIT_CODES.input : 0;
-  return { exitCode, report, reportDir };
+  return { exitCode: evaluationExitCode(report), report, reportDir };
 }

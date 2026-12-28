@@ -131,10 +131,10 @@ async function evaluate(
   return { ...outcome, requests, output: lines.join("\n") };
 }
 
-const apiError = () =>
+const apiError = (status = 529, type = "overloaded_error") =>
   Anthropic.APIError.generate(
-    529,
-    { type: "error", error: { type: "overloaded_error", message: "Overloaded" } },
+    status,
+    { type: "error", error: { type, message: "Test error" } },
     undefined,
     new Headers(),
   );
@@ -239,8 +239,9 @@ describe("failed runs", () => {
   it("records a refusal and an unreadable case file", async () => {
     for (const id of IDS) await writeKey(id);
     await writeFile(path.join(casesDir, "T-02.json"), "{ not json");
-    const { report, requests } = await evaluate([message({ stop_reason: "refusal", text: null }), {}]);
+    const { report, requests, output } = await evaluate([message({ stop_reason: "refusal", text: null }), {}]);
     expect(requests).toHaveLength(2);
+    expect(output.indexOf("WARNING: T-02  CASE FILE PROBLEM")).toBe(0);
     expect(report!.metrics.failures.refusal.case_ids).toEqual(["T-01"]);
     expect(report!.metrics.failures.other.case_ids).toEqual(["T-02"]);
     expect(report!.metrics.runs.completed).toBe(1);
@@ -266,6 +267,70 @@ describe("failed runs", () => {
     expect(await readFile(path.join(reportDir!, "report.md"), "utf8")).toContain("R-999");
   });
 
+  it.each([
+    [401, "authentication_error"],
+    [402, "billing_error"],
+    [403, "permission_error"],
+    [404, "not_found_error"],
+  ])("stops at the first %i error, because every case would fail", async (status, type) => {
+    for (const id of IDS) await writeKey(id);
+    const { report, requests, reportDir, exitCode, output } = await evaluate([apiError(status, type)]);
+    expect(requests).toHaveLength(1);
+    expect(exitCode).toBe(EXIT_CODES.api);
+    expect(report!.stopped_early).toMatchObject({ case_id: "T-01", status, not_attempted: ["T-02", "T-03"] });
+    expect(output).toContain("STOPPED EARLY at T-01");
+    expect(await readdir(path.join(reportDir!, "runs"))).toHaveLength(1);
+  });
+
+  it("keeps and scores the finished cases when it has to stop partway", async () => {
+    for (const id of IDS) await writeKey(id);
+    const { report, requests, exitCode } = await evaluate([{}, apiError(401, "authentication_error")]);
+    expect(requests).toHaveLength(2);
+    expect(exitCode).toBe(EXIT_CODES.api);
+    expect(report!.stopped_early?.not_attempted).toEqual(["T-03"]);
+    expect(report!.metrics.runs).toMatchObject({ total: 2, completed: 1, failed: 1 });
+    expect(report!.metrics.all_runs.claim_classification).toMatchObject({ count: 1, total: 2 });
+  });
+
+  it.each([400, 429, 500, 529])("continues after a %i error", async (status) => {
+    for (const id of IDS) await writeKey(id);
+    const { report, requests } = await evaluate([apiError(status, "test_error")]);
+    expect(requests).toHaveLength(3);
+    expect(report!.stopped_early).toBeNull();
+    // T-01 needed no review, but its run failed, so it can't be counted either way.
+    expect(report!.metrics.unnecessary_escalations).toMatchObject({
+      count: 0,
+      total: 2,
+      not_measured: ["T-01"],
+    });
+  });
+
+  it("leaves failed runs out of the false-confirmation and missed-conflict rates", async () => {
+    for (const id of IDS) await writeKey(id, { claim_status: "inconclusive", material_conflict: true });
+    const { report, reportDir, output } = await evaluate([
+      {},
+      { claim_status: "inconclusive", material_conflict: true },
+      apiError(),
+    ]);
+    const expected = { count: 1, total: 2, rate: 0.5, case_ids: ["T-01"], not_measured: ["T-03"] };
+    expect(report!.metrics.false_confirmations).toEqual(expected);
+    expect(report!.metrics.missed_conflicts).toEqual(expected);
+    const line = "1/2 (50.0%): T-01; 1 not measured (run failed): T-03";
+    expect(output).toContain(`False confirmations               ${line}`);
+    expect(await readFile(path.join(reportDir!, "report.md"), "utf8")).toContain(
+      `| Missed conflicts | ${line} |`,
+    );
+  });
+
+  it("exits with an error when no run completed, but still tries and saves every case", async () => {
+    for (const id of IDS) await writeKey(id, { claim_status: "inconclusive" });
+    const { report, requests, exitCode, output } = await evaluate([apiError(), apiError(), apiError()]);
+    expect(exitCode).toBe(EXIT_CODES.api);
+    expect(requests).toHaveLength(3);
+    expect(output).toContain("NO RUN COMPLETED");
+    expect(report!.metrics.false_confirmations).toMatchObject({ total: 0, rate: null, not_measured: IDS });
+  });
+
   it("flags a case answered by a different model", async () => {
     for (const id of IDS) await writeKey(id);
     const { report, output } = await evaluate([message({ model: "claude-opus-5-6" })]);
@@ -289,6 +354,8 @@ describe("missing and invalid answer keys", () => {
       run: { status: "succeeded" },
     });
     expect(output).toContain("2 case(s) NOT SCORED");
+    expect(output.indexOf("WARNING: no answer key for T-02, T-03")).toBeLessThan(output.indexOf("[1/3]"));
+    expect(output).toContain("WARNING: no answer key for T-02, T-03");
   });
 
   it("--check-keys explains bad keys without revealing them or calling the API", async () => {
@@ -308,6 +375,17 @@ describe("missing and invalid answer keys", () => {
     expect(output).not.toContain(CANARY);
   });
 
+  it("--check-keys reports a broken case file and exits with an error", async () => {
+    for (const id of IDS) await writeKey(id);
+    await writeFile(path.join(casesDir, "T-02.json"), "{ not json");
+    const { exitCode, output } = await evaluate([], {
+      argv: ["--answer-keys", keyDir, "--check-keys"],
+    });
+    expect(exitCode).toBe(EXIT_CODES.input);
+    expect(output).toContain("T-02  valid (cited record IDs could not be checked)");
+    expect(output).toContain("T-02  CASE FILE PROBLEM: Case file is not valid JSON.");
+  });
+
   it("rejects a key that cites records the case does not have", async () => {
     for (const id of IDS) await writeKey(id);
     await writeKey("T-02", { supporting_record_ids: ["R-1", "R-404"] });
@@ -322,7 +400,8 @@ describe("missing and invalid answer keys", () => {
 
 describe("evaluation integrity", () => {
   it("opens the keys only after the last request, and never sends or saves them with a run", async () => {
-    // The keys don't exist until the final request, so scoring proves they were read after it.
+    // The keys are unusable until the final request, so scoring proves they were read after it.
+    for (const id of IDS) await writeFile(path.join(keyDir, `${id}-answer.json`), "{}");
     const { report, requests, reportDir } = await evaluate([], {
       onRequest: async (n) => {
         expect(readPaths.filter((p) => p.startsWith(keyDir))).toEqual([]);
@@ -392,6 +471,15 @@ describe("problems found before the first request", () => {
     expect(exitCode).toBe(code);
     expect(requests).toHaveLength(0);
     expect(report).toBeNull();
+  });
+
+  it("stops when the key directory has none of the expected keys", async () => {
+    await writeKey("T-99");
+    const { requests, exitCode, output } = await evaluate([]);
+    expect(exitCode).toBe(EXIT_CODES.input);
+    expect(requests).toHaveLength(0);
+    expect(output).toContain("None of the expected answer keys");
+    expect(output).not.toContain("T-99");
   });
 
   it("stops when the API key is not set", async () => {
