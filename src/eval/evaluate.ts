@@ -3,9 +3,15 @@ import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { type Case, loadCase, resolveCasePath } from "../case.js";
-import { DEFAULT_EFFORT, DEFAULT_MODEL, EFFORT_LEVELS, type Effort } from "../config.js";
+import {
+  DEFAULT_EFFORT,
+  DEFAULT_MODEL,
+  DEFAULT_PROMPT_VERSION,
+  EFFORT_LEVELS,
+} from "../config.js";
 import { EXIT_CODES, ReviewError } from "../errors.js";
-import { parseModelSettings, type RunDependencies, type RunRecord, runReview } from "../run.js";
+import { loadPrompts } from "../prompt.js";
+import { type ModelSettings, parseModelSettings, type RunDependencies, type RunRecord, runReview } from "../run.js";
 import {
   answerKeyFileName,
   findMissingKeyFiles,
@@ -17,11 +23,12 @@ import { DEVELOPMENT_CASE_IDS } from "./cases.js";
 import { buildReport, type EvaluationReport, formatSummary, renderMarkdown } from "./report.js";
 import type { EvaluatedCase } from "./score.js";
 
-export const EVALUATE_USAGE = `Usage: npm run evaluate -- --answer-keys <directory> [--model <id>] [--effort <${EFFORT_LEVELS.join("|")}>] [--check-keys]
+export const EVALUATE_USAGE = `Usage: npm run evaluate -- --answer-keys <directory> [--model <id>] [--effort <${EFFORT_LEVELS.join("|")}>] [--prompt <version>] [--check-keys]
 
   --answer-keys   Directory outside this repository holding <case_id>-answer.json files
   --model         Model ID (default: ${DEFAULT_MODEL})
   --effort        Effort level (default: ${DEFAULT_EFFORT})
+  --prompt        Prompt version in prompts/, such as v1 (default: ${DEFAULT_PROMPT_VERSION})
   --check-keys    Only validate the answer keys; makes no API requests
 
 The API key is read only from the ANTHROPIC_API_KEY environment variable.`;
@@ -39,10 +46,8 @@ export interface EvaluateOutcome {
   reportDir: string | null;
 }
 
-interface EvaluateOptions {
+interface EvaluateOptions extends ModelSettings {
   answerKeys: string;
-  model: string;
-  effort: Effort;
   checkKeys: boolean;
 }
 
@@ -57,6 +62,7 @@ export function parseEvaluateArguments(argv: string[]): EvaluateOptions {
         "answer-keys": { type: "string" },
         model: { type: "string" },
         effort: { type: "string" },
+        prompt: { type: "string" },
         "check-keys": { type: "boolean" },
       },
     }));
@@ -207,6 +213,8 @@ export async function runEvaluation(
     if (!deps.env.ANTHROPIC_API_KEY?.trim()) {
       throw new ReviewError("configuration", "ANTHROPIC_API_KEY is not set.");
     }
+    // Checked before the first request, so a missing prompt version costs nothing.
+    await loadPrompts(deps.promptsDir, options.promptVersion);
     // Checked before the first request, so a wrong folder costs nothing.
     const missingKeys = await findMissingKeyFiles(keyDir, cases.keys());
     if (missingKeys.length === cases.size) {
@@ -244,7 +252,12 @@ export async function runEvaluation(
   let stoppedEarly: EvaluationReport["stopped_early"] = null;
   for (const id of cases.keys()) {
     const casePath = path.join(deps.casesDir, `${id}.json`);
-    const reviewArgs = [casePath, `--model=${options.model}`, `--effort=${options.effort}`];
+    const reviewArgs = [
+      casePath,
+      `--model=${options.model}`,
+      `--effort=${options.effort}`,
+      `--prompt=${options.promptVersion}`,
+    ];
     const outcome = await runReview(reviewArgs, { ...deps, resultsDir: path.join(reportDir, "runs") });
     runs.set(id, outcome.record);
     if (outcome.recordPath === null) unsavedRuns.push(id);

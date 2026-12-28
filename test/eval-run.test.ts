@@ -8,6 +8,7 @@ import { CASES_DIR, PROMPTS_DIR } from "../src/config.js";
 import { EXIT_CODES } from "../src/errors.js";
 import { DEVELOPMENT_CASE_IDS } from "../src/eval/cases.js";
 import { type EvaluateDependencies, runEvaluation } from "../src/eval/evaluate.js";
+import { loadPrompts } from "../src/prompt.js";
 import type { ClaimAssessment } from "../src/schema.js";
 import { assessment, message } from "./helpers.js";
 
@@ -172,6 +173,29 @@ describe("a successful evaluation", () => {
     expect(await readdir(path.join(reportDir!, "runs"))).toHaveLength(3);
     const markdown = await readFile(path.join(reportDir!, "report.md"), "utf8");
     expect(markdown).toContain("### T-03");
+  });
+
+  it("runs every case with the prompt version given on the command line", async () => {
+    for (const id of IDS) await writeKey(id);
+    const argv = ["--answer-keys", keyDir, "--prompt", "v1"];
+    const { report, requests, exitCode } = await evaluate([{}, {}, {}], { argv });
+    const v1 = await loadPrompts(PROMPTS_DIR, "v1");
+    expect(exitCode).toBe(0);
+    expect(report?.settings).toMatchObject({ prompt_version: "v1", prompt_sha256: v1.sha256 });
+    expect(requests.map((request) => request.system)).toEqual([v1.system, v1.system, v1.system]);
+  });
+
+  it.each([
+    ["v999", EXIT_CODES.configuration],
+    ["1", EXIT_CODES.usage],
+  ])("does not start with an unusable prompt version: %s", async (version, expected) => {
+    for (const id of IDS) await writeKey(id);
+    const argv = ["--answer-keys", keyDir, "--prompt", version];
+    const { report, requests, exitCode, output } = await evaluate([], { argv });
+    expect(exitCode).toBe(expected);
+    expect(requests).toHaveLength(0);
+    expect(report).toBeNull();
+    expect(output).toContain("Evaluation not started");
   });
 
   it("counts wrong answers and lists missed escalations by case", async () => {

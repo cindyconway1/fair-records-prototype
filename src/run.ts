@@ -8,10 +8,10 @@ import { loadCase, resolveCasePath } from "./case.js";
 import {
   DEFAULT_EFFORT,
   DEFAULT_MODEL,
+  DEFAULT_PROMPT_VERSION,
   EFFORT_LEVELS,
   type Effort,
   MAX_TOKENS,
-  PROMPT_VERSION,
   SCHEMA_VERSION,
   SDK_MAX_RETRIES,
 } from "./config.js";
@@ -21,11 +21,12 @@ import { buildUserMessage, loadPrompts } from "./prompt.js";
 import { decideHumanReview, type ReviewTrigger } from "./review.js";
 import type { ClaimAssessment, ReviewResult } from "./schema.js";
 
-export const USAGE = `Usage: npm run review -- <case-file.json> [--model <id>] [--effort <${EFFORT_LEVELS.join("|")}>]
+export const USAGE = `Usage: npm run review -- <case-file.json> [--model <id>] [--effort <${EFFORT_LEVELS.join("|")}>] [--prompt <version>]
 
   <case-file.json>   A development case inside synthetic-cases/
   --model            Model ID (default: ${DEFAULT_MODEL})
   --effort           Effort level (default: ${DEFAULT_EFFORT})
+  --prompt           Prompt version in prompts/, such as v1 (default: ${DEFAULT_PROMPT_VERSION})
 
 The API key is read only from the ANTHROPIC_API_KEY environment variable.`;
 
@@ -58,7 +59,7 @@ export interface RunRecord {
     effort: Effort | null;
     thinking: string;
     max_tokens: number;
-    prompt_version: string;
+    prompt_version: string | null;
     prompt_sha256: string | null;
     schema_version: string;
     fallbacks: "disabled";
@@ -83,17 +84,25 @@ export interface RunOutcome {
   recordWriteError: string | null;
 }
 
-interface CliOptions {
-  caseArgument: string;
+export interface ModelSettings {
   model: string;
   effort: Effort;
+  promptVersion: string;
 }
 
-/** Applies the defaults to --model and --effort and validates them. */
-export function parseModelSettings(values: { model?: string; effort?: string }): {
-  model: string;
-  effort: Effort;
-} {
+interface CliOptions extends ModelSettings {
+  caseArgument: string;
+}
+
+/**
+ * Applies the defaults to --model, --effort and --prompt and validates them.
+ * Whether the prompt files exist is checked when they are loaded.
+ */
+export function parseModelSettings(values: {
+  model?: string;
+  effort?: string;
+  prompt?: string;
+}): ModelSettings {
   const model = values.model ?? DEFAULT_MODEL;
   if (model.trim() === "") {
     throw new ReviewError("usage", "--model must not be empty.");
@@ -102,7 +111,11 @@ export function parseModelSettings(values: { model?: string; effort?: string }):
   if (!(EFFORT_LEVELS as readonly string[]).includes(effort)) {
     throw new ReviewError("usage", `--effort must be one of: ${EFFORT_LEVELS.join(", ")}.`);
   }
-  return { model, effort: effort as Effort };
+  const promptVersion = values.prompt ?? DEFAULT_PROMPT_VERSION;
+  if (!/^v\d+$/.test(promptVersion)) {
+    throw new ReviewError("usage", "--prompt must be a version such as v1 or v2.");
+  }
+  return { model, effort: effort as Effort, promptVersion };
 }
 
 export function parseCliArguments(argv: string[]): CliOptions {
@@ -112,7 +125,11 @@ export function parseCliArguments(argv: string[]): CliOptions {
       args: argv,
       allowPositionals: true,
       strict: true,
-      options: { model: { type: "string" }, effort: { type: "string" } },
+      options: {
+        model: { type: "string" },
+        effort: { type: "string" },
+        prompt: { type: "string" },
+      },
     });
   } catch (error) {
     throw new ReviewError("usage", error instanceof Error ? error.message : String(error));
@@ -142,7 +159,7 @@ export async function runReview(argv: string[], deps: RunDependencies): Promise<
       effort: null,
       thinking: "not set (model default: adaptive)",
       max_tokens: MAX_TOKENS,
-      prompt_version: PROMPT_VERSION,
+      prompt_version: null,
       prompt_sha256: null,
       schema_version: SCHEMA_VERSION,
       fallbacks: "disabled",
@@ -163,6 +180,7 @@ export async function runReview(argv: string[], deps: RunDependencies): Promise<
     record.input.case_path_argument = options.caseArgument;
     record.settings.model = options.model;
     record.settings.effort = options.effort;
+    record.settings.prompt_version = options.promptVersion;
 
     const casePath = await resolveCasePath(options.caseArgument, deps.casesDir);
     // casePath is symlink-resolved, so resolve the root the same way before comparing.
@@ -170,7 +188,7 @@ export async function runReview(argv: string[], deps: RunDependencies): Promise<
     const reviewCase = await loadCase(casePath);
     record.input.case_id = reviewCase.case_id;
 
-    const prompts = await loadPrompts(deps.promptsDir, PROMPT_VERSION);
+    const prompts = await loadPrompts(deps.promptsDir, options.promptVersion);
     record.settings.prompt_sha256 = prompts.sha256;
 
     const apiKey = deps.env.ANTHROPIC_API_KEY;
