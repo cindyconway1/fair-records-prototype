@@ -104,7 +104,7 @@ After this run, 9 of the 18 keys changed in at least one scored field. No key ha
 
 I wrote the first two after Run 1 and added them to prompt v2. I wrote the third after Run 6. It applies only to the answer keys.
 
-**Material conflict.** A material conflict is when two or more records make assertions that cannot all be true, and settling the difference could change the conclusion. In this case the claim_status is 'inconclusive'. Sometimes a third record shows which one is right and the claim_status is 'supported'. Even if the AI determines that the claim is supported, any case with a material conflict is flagged for human review. Missing or ambiguous records are uncertainty, not a conflict.
+**Material conflict.** A material conflict is when two or more records make assertions that cannot all be true, and settling the difference could change the conclusion. In this case the claim_status is 'inconclusive'. Sometimes a third record shows which one is right. The claim is then classified on the remaining evidence. Even if the AI determines that the claim is supported, any case with a material conflict is flagged for human review. Missing or ambiguous records are uncertainty, not a conflict.
 
 **Citations**
 
