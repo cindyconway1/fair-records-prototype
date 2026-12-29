@@ -24,6 +24,8 @@ interface EvaluationInfo {
   finished_at: string;
   model: string;
   effort: string;
+  /** Present only for a final evaluation on the reserved cases. */
+  final?: true;
 }
 
 export interface CaseReport {
@@ -194,7 +196,7 @@ export function formatSummary(report: EvaluationReport): string {
   const { runs, usage } = metrics;
   const row = (label: string, value: string) => `  ${label.padEnd(34)}${value}`;
   return [
-    `Evaluation: ${evaluation.model}, effort ${evaluation.effort}, prompt ${settings?.prompt_version ?? "unknown"}`,
+    `${evaluation.final ? "FINAL EVALUATION" : "Evaluation"}: ${evaluation.model}, effort ${evaluation.effort}, prompt ${settings?.prompt_version ?? "unknown"}`,
     row("Runs", `${runs.total} total, ${runs.completed} completed, ${runs.failed} failed, ${runs.scored} scored`),
     ...warnings(report).map((line) => `  WARNING: ${line}`),
     "",
@@ -286,7 +288,7 @@ export function renderMarkdown(report: EvaluationReport): string {
   const { runs, usage } = metrics;
   const warningLines = warnings(report);
   return [
-    "# Fair Records evaluation report",
+    `# Fair Records evaluation report${evaluation.final ? ": FINAL EVALUATION" : ""}`,
     "",
     "> Contains expected answers. Keep it out of version control and away from the model being evaluated.",
     "",

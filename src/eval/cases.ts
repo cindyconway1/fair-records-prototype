@@ -26,3 +26,17 @@ export const DEVELOPMENT_CASE_IDS: readonly string[] = [
   "S08-V03",
   "S08-V04",
 ];
+
+/**
+ * The cases reserved for the final evaluation. Only their IDs are kept here:
+ * the case files and answer keys stay outside this repository, and only
+ * --final runs them.
+ */
+export const FINAL_CASE_IDS: readonly string[] = [
+  "S02-V02",
+  "S04-V01",
+  "S05-V02",
+  "S06-V03",
+  "S07-V01",
+  "S08-V01",
+];
