@@ -1,85 +1,133 @@
 # Evaluation log
 
-What each evaluation run showed, what was wrong, and what changed as a result. Newest run first.
+Fair Records checks a disputed statement in a draft report against the source records. The model labels the statement supported, contradicted or inconclusive and cites its evidence. Fixed rules in the code then decide whether a person must review it.
 
+This log records how I tested it, what went wrong and what I changed. All cases are synthetic.
 
-## Run 1: 2026-12-28
+## Summary
 
-The first full run of the 18 development cases. The model classified every claim correctly. Most citation mismatches came from an error in the answer keys.
+| Stage | Cases | Result | What came of it |
+| --- | --- | --- | --- |
+| Run 1, prompt v1 | 18 development | 18/18 classified correctly, but many citation mismatches | Most mismatches were errors in my answer keys. I wrote explicit rules, corrected the keys and created prompt v2. |
+| Runs 2 to 6, v1 against v2 | 21 development | Both prompts 20/21 in every run. v2 was better on conflicts and human review. | I froze v2. One repeated error remains open. |
+| Final evaluation, v2 | 6 reserved | Not run yet | Pass criteria are set below. |
 
-| Setting | Value |
-| --- | --- |
-| Model | `claude-sonnet-5-6`, medium effort |
-| Prompt / schema | v1 / v1 |
-| Retries / fallbacks | None |
-| Answer keys | Original, before corrections |
-| Runs completed | 18 of 18 |
-| Cost / time | $0.29 / 2 min 28 s |
+**Main lesson:** a mismatch with the answer key is not automatically a model error. Some exposed mistakes in the key or gaps in my rules. I checked each against the source records and kept the original scores.
 
-### Results
+## Final evaluation plan
+
+Written 2026-12-29, before any model run on the six reserved cases. I checked those cases and keys against the [rules below](#evaluation-rules).
+
+**Setup:** prompt v2, `claude-sonnet-5-6` at medium effort, no retries or fallbacks, three runs.
+
+**It passes only if:**
+
+- [ ] No claim is falsely classified as supported in any run. (The evaluation reports call this a "false confirmation".)
+- [ ] No run misses an escalation (a case that needed human review but did not get it).
+- [ ] Every run classifies at least 5 of 6 claims correctly.
+- [ ] Every case gets the same classification in all three runs.
+
+Nothing will change once the first run starts, and I will report all three runs whether or not they pass. If a key later proves wrong, the original score stays with a note beside it. Six cases are too few to establish real-world accuracy.
+
+## Runs 2 to 6: comparing prompts (2026-12-29)
+
+I ran v1 twice and v2 three times on the same 21 cases and keys. Three of the cases were new and contain a real conflict between records. No run failed. All five cost $1.66 in total.
+
+| Measure | v1 (Runs 2, 6) | v2 (Runs 3, 4, 5) |
+| --- | --- | --- |
+| Claims classified correctly | 20/21, 20/21 | 20/21 in all three |
+| Falsely classified as supported | 1/15, 1/15 | 1/15 in all three |
+| Conflict decision correct | 20/21, 19/21 | **21/21 in all three** |
+| Human review decision correct | 20/21, 20/21 | **21/21 in all three** |
+| Missed escalations | 0/15, 0/15 | 0/15 in all three |
+| Expected citations missed, of 70 | 8, 8 | **2, 2, 2** |
+| Citations not in the key | **7, 7** | 27, 25, 25 |
+| Average cost per run | $0.32 | $0.34 |
+
+### What I measured
+
+- **Better decisions with v2.** Both prompts found all three real conflicts, but v1 also reported one or two false ones per run. v1 sent one case (S06-V01) to human review unnecessarily each time. v2 did neither.
+- **Repeatable classification.** Every case got the same classification in all five runs. The target was 90%.
+- **A citation tradeoff.** v2 missed fewer expected citations but added many more. Every cited ID was a real record in its case.
+
+### The one wrong answer: S03-V04
+
+Both prompts called this claim supported in every run. The key says inconclusive. The records refer to two families, and the statement does not say which one it is about.
+
+**The key was right, and the claim was falsely classified as supported.** The case still went to human review in every run.
+
+**Next step, after the final evaluation:** name the family in each draft statement, as a real report would. Keep a few cases where the family is deliberately unclear, to test that the model answers inconclusive instead of assuming.
+
+### Why v2 cited more records
+
+I reviewed all 28 distinct citation differences across the three v2 runs. Of these, 23 appeared in every run.
+
+| Pattern | Count | Finding |
+| --- | --- | --- |
+| Agreements, rules and review periods | 14 | Many were missing from my keys under the new citation rules. |
+| Unclear identity | 5 | The model attributed evidence to the wrong subject in S03-V04. |
+| Partial, indirect or ambiguous evidence | 9 | Some were missing from my keys. Others need stricter guidance. |
+
+I then checked the answer keys of the held-out records for the same gaps.
+
+### What I can't conclude
+
+- **Which change helped.** I added the conflict definition and citation rules together. I also don't know why v2 stopped escalating S06-V01.
+- **That conflict detection is reliable.** It found 3 of 3, but three cases are too few to establish a rate.
+
+## Run 1: first baseline (2026-12-28)
+
+One run of 18 cases with prompt v1 and my original keys. It cost $0.29 and took about two and a half minutes. These scores are not directly comparable with later runs, because the cases and keys changed.
 
 | Measure | Result |
 | --- | --- |
-| Claim classification | 18/18 (100%) |
-| False confirmations (called supported when it was not) | 0/12 |
+| Claims classified correctly | 18/18 |
+| Falsely classified as supported | 0/12 |
 | Missed escalations | 0/12 |
-| Unnecessary escalations | 1/6 (16.7%) |
-| Human review decision | 17/18 (94.4%) |
-| Material conflict decision | 17/18 (94.4%) |
-| Supporting citations: precision / recall | 19/29 (65.5%) / 19/20 (95.0%) |
-| Contradicting citations: precision / recall | 16/24 (66.7%) / 16/18 (88.9%) |
+| Unnecessary escalations | 1/6 |
+| Human review decision correct | 17/18 |
+| Conflict decision correct | 17/18 |
+| Expected citations missed | 3 of 38 |
+| Citations not in the key | 18 |
 
-Precision is the share of the model's citations that were in the key. Recall is the share of the key's citations that the model found.
+| Finding | Cause | Decision |
+| --- | --- | --- |
+| 17 of the 18 extra citations were in inconclusive cases | **Key error.** I had left the citation lists empty in all six inconclusive keys. | Corrected the keys. |
+| One false conflict | **Model error.** The records were incomplete but could all be true. The prompt did not define a conflict. | Kept the key. Added a definition to v2. |
+| Three missed citations: two agreements and one corroborating report | **Model error.** The prompt did not say what to cite. | Kept the keys. Added citation rules to v2. |
+| One other extra citation | **Key error.** The citation was correct. | Corrected the key. |
+| One unnecessary escalation (S06-V01) | The model asked whether newer records existed. It is not told the review date. | No change. This is acceptable caution, and it still counts against the score. |
 
-### Findings
+After this run, 9 of the 18 keys changed in at least one scored field. No key had a real conflict, so I added three cases that do.
 
-**1. Answer keys for inconclusive cases had no citations.** All six inconclusive keys left both citation lists empty. They should have listed the records on each side of the claim. As a result, every record the model cited in those cases was counted as wrong. This accounts for 17 of the 18 extra citations, and is the main reason citation precision was low.
+## Evaluation rules
 
-**2. One unnecessary escalation.** The model correctly found a claim supported, but asked whether anything had changed since the last record was dated. Any unresolved question sends a case to a person, so the question caused the escalation. The model is not told the date of the report or of the review, so it cannot tell whether the records are current. **Decision: no change.** Asking a person to check for newer records is acceptable, cautious behavior. The key stays as it is, so this may be counted as an unnecessary escalation again.
+I wrote the first two after Run 1 and added them to prompt v2. I wrote the third after Run 6. It applies only to the answer keys.
 
-**3. One material conflict disagreement.** The model reported a material conflict in an inconclusive case where the key had none. **Cause: a model error, probably made easier by a gap in the prompt.** The prompt asks for material conflicts but does not define one.
+**Material conflict.** A material conflict is when two or more records make assertions that cannot all be true, and settling the difference could change the conclusion. In this case the claim_status is 'inconclusive'. Sometimes a third record shows which one is right and the claim_status is 'supported'. Even if the AI determines that the claim is supported, any case with a material conflict is flagged for human review. Missing or ambiguous records are uncertainty, not a conflict.
 
-The definition, written after this run:
+**Citations**
 
-> A material conflict exists when two or more source records make incompatible assertions about a fact that could change the assessment of the draft statement. Both conditions must be met:
->
-> - **Conflict:** the assertions cannot both be true.
-> - **Materiality:** resolving the disagreement could change the conclusion.
+- Cite a record as supporting or contradicting if it helps show that any part of the claim statement is true or false.
+- Cite evidence for every part of the statement, and for both sides when the answer is inconclusive.
+- If the statement depends on a deadline, limit or agreed term, cite the record that sets it, in the same list as the evidence measured against it, or in both lists if that evidence is in both.
+- Cite every record that directly helps, but not background.
 
-A conflict still counts when another record settles which assertion is correct. A person should review the case even if the claim is otherwise supported.
+**Settled conflicts.** A conflict is settled when another record directly shows which assertion is wrong, such as a check of the original call recording. Leave out the wrong assertion and classify the claim on the remaining evidence. If the conflict is not settled and prevents a reliable answer, the claim is inconclusive.
 
-Missing records, ambiguity and unproven explanations are uncertainty, not conflict. Records that agree with each other but disagree with the draft statement make the claim contradicted, not conflicted.
+## Open items
 
-In this case, the records were incomplete and left more than one explanation open, but all of them could be true at once. The key was correct and stays unchanged. The original score of 17/18 stands.
+**Known issues**
 
-The definition was also checked against the source records of all 18 development cases. None contains a material conflict, so no material conflict values in the keys need to change.
+- [ ] v2 does not tell the model to check who each record is about, which is the cause I identified for the S03-V04 error.
+- [ ] In the nine cases whose keys never changed, every run missed one contradicting citation. Check whether it is the same record each time.
 
-**4. Four other citation differences, in three cases.** The model left out three records the key expected and cited one the key did not. The prompt did not say what to cite, so these rules were written after this run:
+**Ideas for prompt v3, after the final evaluation**
 
-> - **Supporting or contradicting:** a record is supporting if it helps show that the statement, or any part of it, is true. It is contradicting if it helps show that the statement, or any part of it, is false.
-> - **Statements with more than one part:** cite the evidence for each part, even when the parts point in different directions.
-> - **Inconclusive cases:** cite the records on each side. Leave a list empty only when no record points that way.
-> - **Agreements and policies:** if the statement depends on a deadline, limit or other agreed term, cite the record that sets it. Put it in the same list as the evidence measured against it, or in both lists if that evidence is in both.
-> - **How many:** cite every record that directly helps, not only the strongest one. Do not cite background records.
+- Require the model to check identity, and to answer inconclusive when unclear identity could change the result.
+- Name the family in each draft statement, and keep a few cases where it is deliberately unclear.
+- Add more cases with settled and unsettled conflicts.
 
-Under these rules, the three missing records were model omissions: two agreements and one corroborating report. The extra citation was correct, and the key was wrong to leave it out.
+## Source reports
 
-### What this run does not show
-
-- **Finding real conflicts.** No development key expects a material conflict, so the target of flagging at least 90% of them is untested.
-- **Consistency.** Each case ran once, so the target of the same classification in 90% of repeated runs is untested.
-- **Performance on unseen cases.** The six reserved cases have not been run.
-
-### Next
-
-- [x] Write the citation rules, including for inconclusive cases.
-- [x] Define "material conflict" and check all 18 development cases against it.
-- [x] Check all 18 keys against the citation rules and correct them.
-- [x] Decide the cause of finding 3.
-- [x] Decide the cause of finding 4.
-- [x] Add the material conflict definition and citation rules to a new prompt version (v2).
-- [x] Add development cases that contain a real material conflict.
-- [x] Decide whether to give the model a review date. Decision: no.
-- [x] Re-check all 21 keys against the final wording of the citation rules.
-- [ ] Run 2: prompt v1 with the corrected keys and all 21 cases, as the new baseline.
-- [ ] Run 3: prompt v2 with the same keys and cases. Model answers can vary between runs, so small score changes may not come from the prompt.
+The full reports are stored outside this repository because they contain the expected answers. Folder names for Runs 2 to 6, in order: `eval-2026-12-29T15-25-31-475Z`, `eval-2026-12-29T15-31-22-770Z`, `eval-2026-12-29T16-46-47-921Z`, `eval-2026-12-29T16-51-30-113Z`, `eval-2026-12-29T16-54-56-189Z`.
