@@ -27,6 +27,11 @@ Written 2026-12-29, before any model run on the six reserved cases. I checked th
 - [ ] Every run classifies at least 5 of 6 claims correctly.
 - [ ] Every case gets the same classification in all three runs.
 
+**If a request fails:**
+
+- **API error** (such as an overload, a lost connection or a bad key): the run does not count. I report it and repeat all six cases.
+- **Model failure** (a refusal, unusable output or an invented citation): the run counts. The case is scored as incorrect and does not meet the same-classification criterion.
+
 Nothing will change once the first run starts, and I will report all three runs whether or not they pass. If a key later proves wrong, the original score stays with a note beside it. Six cases are too few to establish real-world accuracy.
 
 ## Runs 2 to 6: comparing prompts (2026-12-29)

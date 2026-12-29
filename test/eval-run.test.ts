@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createAnthropicClient } from "../src/client.js";
 import { CASES_DIR, PROMPTS_DIR } from "../src/config.js";
 import { EXIT_CODES } from "../src/errors.js";
-import { DEVELOPMENT_CASE_IDS } from "../src/eval/cases.js";
+import { DEVELOPMENT_CASE_IDS, FINAL_CASE_IDS } from "../src/eval/cases.js";
 import { type EvaluateDependencies, runEvaluation } from "../src/eval/evaluate.js";
 import { loadPrompts } from "../src/prompt.js";
 import type { ClaimAssessment } from "../src/schema.js";
@@ -518,5 +518,130 @@ describe("problems found before the first request", () => {
     expect(exitCode).toBe(EXIT_CODES.configuration);
     expect(requests).toHaveLength(0);
     expect(output).toContain("Unexpected: T-99");
+  });
+});
+
+describe("the final evaluation (dummy cases and keys)", () => {
+  let finalDir: string;
+
+  beforeEach(async () => {
+    finalDir = path.join(base, "dummy-final-cases");
+    await mkdir(finalDir);
+    for (const id of IDS) {
+      await rename(path.join(casesDir, `${id}.json`), path.join(finalDir, `${id}.json`));
+      await writeKey(id);
+    }
+  });
+
+  const finalArgs = (...extra: string[]) => [
+    "--final", "--cases", finalDir, "--answer-keys", keyDir, ...extra,
+  ];
+
+  it("runs the cases from the outside folder with the fixed settings and labels the report", async () => {
+    const { report, reportDir, exitCode, output, requests } = await evaluate([], { argv: finalArgs() });
+
+    expect(exitCode).toBe(0);
+    expect(report?.metrics.runs).toMatchObject({ total: 3, completed: 3, scored: 3 });
+    expect(requests).toHaveLength(3);
+    const { system } = await loadPrompts(PROMPTS_DIR, "v2");
+    for (const request of requests) {
+      expect(request).toMatchObject({
+        model: "claude-sonnet-5-6",
+        system,
+        output_config: { effort: "medium" },
+      });
+    }
+    expect(report?.settings?.prompt_version).toBe("v2");
+    expect(report?.evaluation.final).toBe(true);
+    expect(output).toContain("FINAL EVALUATION");
+    expect(path.basename(reportDir!)).toMatch(/^final-eval-/);
+    expect(await readFile(path.join(reportDir!, "report.md"), "utf8")).toContain("FINAL EVALUATION");
+    expect((await readdir(reportDir!)).sort()).toEqual(["report.json", "report.md", "runs"]);
+  });
+
+  it("opens the keys only after the last request", async () => {
+    const keysRead = () => readPaths.filter((p) => p.includes("-answer.json")).length;
+    const duringRequests: number[] = [];
+    await evaluate([], {
+      argv: finalArgs(),
+      onRequest: async () => void duringRequests.push(keysRead()),
+    });
+    expect(duringRequests).toEqual([0, 0, 0]);
+    expect(keysRead()).toBe(3);
+  });
+
+  it.each([
+    ["--model", "claude-sonnet-5-6"],
+    ["--effort", "medium"],
+    ["--prompt", "v2"],
+  ])("refuses %s, even with the fixed value", async (option, value) => {
+    const { exitCode, requests, output } = await evaluate([], { argv: finalArgs(option, value) });
+    expect(exitCode).toBe(EXIT_CODES.usage);
+    expect(requests).toHaveLength(0);
+    expect(output).toContain(`Remove ${option}`);
+  });
+
+  it("requires --cases with --final, and --final with --cases", async () => {
+    const withoutCases = await evaluate([], { argv: ["--final", "--answer-keys", keyDir] });
+    const withoutFinal = await evaluate([], { argv: ["--cases", finalDir, "--answer-keys", keyDir] });
+    expect(withoutCases.output).toContain("--final requires --cases");
+    expect(withoutFinal.output).toContain("--cases can only be used with --final");
+    expect([withoutCases.exitCode, withoutFinal.exitCode]).toEqual([EXIT_CODES.usage, EXIT_CODES.usage]);
+    expect([...withoutCases.requests, ...withoutFinal.requests]).toHaveLength(0);
+  });
+
+  it("refuses a case folder inside the repository, or the same folder as the keys", async () => {
+    const inside = await evaluate([], {
+      argv: ["--final", "--cases", casesDir, "--answer-keys", keyDir],
+    });
+    const same = await evaluate([], { argv: ["--final", "--cases", keyDir, "--answer-keys", keyDir] });
+    expect(inside.output).toContain("must be outside this repository");
+    expect(same.output).toContain("must be different directories");
+    expect([...inside.requests, ...same.requests]).toHaveLength(0);
+  });
+
+  it("stops on a missing or an extra case", async () => {
+    await rename(path.join(finalDir, "T-03.json"), path.join(finalDir, "T-99.json"));
+    const { exitCode, requests, output } = await evaluate([], { argv: finalArgs() });
+    expect(exitCode).toBe(EXIT_CODES.configuration);
+    expect(requests).toHaveLength(0);
+    expect(output).toContain("Missing: T-03. Unexpected: T-99.");
+  });
+
+  it("stops on a broken case file or a missing key, which a development run only warns about", async () => {
+    await writeFile(path.join(finalDir, "T-01.json"), "{ not json");
+    await rm(path.join(keyDir, "T-02-answer.json"));
+    const { exitCode, requests, output, reportDir } = await evaluate([], { argv: finalArgs() });
+    expect(exitCode).toBe(EXIT_CODES.input);
+    expect(requests).toHaveLength(0);
+    expect(reportDir).toBeNull();
+    expect(output).toContain("T-01  CASE FILE PROBLEM");
+    expect(output).toContain("T-02  MISSING ANSWER KEY");
+  });
+
+  it("--check-keys makes no request and reveals no answers", async () => {
+    const valid = await evaluate([], { argv: finalArgs("--check-keys") });
+    expect(valid.exitCode).toBe(0);
+    expect(valid.output).toContain("3/3 answer keys");
+
+    await writeKey("T-02", { supporting_record_ids: ["R-404"] });
+    const invalid = await evaluate([], { argv: finalArgs("--check-keys") });
+    expect(invalid.exitCode).toBe(EXIT_CODES.input);
+    expect(invalid.output).toContain("T-02  INVALID");
+    expect(valid.output + invalid.output).not.toContain(CANARY);
+    expect([...valid.requests, ...invalid.requests]).toHaveLength(0);
+  });
+
+  it("lists six reserved cases, none of them a development case", () => {
+    expect(new Set(FINAL_CASE_IDS).size).toBe(6);
+    expect(FINAL_CASE_IDS.filter((id) => DEVELOPMENT_CASE_IDS.includes(id))).toEqual([]);
+  });
+
+  it("leaves development runs unlabelled", async () => {
+    for (const id of IDS) await writeCase(id);
+    const { report, reportDir, output } = await evaluate([]);
+    expect(report?.evaluation).not.toHaveProperty("final");
+    expect(path.basename(reportDir!)).toMatch(/^eval-/);
+    expect(output).not.toContain("FINAL EVALUATION");
   });
 });

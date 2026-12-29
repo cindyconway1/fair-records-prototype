@@ -29,19 +29,31 @@ export function answerKeyFileName(caseId: string): string {
   return `${caseId}-answer.json`;
 }
 
-/** Checks the directory without listing or opening anything in it. */
-export async function resolveAnswerKeyDir(argument: string, projectRoot: string): Promise<string> {
+export function resolveAnswerKeyDir(argument: string, projectRoot: string): Promise<string> {
+  return resolveOutsideDirectory(argument, projectRoot, "--answer-keys", "answer-key");
+}
+
+/**
+ * Resolves a directory that must be outside this repository, without listing
+ * or opening anything in it.
+ */
+export async function resolveOutsideDirectory(
+  argument: string,
+  projectRoot: string,
+  option: string,
+  label: string,
+): Promise<string> {
   const directory = await realpath(path.resolve(argument)).catch(() => {
-    throw new ReviewError("usage", "The answer-key directory was not found or cannot be read.");
+    throw new ReviewError("usage", `The ${label} directory was not found or cannot be read.`);
   });
   if (!(await stat(directory)).isDirectory()) {
-    throw new ReviewError("usage", "--answer-keys must be a directory.");
+    throw new ReviewError("usage", `${option} must be a directory.`);
   }
   const relative = path.relative(await realpath(projectRoot), directory);
   const outside =
     relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative);
   if (!outside) {
-    throw new ReviewError("usage", "The answer-key directory must be outside this repository.");
+    throw new ReviewError("usage", `The ${label} directory must be outside this repository.`);
   }
   return directory;
 }
