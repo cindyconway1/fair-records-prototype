@@ -1,5 +1,3 @@
-# README Draft
-
 ## Evaluation methodology
 
 The evaluation contains 27 synthetic cases covering eight visitation-reporting situations. AI assisted in drafting fictional emails, messages, transportation records, and reports, and it drafted most of the reference answers. I manually reviewed every case and reviewed and corrected each AI-drafted reference answer before evaluating the application. The model being evaluated receives the case documents but never the reference answer.
@@ -33,3 +31,5 @@ AI assisted in drafting the fictional source documents used as test inputs, and 
 
 Because AI helped write both the inputs and most of the expected answers, this process does not fully avoid circular validation, where AI generates the inputs, decides the correct answer, and then grades itself on that answer. The safeguards are that every answer key is human-reviewed and corrected, the model being evaluated never receives the reference answers, and six cases are held out from development. Independent review of the answer keys by a visitation professional is still needed before results are treated as more than prototype evidence.
 
+## Scope limitation
+This prototype intentionally isolates evidence assessment from document ingestion. Source documents are represented as synthetic records in a normalized JSON format, while retaining realistic ambiguity, conflicting information and unstructured text. This enables focused evaluation of reasoning accuracy, citation quality and human review safeguards. A production implementation would require a separately validated document ingestion pipeline.
