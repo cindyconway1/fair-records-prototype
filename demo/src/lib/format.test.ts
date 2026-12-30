@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatRecordTime, formatRunDate, previewText, reviewReason, sortByTime, splitCitations } from "./format";
+import { formatRecordTime, formatRunDate, reviewReason, sortByTime, splitCitations, splitSentences } from "./format";
 
 const record = (record_id: string, datetime: string) => ({ record_id, datetime, type: "", source: "", text: "" });
 
@@ -27,9 +27,19 @@ it("reviewReason explains known rules and falls back to readable text", () => {
   expect(reviewReason("new_rule")).toBe("new rule");
 });
 
-it("previewText cuts long text between words and leaves short text whole", () => {
-  expect(previewText("one two three four five", 9)).toBe("one two…");
-  expect(previewText("one two three", 11)).toBe("one two three");
+describe("splitSentences", () => {
+  it("splits after a sentence, including one that ends in a quote or bracket", () => {
+    expect(splitSentences('It said "Yes." Then no (R-1a). (See R-2b.) Done?\nNew line.')).toEqual([
+      'It said "Yes."',
+      "Then no (R-1a).",
+      "(See R-2b.)",
+      "Done?",
+      "New line.",
+    ]);
+  });
+  it("does not split on times, initials or decimals", () => {
+    expect(splitSentences("Family T. Smith came at 3 p.m. on day 2.5 of it.")).toHaveLength(1);
+  });
 });
 
 it("splitCitations links only records that exist in the case", () => {

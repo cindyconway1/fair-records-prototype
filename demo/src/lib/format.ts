@@ -28,10 +28,10 @@ export function sortByTime(records: readonly SourceRecord[]): SourceRecord[] {
   });
 }
 
-export const STATUS: Record<ClaimStatus, { icon: string; label: string }> = {
-  supported: { icon: "✓", label: "Supported" },
-  contradicted: { icon: "✕", label: "Contradicted" },
-  inconclusive: { icon: "?", label: "Inconclusive" },
+export const STATUS_LABELS: Record<ClaimStatus, string> = {
+  supported: "Supported",
+  contradicted: "Contradicted",
+  inconclusive: "Inconclusive",
 };
 
 const REVIEW_REASONS: Record<string, string> = {
@@ -46,10 +46,9 @@ export function reviewReason(trigger: string): string {
   return REVIEW_REASONS[trigger] ?? trigger.replaceAll("_", " ");
 }
 
-/** The opening of a long text, cut between words. Text that is only slightly longer is left whole. */
-export function previewText(text: string, length = 220): string {
-  if (text.length <= length * 1.3) return text;
-  return `${text.slice(0, text.lastIndexOf(" ", length))}…`;
+/** Splits text into sentences without changing any words. An initial, as in "family T.", does not end one. */
+export function splitSentences(text: string): string[] {
+  return text.split(/(?<=[.!?]["”’)]*)(?<!\b[A-Z]\.)\s+(?=["“‘(]*[A-Z])|\n+/).filter((sentence) => sentence !== "");
 }
 
 export type TextPart = { text: string; recordId: string | null };

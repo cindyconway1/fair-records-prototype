@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
-import { STATUS } from "../lib/format";
+import { STATUS_LABELS } from "../lib/format";
 import { type CaseFilters, NO_FILTERS } from "../lib/types";
 
 const props = defineProps<{ filters: CaseFilters; countCases: (filters: CaseFilters) => number }>();
@@ -17,9 +17,9 @@ const matchCount = computed(() => props.countCases(draft.value));
 
 const OUTCOMES = [
   { value: null, label: "Any outcome" },
-  { value: "supported", label: STATUS.supported.label },
-  { value: "contradicted", label: STATUS.contradicted.label },
-  { value: "inconclusive", label: STATUS.inconclusive.label },
+  { value: "supported", label: STATUS_LABELS.supported },
+  { value: "contradicted", label: STATUS_LABELS.contradicted },
+  { value: "inconclusive", label: STATUS_LABELS.inconclusive },
 ] as const;
 const REVIEWS = [
   { value: null, label: "Any review status" },

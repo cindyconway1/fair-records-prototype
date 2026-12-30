@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildRuns, cases, defaultRun, parseSituations, pickDefaultRun, runs, situationName } from "./data";
+import { splitSentences } from "./format";
 import type { EvaluationRun, SavedResult } from "./types";
 
 function saved(caseId: string, startedAt: string, promptVersion = "v1"): SavedResult {
@@ -73,6 +74,15 @@ describe("the repository data", () => {
         for (const id of [...result.supporting_record_ids, ...result.contradicting_record_ids]) {
           expect(recordIds.get(caseId)?.has(id), `Run ${run.number} ${caseId} ${id}`).toBe(true);
         }
+      }
+    }
+  });
+
+  it("keeps the AI's exact words when its reasoning is split into sentences", () => {
+    const words = (text: string) => text.split(/\s+/).filter(Boolean);
+    for (const run of runs) {
+      for (const { result } of run.resultsByCase.values()) {
+        expect(words(splitSentences(result.reasoning).join(" "))).toEqual(words(result.reasoning));
       }
     }
   });
