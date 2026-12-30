@@ -2,13 +2,13 @@ import { mount } from "@vue/test-utils";
 import { expect, it } from "vitest";
 import CasePicker from "./CasePicker.vue";
 
-const cases = ["S01-V01", "S03-V03", "S08-V04"].map((case_id) => ({ case_id, draft_statement: "", records: [] }));
-const render = (modelValue: string) => mount(CasePicker, { props: { cases, modelValue } });
+const options = ["S01-V01", "S03-V03", "S08-V04"].map((id) => ({ id, label: `${id} · Name` }));
+const render = (modelValue: string) => mount(CasePicker, { props: { options, modelValue } });
 
-it("lists every case with its situation", () => {
-  const options = render("S01-V01").findAll("option").map((o) => o.text());
-  expect(options).toHaveLength(3);
-  expect(options[1]).toBe("S03-V03 — Late arrival");
+it("lists the cases and shows the position of the selected one", () => {
+  const wrapper = render("S03-V03");
+  expect(wrapper.findAll("option").map((o) => o.text())).toEqual(options.map((o) => o.label));
+  expect(wrapper.get("[data-test=position]").text()).toBe("2 of 3");
 });
 
 it("selects a case from the list", async () => {
@@ -17,10 +17,13 @@ it("selects a case from the list", async () => {
   expect(wrapper.emitted("update:modelValue")).toEqual([["S08-V04"]]);
 });
 
-it("steps to the neighboring cases", async () => {
+it.each([
+  ["Next case", "S08-V04"],
+  ["Previous case", "S01-V01"],
+])("steps with the %s button", async (label, expected) => {
   const wrapper = render("S03-V03");
-  await wrapper.get("[aria-label='Next case']").trigger("click");
-  expect(wrapper.emitted("update:modelValue")).toEqual([["S08-V04"]]);
+  await wrapper.get(`[aria-label='${label}']`).trigger("click");
+  expect(wrapper.emitted("update:modelValue")).toEqual([[expected]]);
 });
 
 it("disables the buttons at each end of the list", () => {

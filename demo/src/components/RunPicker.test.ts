@@ -8,8 +8,8 @@ const render = (caseId: string) => mount(RunPicker, { props: { runs, caseId, mod
 it("lists all six runs, newest first", () => {
   const options = render("S03-V03").findAll("option").map((o) => o.text());
   expect(options).toHaveLength(6);
-  expect(options[0]).toBe("Run 6 — Prompt v1");
-  expect(options[5]).toBe("Run 1 — Prompt v1");
+  expect(options[0]).toBe("Run 6 · Prompt v1");
+  expect(options[5]).toBe("Run 1 · Prompt v1");
 });
 
 it("emits the run as a number", async () => {

@@ -3,11 +3,11 @@ import { computed, nextTick, ref, watch } from "vue";
 import AppHeader from "./components/AppHeader.vue";
 import AssessmentPanel from "./components/AssessmentPanel.vue";
 import CasePicker from "./components/CasePicker.vue";
-import FilterButtons from "./components/FilterButtons.vue";
+import FilterMenu from "./components/FilterMenu.vue";
 import RecordList from "./components/RecordList.vue";
 import RunPicker from "./components/RunPicker.vue";
 import VerdictLine from "./components/VerdictLine.vue";
-import { cases, defaultRun, runs } from "./lib/data";
+import { cases, defaultRun, runs, situationName } from "./lib/data";
 import { formatRunDate, sortByTime } from "./lib/format";
 import type { RecordFilter } from "./lib/types";
 import { useCaseFilters } from "./lib/useCaseFilters";
@@ -20,10 +20,9 @@ const records = computed(() => sortByTime(currentCase.value.records));
 const currentRun = computed(() => runs.find((r) => r.number === runNumber.value)!);
 const saved = computed(() => currentRun.value.resultsByCase.get(caseId.value));
 
-const { outcome, review, filteredCases, outcomeOptions, reviewOptions, setOutcome, setReview } = useCaseFilters(
-  cases,
-  caseId,
-  currentRun,
+const { filters, filteredCases, countCases, applyFilters } = useCaseFilters(cases, caseId, currentRun);
+const caseOptions = computed(() =>
+  filteredCases.value.map(({ case_id }) => ({ id: case_id, label: `${case_id} · ${situationName(case_id)}` })),
 );
 
 const recordFilter = ref<RecordFilter>("cited");
@@ -48,21 +47,10 @@ async function showRecord(recordId: string) {
   <AppHeader />
 
   <main class="container">
-    <div class="columns">
-      <FilterButtons
-        :label="`Filter cases by outcome in Run ${runNumber}`"
-        :options="outcomeOptions"
-        :model-value="outcome"
-        @update:model-value="setOutcome"
-      />
-      <FilterButtons
-        :label="`Filter cases by human review in Run ${runNumber}`"
-        :options="reviewOptions"
-        :model-value="review"
-        @update:model-value="setReview"
-      />
-      <CasePicker v-model="caseId" :cases="filteredCases" />
+    <div class="toolbar">
       <RunPicker v-model="runNumber" :runs="runs" :case-id="caseId" />
+      <FilterMenu :filters="filters" :count-cases="countCases" @apply="applyFilters" />
+      <CasePicker v-model="caseId" class="cases" :options="caseOptions" />
     </div>
 
     <section aria-labelledby="claim-title">
@@ -107,6 +95,19 @@ main {
   display: grid;
   gap: 28px;
   padding-block: 20px 48px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cases {
+  flex: 1;
+  min-width: min(100%, 420px);
 }
 
 .claim-title {
