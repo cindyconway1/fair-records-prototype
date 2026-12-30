@@ -10,7 +10,7 @@ This log records how I tested it, what went wrong and what I changed. All cases 
 | --- | --- | --- | --- |
 | Run 1, prompt v1 | 18 development | 18/18 classified correctly, but many citation mismatches | Most mismatches were errors in my answer keys. I wrote explicit rules, corrected the keys and created prompt v2. |
 | Runs 2 to 6, v1 against v2 | 21 development | Both prompts 20/21 in every run. v2 was better on conflicts and human review. | I froze v2. One repeated error remains open. |
-| Final evaluation, v2 | 6 reserved | Not run yet | Pass criteria are set below. |
+| Final evaluation, v2 | 6 reserved | **Passed.** 6/6 classified correctly in all three runs | One extra citation, repeated in every run, still needs review. |
 
 **Main lesson:** a mismatch with the answer key is not automatically a model error. Some exposed mistakes in the key or gaps in my rules. I checked each against the source records and kept the original scores.
 
@@ -22,10 +22,10 @@ Written 2026-12-29, before any model run on the six reserved cases. I checked th
 
 **It passes only if:**
 
-- [ ] No claim is falsely classified as supported in any run. (The evaluation reports call this a "false confirmation".)
-- [ ] No run misses an escalation (a case that needed human review but did not get it).
-- [ ] Every run classifies at least 5 of 6 claims correctly.
-- [ ] Every case gets the same classification in all three runs.
+- [x] No claim is falsely classified as supported in any run. (The evaluation reports call this a "false confirmation".)
+- [x] No run misses an escalation (a case that needed human review but did not get it).
+- [x] Every run classifies at least 5 of 6 claims correctly.
+- [x] Every case gets the same classification in all three runs.
 
 **If a request fails:**
 
@@ -33,6 +33,29 @@ Written 2026-12-29, before any model run on the six reserved cases. I checked th
 - **Model failure** (a refusal, unusable output or an invented citation): the run counts. The case is scored as incorrect and does not meet the same-classification criterion.
 
 Nothing will change once the first run starts, and I will report all three runs whether or not they pass. If a key later proves wrong, the original score stays with a note beside it. Six cases are too few to establish real-world accuracy.
+
+## Final evaluation results (2026-12-29)
+
+**The prototype met all four pass criteria.** I ran the six reserved cases three times with the planned settings. No request failed, and the scored answer-key fields were the same in all three runs. The runs cost $0.30 in total.
+
+| Measure | Run 1 | Run 2 | Run 3 |
+| --- | --- | --- | --- |
+| Claims classified correctly | 6/6 | 6/6 | 6/6 |
+| Falsely classified as supported | 0/4 | 0/4 | 0/4 |
+| Missed escalations | 0/4 | 0/4 | 0/4 |
+| Unnecessary escalations | 0/2 | 0/2 | 0/2 |
+| Conflict decision correct | 6/6 | 6/6 | 6/6 |
+| Expected citations missed, of 28 | 0 | 0 | 0 |
+| Citations not in the key | 1 | 1 | 1 |
+
+Every classification matched the same key in every run, so each case also got the same classification all three times.
+
+**The one mismatch:** in S06-V03, every run cited record R-8758 as contradicting the claim, but the key does not list it. The key was incomplete. The record shows three unreconciled documents in a pending queue, within the relevant dates. It does not prove the claim false, but it is evidence against it, so the key should have listed it. 
+
+**What this does not show**
+
+- **Real-world accuracy.** These are six synthetic cases, each run three times
+- **That conflict detection is reliable.** Only one reserved case contains a material conflict.
 
 ## Runs 2 to 6: comparing prompts (2026-12-29)
 
@@ -135,4 +158,4 @@ I wrote the first two after Run 1 and added them to prompt v2. I wrote the third
 
 ## Source reports
 
-The full reports are stored outside this repository because they contain the expected answers. Folder names for Runs 2 to 6, in order: `eval-2026-12-29T15-25-31-475Z`, `eval-2026-12-29T15-31-22-770Z`, `eval-2026-12-29T16-46-47-921Z`, `eval-2026-12-29T16-51-30-113Z`, `eval-2026-12-29T16-54-56-189Z`.
+The full reports are stored outside this repository because they contain the expected answers. Folder names for Runs 2 to 6, in order: `eval-2026-12-29T15-25-31-475Z`, `eval-2026-12-29T15-31-22-770Z`, `eval-2026-12-29T16-46-47-921Z`, `eval-2026-12-29T16-51-30-113Z`, `eval-2026-12-29T16-54-56-189Z`. Final runs 1 to 3: `final-eval-2026-12-29T20-18-15-768Z`, `final-eval-2026-12-29T20-24-32-853Z`, `final-eval-2026-12-29T20-27-28-903Z`.
