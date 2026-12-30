@@ -32,43 +32,41 @@ function start(id = "A") {
 }
 
 it("shows every case when no filter is on", () => {
-  const f = start();
-  expect(f.ids()).toEqual(["A", "B", "C", "D"]);
-  expect(f.outcomeOptions.value.map((o) => o.count)).toEqual([2, 1, 1]);
-  expect(f.reviewOptions.value.map((o) => o.count)).toEqual([3, 1]);
+  expect(start().ids()).toEqual(["A", "B", "C", "D"]);
 });
 
-it("combines both filters, and counts what each button would show", () => {
+it("combines both filters, and counts cases without applying anything", () => {
   const f = start();
-  f.setOutcome("supported");
-  expect(f.reviewOptions.value.map((o) => o.count)).toEqual([1, 1]);
-  f.setReview("required");
+  expect(f.countCases({ outcome: "supported", review: null })).toBe(2);
+  expect(f.countCases({ outcome: "contradicted", review: "not-required" })).toBe(0);
+  expect(f.ids()).toHaveLength(4);
+
+  f.applyFilters({ outcome: "supported", review: "required" });
   expect(f.ids()).toEqual(["B"]);
-  expect(f.outcomeOptions.value.map((o) => o.count)).toEqual([1, 1, 1]);
 });
 
 it("moves to the first match only when the current case does not fit", () => {
   const f = start("C");
-  f.setReview("required");
+  f.applyFilters({ outcome: null, review: "required" });
   expect(f.caseId.value).toBe("C");
-  f.setReview("not-required");
+  f.applyFilters({ outcome: null, review: "not-required" });
   expect(f.caseId.value).toBe("A");
 });
 
 it("keeps the case on a run change, and clears only the filter it no longer fits", async () => {
   const f = start("B");
-  f.setOutcome("supported");
-  f.setReview("required");
+  f.applyFilters({ outcome: "supported", review: "required" });
   f.selectedRun.value = makeRun({ B: ["supported", false] });
   await nextTick();
-  expect([f.caseId.value, f.outcome.value, f.review.value]).toEqual(["B", "supported", null]);
+  expect(f.caseId.value).toBe("B");
+  expect(f.filters.value).toEqual({ outcome: "supported", review: null });
 });
 
 it("clears both filters when the new run did not include the case", async () => {
   const f = start("B");
-  f.setOutcome("supported");
-  f.setReview("required");
+  f.applyFilters({ outcome: "supported", review: "required" });
   f.selectedRun.value = makeRun({ A: ["supported", false] });
   await nextTick();
-  expect([f.caseId.value, f.outcome.value, f.review.value]).toEqual(["B", null, null]);
+  expect(f.caseId.value).toBe("B");
+  expect(f.filters.value).toEqual({ outcome: null, review: null });
 });

@@ -6,6 +6,7 @@
   --text: #1b1a18;
   --text-muted: #625d56;
   --accent: #1f4a2c;
+  --accent-text: #ffffff;
   --supported: #1f4a2c;
   --supported-bg: #e6ebdc;
   --contradicted: #8c2318;
@@ -105,6 +106,13 @@ select {
   cursor: default;
 }
 
+.button-primary {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
 .select {
   padding: 6px 36px 6px 14px;
   appearance: none;
@@ -129,16 +137,6 @@ select {
 
 .link:hover {
   text-decoration-thickness: 2px;
-}
-
-.field-label {
-  display: block;
-  margin-bottom: 4px;
-  font-weight: 600;
-}
-
-.field-label + .select {
-  width: 100%;
 }
 
 h3 {

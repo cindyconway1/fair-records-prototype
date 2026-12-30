@@ -45,13 +45,10 @@ export type CitationSide = "supporting" | "contradicting";
 /** Which source records to list. "background" means the AI did not cite the record. */
 export type RecordFilter = "cited" | "supports" | "contradicts" | "background" | "all";
 
-export type ReviewFilter = "required" | "not-required";
-
-export interface FilterOption<T extends string> {
-  value: T;
-  label: string;
-  /** How many cases the option would show. */
-  count: number;
-  /** Class that tints the button while it is selected. */
-  activeClass: string;
+/** Which cases to list, by their result in the selected run. null means any. */
+export interface CaseFilters {
+  outcome: ClaimStatus | null;
+  review: "required" | "not-required" | null;
 }
+
+export const NO_FILTERS: CaseFilters = { outcome: null, review: null };
