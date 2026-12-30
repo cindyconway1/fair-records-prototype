@@ -6,7 +6,7 @@ import CasePicker from "./components/CasePicker.vue";
 import FilterMenu from "./components/FilterMenu.vue";
 import RecordList from "./components/RecordList.vue";
 import RunPicker from "./components/RunPicker.vue";
-import VerdictLine from "./components/VerdictLine.vue";
+import VerdictBanner from "./components/VerdictBanner.vue";
 import { cases, defaultRun, runs, situationName } from "./lib/data";
 import { formatRunDate, sortByTime } from "./lib/format";
 import type { RecordFilter } from "./lib/types";
@@ -56,7 +56,7 @@ async function showRecord(recordId: string) {
     <section aria-labelledby="claim-title">
       <h2 id="claim-title" class="claim-title">Claim from draft report</h2>
       <p class="claim">“{{ currentCase.draft_statement }}”</p>
-      <VerdictLine v-if="saved" :saved="saved" />
+      <VerdictBanner v-if="saved" :saved="saved" />
     </section>
 
     <div class="columns">
@@ -69,7 +69,7 @@ async function showRecord(recordId: string) {
       />
 
       <section class="assessment" aria-labelledby="assessment-title">
-        <h2 id="assessment-title">AI assessment</h2>
+        <h2 id="assessment-title" class="section-title">Why the AI reached this conclusion</h2>
         <!-- Keyed by case only, so expanded reasoning stays open while comparing runs. -->
         <AssessmentPanel v-if="saved" :key="caseId" :saved="saved" :records="records" @select="showRecord" />
         <div v-else class="empty" data-test="no-result">
@@ -137,18 +137,14 @@ main {
   position: sticky;
   top: 16px;
   max-height: calc(100vh - 32px);
+  /* Room for focus outlines, which scrolling areas cut off. */
+  margin: -4px;
+  padding: 4px;
   overflow-y: auto;
 }
 
-.assessment h2 {
-  display: flex;
-  align-items: center;
-  min-height: 41px;
+.assessment .section-title {
   margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-  font-size: 16px;
-  font-weight: 600;
 }
 
 .empty {

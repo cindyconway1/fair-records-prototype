@@ -6,43 +6,48 @@ import AssessmentPanel from "./AssessmentPanel.vue";
 const records = [makeRecord("R-1a"), makeRecord("R-2b")];
 const render = (...args: Parameters<typeof makeSaved>) =>
   mount(AssessmentPanel, { props: { saved: makeSaved(...args), records } });
+const fact = (wrapper: ReturnType<typeof render>, label: string) =>
+  wrapper.findAll("dl > div").find((row) => row.get("dt").text() === label)?.get("dd").text();
 
-it("collapses long reasoning until asked", async () => {
-  const reasoning = `${"word ".repeat(100)}the end.`;
-  const wrapper = render({ reasoning });
-  expect(wrapper.text()).not.toContain("the end.");
-  const more = wrapper.get(".more");
+it("shows three sentences of reasoning until asked for the rest", async () => {
+  const wrapper = render({ reasoning: "First. Second. Third. Fourth." });
+  const more = wrapper.get("[aria-expanded]");
   expect(more.text()).toBe("Read full reasoning");
+  expect(wrapper.text()).toContain("Third.");
+  expect(wrapper.text()).not.toContain("Fourth.");
+
   await more.trigger("click");
-  expect(wrapper.text()).toContain("the end.");
+  expect(wrapper.text()).toContain("Fourth.");
   expect(more.text()).toBe("Show less");
 });
 
-it("shows short reasoning in full, without a button", () => {
-  const wrapper = render({ reasoning: "Short." });
-  expect(wrapper.text()).toContain("Short.");
-  expect(wrapper.find(".more").exists()).toBe(false);
+it("offers no button when all the reasoning is showing", () => {
+  expect(render({ reasoning: "First. Second. Third." }).find("[aria-expanded]").exists()).toBe(false);
+});
+
+it("lists evidence for and against the claim", () => {
+  const wrapper = render({ supporting_record_ids: ["R-2b"] });
+  expect(fact(wrapper, "Supporting evidence")).toBe("Type R-2b R-2b");
+  expect(fact(wrapper, "Contradicting evidence")).toBe("None");
 });
 
 it("shows whether there is a material conflict", () => {
-  expect(render({ material_conflict: true }).get("[data-test=conflict]").text()).toBe("Material conflict: Yes");
-  expect(render().get("[data-test=conflict]").text()).toBe("Material conflict: No");
+  expect(fact(render({ material_conflict: true }), "Material conflict")).toBe("Yes");
+  expect(fact(render(), "Material conflict")).toBe("No");
 });
 
-it("lists unresolved questions, or uses one line when there are none", () => {
-  expect(render({ unresolved_questions: ["Who called?"] }).get("[data-test=questions] li").text()).toBe("Who called?");
-  expect(render().get("[data-test=questions]").text()).toBe("Unresolved questions: None");
+it("shows unresolved questions, or none", () => {
+  expect(fact(render({ unresolved_questions: ["Who called?"] }), "Unresolved questions")).toBe("Who called?");
+  expect(fact(render(), "Unresolved questions")).toBe("None");
 });
 
 it("gives the reasons for human review only when there are some", () => {
   const wrapper = render({}, { human_review_triggers: ["contradicted", "mixed_evidence"] });
-  expect(wrapper.get("[data-test=reasons]").text()).toBe(
-    "Reason for human review: contradicted claim, mixed evidence",
-  );
-  expect(render().find("[data-test=reasons]").exists()).toBe(false);
+  expect(fact(wrapper, "Reason for review")).toBe("contradicted claim, mixed evidence");
+  expect(fact(render(), "Reason for review")).toBeUndefined();
 });
 
-it("passes on clicks from the reasoning and the evidence list", async () => {
+it("passes on clicks from the reasoning and the evidence", async () => {
   const wrapper = render({ reasoning: "Because of R-2b.", supporting_record_ids: ["R-1a"] });
   for (const button of wrapper.findAll("button")) await button.trigger("click");
   expect(wrapper.emitted("select")).toEqual([["R-2b"], ["R-1a"]]);

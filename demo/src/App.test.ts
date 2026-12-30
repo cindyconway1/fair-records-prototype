@@ -47,7 +47,7 @@ it("keeps the case when the run changes", async () => {
 
 it("highlights, focuses and scrolls to a cited record", async () => {
   const wrapper = render();
-  const citation = wrapper.findAll(".assessment li button").find((b) => b.text().includes("R-8594"))!;
+  const citation = wrapper.findAll(".assessment dl button").find((b) => b.text().includes("R-8594"))!;
   await citation.trigger("click");
   await vi.waitFor(() => expect(scrollIntoView).toHaveBeenCalledOnce());
   expect(wrapper.get(".highlighted").attributes("id")).toBe("record-R-8594");
@@ -78,11 +78,11 @@ it("filters the cases and moves to the first match", async () => {
   expect(wrapper.get("[data-test=position]").text()).toBe("8 of 21");
   await applyFilter(wrapper, "Supported");
   expect(wrapper.get("[data-test=position]").text()).toBe("1 of 7");
-  expect(wrapper.get("[data-test=status]").text()).toContain("Supported");
+  expect(wrapper.get("[data-test=status]").text()).toBe("Supported by the records");
 
   await applyFilter(wrapper, "Not required");
   expect(wrapper.get("[data-test=position]").text()).toMatch(/of 6$/);
-  expect(wrapper.get("[data-test=review]").text()).toBe("Human review not required");
+  expect(wrapper.get("[data-test=review]").text()).toBe("Not required");
 });
 
 it("keeps the case and clears the filter when the new run has no matching result", async () => {
