@@ -11,9 +11,9 @@ beforeEach(() => {
 });
 afterEach(() => scope.stop());
 
-it("starts with the default case and run", () => {
+it("starts with the first case and the default run", () => {
   const { caseId, runNumber } = start();
-  expect([caseId.value, runNumber.value]).toEqual(["S03-V03", 5]);
+  expect([caseId.value, runNumber.value]).toEqual(["S01-V01", 5]);
 });
 
 it("restores a shared link", () => {
@@ -25,7 +25,7 @@ it("restores a shared link", () => {
 it("ignores unknown values in the link", () => {
   window.history.replaceState(null, "", "#case=S99-V99&run=42");
   const { caseId, runNumber } = start();
-  expect([caseId.value, runNumber.value]).toEqual(["S03-V03", 5]);
+  expect([caseId.value, runNumber.value]).toEqual(["S01-V01", 5]);
 });
 
 it("updates the URL when the selection changes", async () => {
