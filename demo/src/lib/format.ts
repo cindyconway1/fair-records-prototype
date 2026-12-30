@@ -20,10 +20,6 @@ export function formatRunDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", DATE);
 }
 
-export function formatRunTime(iso: string): string {
-  return `${formatRunDate(iso)}, ${new Date(iso).toLocaleTimeString("en-US", TIME)} UTC`;
-}
-
 /** Oldest first. Records without a date go last. */
 export function sortByTime(records: readonly SourceRecord[]): SourceRecord[] {
   return [...records].sort((a, b) => {

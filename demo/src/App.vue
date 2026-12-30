@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
+import AppHeader from "./components/AppHeader.vue";
 import AssessmentPanel from "./components/AssessmentPanel.vue";
 import CasePicker from "./components/CasePicker.vue";
 import FilterButtons from "./components/FilterButtons.vue";
@@ -7,7 +8,7 @@ import RecordList from "./components/RecordList.vue";
 import RunPicker from "./components/RunPicker.vue";
 import VerdictLine from "./components/VerdictLine.vue";
 import { cases, defaultRun, runs } from "./lib/data";
-import { formatRunTime, sortByTime } from "./lib/format";
+import { formatRunDate, sortByTime } from "./lib/format";
 import type { RecordFilter } from "./lib/types";
 import { useCaseFilters } from "./lib/useCaseFilters";
 import { useSelection } from "./lib/useSelection";
@@ -44,16 +45,7 @@ async function showRecord(recordId: string) {
 </script>
 
 <template>
-  <header class="top">
-    <div class="container intro">
-      <h1>Fair Records</h1>
-      <p>
-        Fair Records checks a claim from a draft supervised visitation report against the source records and flags
-        cases that a person must review.
-      </p>
-      <p><strong>These are saved AI results, not live responses,</strong> and all people and records are fictional.</p>
-    </div>
-  </header>
+  <AppHeader />
 
   <main class="container">
     <div class="columns">
@@ -70,18 +62,12 @@ async function showRecord(recordId: string) {
         @update:model-value="setReview"
       />
       <CasePicker v-model="caseId" :cases="filteredCases" />
-      <div>
-        <RunPicker v-model="runNumber" :runs="runs" :case-id="caseId" />
-        <p v-if="saved" class="muted details" data-test="details">
-          {{ saved.settings.model }} · prompt {{ saved.settings.prompt_version }} ·
-          {{ formatRunTime(saved.started_at) }}
-        </p>
-      </div>
+      <RunPicker v-model="runNumber" :runs="runs" :case-id="caseId" />
     </div>
 
-    <section class="claim" aria-labelledby="claim-title">
-      <h2 id="claim-title" class="muted">Claim being checked</h2>
-      <p class="claim-text">{{ currentCase.draft_statement }}</p>
+    <section aria-labelledby="claim-title">
+      <h2 id="claim-title" class="claim-title">Claim from draft report</h2>
+      <p class="claim">“{{ currentCase.draft_statement }}”</p>
       <VerdictLine v-if="saved" :saved="saved" />
     </section>
 
@@ -107,36 +93,35 @@ async function showRecord(recordId: string) {
       </section>
     </div>
   </main>
+
+  <footer class="container footer muted">
+    Saved AI results, not live responses<template v-if="saved"
+      >: {{ saved.settings.model }}, prompt {{ saved.settings.prompt_version }},
+      {{ formatRunDate(saved.started_at) }}</template
+    >. All people and records are fictional.
+  </footer>
 </template>
 
 <style scoped>
-.container {
-  max-width: 1120px;
-  margin-inline: auto;
-  padding-inline: 24px;
-}
-
-/* The shaded band holds what is the same for every case. Everything below it changes with the case. */
-.top {
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-muted);
-}
-
-.intro {
-  display: grid;
-  gap: 4px;
-  padding-block: var(--band-space);
-}
-
-h1 {
-  font-size: 20px;
-  font-weight: 600;
-}
-
 main {
   display: grid;
-  gap: 32px;
-  padding-block: var(--band-space) 48px;
+  gap: 28px;
+  padding-block: 20px 48px;
+}
+
+.claim-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.claim {
+  margin-block: 8px 24px;
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .columns {
@@ -144,24 +129,6 @@ main {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: 24px 40px;
-}
-
-.details {
-  margin-top: 6px;
-  font-size: 12px;
-}
-
-.claim h2 {
-  font-size: 14px;
-  font-weight: 400;
-}
-
-.claim-text {
-  margin-bottom: 12px;
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-wrap: balance;
 }
 
 /* Stays in view while the records scroll, so a citation and its record can be read together. */
@@ -189,11 +156,12 @@ main {
   gap: 12px;
 }
 
-@media (max-width: 860px) {
-  .container {
-    padding-inline: 16px;
-  }
+.footer {
+  padding-block: 20px 32px;
+  font-size: 13px;
+}
 
+@media (max-width: 860px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -204,8 +172,8 @@ main {
     overflow: visible;
   }
 
-  .claim-text {
-    font-size: 22px;
+  .claim {
+    font-size: 26px;
   }
 }
 </style>

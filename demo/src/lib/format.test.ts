@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatRecordTime, formatRunTime, previewText, reviewReason, sortByTime, splitCitations } from "./format";
+import { formatRecordTime, formatRunDate, previewText, reviewReason, sortByTime, splitCitations } from "./format";
 
 const record = (record_id: string, datetime: string) => ({ record_id, datetime, type: "", source: "", text: "" });
 
@@ -12,8 +12,8 @@ describe("formatRecordTime", () => {
   });
 });
 
-it("formatRunTime names the time zone", () => {
-  expect(formatRunTime("2026-12-28T20:40:17.273Z")).toMatch(/^Dec 28, 2026, 8:40\sPM UTC$/);
+it("formatRunDate includes the year", () => {
+  expect(formatRunDate("2026-12-28T20:40:17.273Z")).toBe("Dec 28, 2026");
 });
 
 it("sortByTime puts the oldest first and undated records last, without changing the input", () => {
