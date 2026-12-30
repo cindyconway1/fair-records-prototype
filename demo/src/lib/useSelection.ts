@@ -1,14 +1,12 @@
 import { onScopeDispose, ref, watch } from "vue";
 import { cases, defaultRun, runs } from "./data";
 
-const DEFAULT_CASE = "S03-V03";
-
 function readHash() {
   const params = new URLSearchParams(window.location.hash.slice(1));
   const caseId = params.get("case");
   const run = Number(params.get("run"));
   return {
-    caseId: cases.some((c) => c.case_id === caseId) ? caseId! : DEFAULT_CASE,
+    caseId: cases.some((c) => c.case_id === caseId) ? caseId! : cases[0]!.case_id,
     runNumber: runs.some((r) => r.number === run) ? run : defaultRun.number,
   };
 }

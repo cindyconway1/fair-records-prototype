@@ -5,7 +5,7 @@ import App from "./App.vue";
 const scrollIntoView = vi.fn();
 
 beforeEach(() => {
-  window.history.replaceState(null, "", "#");
+  window.history.replaceState(null, "", "#case=S03-V03");
   scrollIntoView.mockClear();
   Element.prototype.scrollIntoView = scrollIntoView; // jsdom does not implement scrolling
 });
@@ -23,7 +23,7 @@ async function applyFilter(wrapper: Wrapper, label: string) {
   await wrapper.get("form").trigger("submit");
 }
 
-it("opens on a case with its statement, records and saved assessment", () => {
+it("shows a case with its statement, records and saved assessment", () => {
   const wrapper = render();
   expect(wrapper.text()).toContain("The parent exceeded the agreed lateness limit without notifying staff.");
   expect(wrapper.findAll("article")).toHaveLength(4);
