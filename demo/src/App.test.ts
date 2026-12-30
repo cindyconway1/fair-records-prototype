@@ -67,7 +67,7 @@ it("clears the filter to reach a record it hides, then resets it for the next ca
   expect(wrapper.findAll("article")).toHaveLength(7);
 
   await wrapper.get("[aria-label='Case']").setValue("S03-V02");
-  expect((wrapper.get("[aria-label='Filter records']").element as HTMLSelectElement).value).toBe("cited");
+  expect(buttonNamed(wrapper, "Cited").attributes("aria-pressed")).toBe("true");
 });
 
 const selectedCase = (wrapper: Wrapper) =>

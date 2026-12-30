@@ -15,12 +15,14 @@ const SIDE = { supporting: "Supports", contradicting: "Contradicts" };
     tabindex="-1"
     :aria-label="`${record.type}, ${record.record_id}`"
   >
-    <p class="text">{{ record.text }}</p>
-    <p class="muted meta">{{ record.type }} · {{ record.source }}</p>
-    <div class="muted meta details">
+    <div class="line">
+      <h3>{{ record.type }}</h3>
+      <time class="muted" :datetime="record.datetime || undefined">{{ formatRecordTime(record.datetime) }}</time>
+    </div>
+    <p class="text">“{{ record.text }}”</p>
+    <div class="line muted meta">
       <p>
-        <span class="record-id">{{ record.record_id }}</span> ·
-        <time :datetime="record.datetime || undefined">{{ formatRecordTime(record.datetime) }}</time>
+        {{ record.source }} · <span class="record-id">{{ record.record_id }}</span>
       </p>
       <p v-if="citedAs.length > 0" class="side" data-test="side">
         {{ citedAs.map((side) => SIDE[side]).join(" · ") }}
@@ -38,29 +40,37 @@ const SIDE = { supporting: "Supports", contradicting: "Contradicts" };
 
 .record.highlighted {
   outline: none;
-  background: var(--accent-bg);
-  box-shadow: inset 3px 0 var(--accent);
+  background: var(--highlight);
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+time {
+  flex: none;
+  font-size: 14px;
 }
 
 .text {
-  margin-bottom: 6px;
-  font-size: 16px;
+  margin-block: 4px 8px;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
 .meta {
-  font-size: 12px;
-}
-
-.details {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  font-size: 13px;
 }
 
 .side {
-  flex-shrink: 0;
-  text-align: right;
+  flex: none;
 }
 </style>

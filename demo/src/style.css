@@ -16,7 +16,6 @@
   --review: #744600;
   --review-bg: #f8e9cb;
   --highlight: #fbeaa6;
-  --accent-bg: var(--highlight);
   --serif: Charter, "Bitstream Charter", "Source Serif 4", Cambria, Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }

@@ -31,11 +31,11 @@ const groups = computed<Record<RecordFilter, SourceRecordData[]>>(() => {
 });
 
 const OPTIONS: { value: RecordFilter; label: string }[] = [
-  { value: "cited", label: "All cited" },
+  { value: "cited", label: "Cited" },
   { value: "supports", label: "Supports" },
   { value: "contradicts", label: "Contradicts" },
   { value: "background", label: "Background" },
-  { value: "all", label: "All records" },
+  { value: "all", label: "All" },
 ];
 
 // Another run may cite nothing in the chosen group. Showing everything is better than an empty list.
@@ -45,25 +45,20 @@ const visible = computed(() => groups.value[active.value]);
 
 <template>
   <section aria-labelledby="records-title">
-    <div class="heading">
-      <h2 id="records-title">
-        Source records <span class="muted">{{ visible.length }} of {{ records.length }}, oldest first</span>
-      </h2>
-      <select
-        class="select filter"
-        aria-label="Filter records"
-        :value="active"
-        @change="filter = ($event.target as HTMLSelectElement).value as RecordFilter"
+    <h2 id="records-title" class="section-title">Source records</h2>
+    <div class="filters" role="group" aria-label="Filter records">
+      <button
+        v-for="option in OPTIONS"
+        :key="option.value"
+        type="button"
+        class="button filter"
+        :class="{ 'button-primary': active === option.value }"
+        :aria-pressed="active === option.value"
+        :disabled="groups[option.value].length === 0"
+        @click="filter = option.value"
       >
-        <option
-          v-for="option in OPTIONS"
-          :key="option.value"
-          :value="option.value"
-          :disabled="groups[option.value].length === 0"
-        >
-          {{ option.label }} ({{ groups[option.value].length }})
-        </option>
-      </select>
+        {{ option.label }} ({{ groups[option.value].length }})
+      </button>
     </div>
     <SourceRecord
       v-for="record in visible"
@@ -76,32 +71,18 @@ const visible = computed(() => groups.value[active.value]);
 </template>
 
 <style scoped>
-.heading {
+.filters {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 41px;
-  padding-bottom: 8px;
+  gap: 6px;
+  margin-top: 12px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 
-h2 {
-  font-size: 16px;
-  font-weight: 600;
-}
-
-h2 span {
-  margin-left: 4px;
-  font-size: 12px;
-  font-weight: 400;
-}
-
 .filter {
-  width: auto;
-  min-height: 32px;
-  padding-block: 3px;
-  font-size: 12px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 14px;
 }
 </style>

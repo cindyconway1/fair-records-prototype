@@ -1,23 +1,17 @@
 import type { ClaimStatus, SourceRecord } from "./types";
 
-const DATE = { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" } as const;
+const DAY = { month: "short", day: "numeric", timeZone: "UTC" } as const;
 const TIME = { hour: "numeric", minute: "2-digit", timeZone: "UTC" } as const;
 
 /** Record times have no zone, so they are shown exactly as written, wherever the viewer is. */
 export function formatRecordTime(datetime: string): string {
   const date = new Date(`${datetime}Z`);
   if (datetime === "" || Number.isNaN(date.getTime())) return "Date not recorded";
-  const day = date.toLocaleDateString("en-US", {
-    month: "2-digit",
-    day: "2-digit",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-  return `${day}, ${date.toLocaleTimeString("en-US", TIME)}`;
+  return `${date.toLocaleDateString("en-US", DAY)}, ${date.toLocaleTimeString("en-US", TIME)}`;
 }
 
 export function formatRunDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", DATE);
+  return new Date(iso).toLocaleDateString("en-US", { ...DAY, year: "numeric" });
 }
 
 /** Oldest first. Records without a date go last. */
