@@ -1,24 +1,23 @@
-/* Colors follow GitHub's light and dark themes. */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#ffffff, #0d1117);
-  --bg-muted: light-dark(#f6f8fa, #151b23);
-  --bg-control: light-dark(#f6f8fa, #212830);
-  --border: light-dark(#d1d9e0, #3d444d);
-  --text: light-dark(#1f2328, #f0f6fc);
-  --text-muted: light-dark(#59636e, #9198a1);
-  --accent: light-dark(#0969da, #4493f8);
-  --accent-bg: light-dark(#ddf4ff, #121d2f);
-  --success: light-dark(#116329, #3fb950);
-  --success-bg: light-dark(#dafbe1, #12261e);
-  --danger: light-dark(#a40e26, #ff7b72);
-  --danger-bg: light-dark(#ffebe9, #25171c);
-  --attention: light-dark(#7d4e00, #d29922);
-  --attention-bg: light-dark(#fff8c5, #272115);
-  --attention-border: light-dark(#d4a72c, #9e6a03);
-  /* Above and below the title, and between the dividing line and the case menu. */
-  --band-space: 48px;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+  --page: #fdf9f4;
+  --surface: #ffffff;
+  --border: #d3cdc4;
+  --text: #1b1a18;
+  --text-muted: #625d56;
+  --accent: #1f4a2c;
+  --supported: #1f4a2c;
+  --supported-bg: #e6ebdc;
+  --contradicted: #8c2318;
+  --contradicted-bg: #f7e2dc;
+  --inconclusive: #4a4640;
+  --inconclusive-bg: #ece6dc;
+  --review: #744600;
+  --review-bg: #f8e9cb;
+  --highlight: #fbeaa6;
+  --accent-bg: var(--highlight);
+  --serif: Charter, "Bitstream Charter", "Source Serif 4", Cambria, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *,
@@ -29,9 +28,9 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--page);
   color: var(--text);
-  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
 }
 
 h1,
@@ -39,7 +38,6 @@ h2,
 h3,
 p,
 ul,
-ol,
 dl,
 dd {
   margin: 0;
@@ -56,43 +54,65 @@ select {
   outline-offset: 2px;
 }
 
+.container {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
 .muted {
   color: var(--text-muted);
 }
 
-.field-label {
-  display: block;
-  margin-bottom: 4px;
-  font-weight: 600;
+.record-id {
+  font-family: var(--mono);
+  font-size: 0.85em;
 }
 
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button,
 .select {
-  width: 100%;
-  min-height: 36px;
-  padding: 5px 32px 5px 12px;
+  min-height: 40px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  appearance: none;
-  background: var(--bg-control)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23818b98' stroke-width='1.75'/%3E%3C/svg%3E")
-    no-repeat right 10px center / 16px;
-  text-overflow: ellipsis;
+  border-radius: 8px;
+  background-color: var(--surface);
   cursor: pointer;
 }
 
 .button {
-  min-height: 36px;
-  padding: 5px 14px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg-control);
-  font-weight: 500;
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+}
+
+.button:hover:not(:disabled),
+.select:hover {
+  border-color: var(--accent);
 }
 
 .button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+.select {
+  padding: 6px 36px 6px 14px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%231b1a18' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
 }
 
 .link {
@@ -101,16 +121,24 @@ select {
   background: none;
   color: var(--accent);
   text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .link:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-.record-id {
-  font-family: var(--mono);
-  font-size: 0.9em;
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.field-label + .select {
+  width: 100%;
 }
 
 h3 {
@@ -125,24 +153,30 @@ h3 .value {
 
 .status-supported {
   border-color: transparent;
-  background: var(--success-bg);
-  color: var(--success);
+  background: var(--supported-bg);
+  color: var(--supported);
 }
 
 .status-contradicted {
   border-color: transparent;
-  background: var(--danger-bg);
-  color: var(--danger);
+  background: var(--contradicted-bg);
+  color: var(--contradicted);
 }
 
 .status-inconclusive {
-  border-color: var(--border);
-  background: var(--bg-muted);
-  color: var(--text-muted);
+  border-color: transparent;
+  background: var(--inconclusive-bg);
+  color: var(--inconclusive);
 }
 
 .review-required {
-  border-color: var(--attention-border);
-  background: var(--attention-bg);
-  color: var(--attention);
+  border-color: transparent;
+  background: var(--review-bg);
+  color: var(--review);
+}
+
+@media (max-width: 860px) {
+  .container {
+    padding-inline: 16px;
+  }
 }

@@ -17,12 +17,14 @@ it("opens on a case with its statement, records and saved assessment", () => {
   const wrapper = render();
   expect(wrapper.text()).toContain("The parent exceeded the agreed lateness limit without notifying staff.");
   expect(wrapper.findAll("article")).toHaveLength(4);
-  expect(wrapper.get("[data-test=details]").text()).toMatch(/claude-sonnet-5-6 · prompt v2 · Dec 29, 2026/);
+  expect(wrapper.get("footer").text()).toMatch(/claude-sonnet-5-6, prompt v2,\s+Dec 29, 2026/);
   expect(wrapper.get("[data-test=status]").text()).toContain("Contradicted");
 });
 
-it("says that the results are saved, not live", () => {
-  expect(render().text()).toContain("These are saved AI results, not live responses,");
+it("says that the results are saved and the records are fictional", () => {
+  const footer = render().get("footer").text();
+  expect(footer).toContain("Saved AI results, not live responses");
+  expect(footer).toContain("All people and records are fictional.");
 });
 
 it("keeps the case when the run changes", async () => {
@@ -30,7 +32,7 @@ it("keeps the case when the run changes", async () => {
   await wrapper.get("#case-select").setValue("S08-V04");
   await wrapper.get("#run-select").setValue(2);
   expect((wrapper.get("#case-select").element as HTMLSelectElement).value).toBe("S08-V04");
-  expect(wrapper.get("[data-test=details]").text()).toContain("prompt v1");
+  expect(wrapper.get("footer").text()).toContain("prompt v1");
 });
 
 it("highlights, focuses and scrolls to a cited record", async () => {
