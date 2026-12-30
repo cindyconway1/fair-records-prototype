@@ -1,0 +1,59 @@
+{
+  "run_id": "75f1a674-007c-4439-b422-98a8514b78d1",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:33:55.336Z",
+  "finished_at": "2026-12-29T15:34:03.218Z",
+  "total_duration_ms": 7883,
+  "input": {
+    "case_file": "synthetic-cases/S08-V03.json",
+    "case_id": "S08-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2331,
+      "output_tokens": 1166,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7880
+  },
+  "result": {
+    "case_id": "S08-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-3378",
+      "R-d876",
+      "R-012b",
+      "R-f961",
+      "R-6962"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The agreement (R-6962) sets weekly Tuesday visits and a cancellation review period of Sep 1 to Nov 29, which is 90 days counting both end dates. The register (R-f961) shows three cancelled visits in that period (Sep 8, Oct 6 and Nov 3) and records all other visits as completed. The parent's own messages show that the parent cancelled on Sep 8 (R-3378) and Oct 6 (R-d876). For Nov 3, the desk entry (R-012b) confirms a cancellation but not who cancelled. \"PS\" may mean parent scheduling or provider staffing, and the register notes that the Nov 3 call notes were not copied into the new system. Two parent cancellations are therefore established, but attributing the third to the parent cannot be confirmed or ruled out. The records do not make incompatible assertions on this point; the problem is ambiguity and missing detail. The Nov 29 room booking and the voicemail do not bear on the statement.",
+    "unresolved_questions": [
+      "Who initiated the Nov 3 cancellation: the parent, or the provider because of staffing? The original call notes, the old system's reason-code guide, provider staffing records or the desk staff who made the entry may settle this."
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

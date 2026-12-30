@@ -1,0 +1,53 @@
+{
+  "run_id": "d8b616e6-21c7-474d-bbd0-657fad6743a0",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:32:46.319Z",
+  "finished_at": "2026-12-29T15:32:54.518Z",
+  "total_duration_ms": 8200,
+  "input": {
+    "case_file": "synthetic-cases/S04-V02.json",
+    "case_id": "S04-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2353,
+      "output_tokens": 1190,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8195
+  },
+  "result": {
+    "case_id": "S04-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-0ec4",
+      "R-a6f5",
+      "R-0b1b",
+      "R-8b02"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The mother texted at 2:17 PM that she was still at work and would not get there that day (R-0ec4). Reception recorded that she was not there at 2:11 PM, while the child had checked in and a room was available (R-0b1b). The supervisor recorded that the child's ride issue had been resolved, the mother was unable to come, and the wait was ended at 2:24 PM (R-a6f5). The plan set a 2–3 PM visit and allowed the room to be held for 20 minutes if either party was delayed (R-8b02), and the wait ended after that period. The child's transportation was delayed by a van failure (R-2e98), but the child arrived at 2:08 PM, within the hold period, so the records do not show that this delay caused the cancellation. A scheduling entry books Room B for \"family T.\" from 4–5 PM (R-7d49). The records do not show that it concerns this visit, and the plan, check-in and text exchange are all consistent with a 2 PM visit, so it does not affect the conclusion. This finding addresses only non-attendance as the reason for cancellation, not responsibility or fault for the absence.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

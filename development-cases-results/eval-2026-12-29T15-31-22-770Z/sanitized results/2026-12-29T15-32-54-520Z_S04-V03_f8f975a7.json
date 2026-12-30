@@ -1,0 +1,68 @@
+{
+  "run_id": "f8f975a7-4659-45ba-af1d-362e0f68686c",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:32:54.520Z",
+  "finished_at": "2026-12-29T15:33:03.607Z",
+  "total_duration_ms": 9087,
+  "input": {
+    "case_file": "synthetic-cases/S04-V03.json",
+    "case_id": "S04-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2301,
+      "output_tokens": 1387,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 9085
+  },
+  "result": {
+    "case_id": "S04-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-98f9",
+      "R-68c2",
+      "R-8c77",
+      "R-3a58"
+    ],
+    "contradicting_record_ids": [
+      "R-98f9",
+      "R-b609",
+      "R-68c2",
+      "R-8c77",
+      "R-3a58"
+    ],
+    "reasoning": "The visit appears to have been called off: the supervisor wrote at 15:14 that it was \"off\" (R-3a58). The records do not establish that the parent's non-attendance was the reason. The plan set the visit for 2–3 PM, with the mother travelling independently and the agency transporting the child (R-98f9). Evidence for the parent's side: the mother was not at the front desk at 14:03 (R-68c2), her 14:09 text indicates she had not yet headed over (R-8c77), and the supervisor noted that the parent had issues (R-3a58). Evidence against attributing the cancellation to her: a vehicle breakdown was logged at 13:26, with a spare driver still being checked (R-b609); the child had also not arrived by 14:03 (R-68c2); the mother reported being told not to leave until it was known whether the child could come (R-8c77); and the supervisor cited transport issues as well as parent issues (R-3a58). These accounts are not incompatible, but they are incomplete. The final transport status was not entered, the instruction the mother described is not independently documented in the supplied records, and the parent's \"issues\" are not specified. The stated cause therefore cannot be reliably confirmed or ruled out.",
+    "unresolved_questions": [
+      "Was a spare driver found, and could the child have been brought to the visit within the scheduled 2–3 PM window?",
+      "Was the mother told not to leave until the child's transport was confirmed, and if so, by whom and when?",
+      "Who cancelled the visit, when, and for what recorded reason?",
+      "What were the parent \"issues\" mentioned in the supervisor's email?",
+      "Did anyone reply to the mother's 14:09 text, and did she travel to or arrive at the visit afterward?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

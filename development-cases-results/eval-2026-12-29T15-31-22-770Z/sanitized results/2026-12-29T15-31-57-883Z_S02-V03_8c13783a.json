@@ -1,0 +1,63 @@
+{
+  "run_id": "8c13783a-3824-43f6-8864-6b534fc3450a",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:31:57.883Z",
+  "finished_at": "2026-12-29T15:32:09.147Z",
+  "total_duration_ms": 11264,
+  "input": {
+    "case_file": "synthetic-cases/S02-V03.json",
+    "case_id": "S02-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2381,
+      "output_tokens": 1594,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 11261
+  },
+  "result": {
+    "case_id": "S02-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-9447",
+      "R-84ff",
+      "R-7308"
+    ],
+    "contradicting_record_ids": [
+      "R-9447",
+      "R-67cc"
+    ],
+    "reasoning": "The statement has two parts. Missed visit: R-9447 schedules the visit for 9/29, 4–5 PM at North Room, and the 4:20 PM attendance entry (R-84ff) records that the child had arrived, the parent was not there, and the visit was cancelled at a supervisor's direction. This supports that the parent did not attend as scheduled. Without notifying: R-9447 directs that changes be called or texted to the visit desk. R-7308 reports no messages on the main line that day, which offers only limited support because the records do not show that the main line is the visit desk line, and it does not address texts or other phones. R-67cc relays the parent's statement that she let the agency know before 4. This is an unverified account that does not identify how or whom she contacted, but it directly disputes the lack of notice. It is compatible with R-7308, since she may have used another channel. The previous day's \"I'll be there\" text (R-1e5d) is not notice of an absence. The backup cell sign-out (R-7a5a) does not show whether that phone could receive visit desk messages or whether any arrived. The records therefore cannot establish whether the parent gave notice, and the statement as a whole cannot be confirmed or disproved.",
+    "unresolved_questions": [
+      "How, when and whom does the parent say she contacted before 4 PM on 9/29, and what did she communicate?",
+      "Do the visit desk's call, text and voicemail records for 9/29 show any contact from the parent?",
+      "Is the desk backup cell (R-7a5a) a number that receives visit desk calls or texts, and if so, did it receive anything from the parent while signed out?",
+      "Did the parent arrive or attempt to attend after the 4:20 PM entry, during the scheduled 4–5 PM period?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

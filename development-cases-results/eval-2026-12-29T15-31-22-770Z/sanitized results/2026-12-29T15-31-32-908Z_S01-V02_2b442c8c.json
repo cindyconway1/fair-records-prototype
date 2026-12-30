@@ -1,0 +1,63 @@
+{
+  "run_id": "2b442c8c-707c-4625-ae1f-ea3b7cec5277",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:31:32.908Z",
+  "finished_at": "2026-12-29T15:31:45.595Z",
+  "total_duration_ms": 12687,
+  "input": {
+    "case_file": "synthetic-cases/S01-V02.json",
+    "case_id": "S01-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2421,
+      "output_tokens": 1844,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 12685
+  },
+  "result": {
+    "case_id": "S01-V02",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-b320",
+      "R-b0ef"
+    ],
+    "contradicting_record_ids": [
+      "R-8c02",
+      "R-721b",
+      "R-b0ef"
+    ],
+    "reasoning": "The visit agreement (R-b0ef) requires confirmation by 3 PM Wednesday through \"visit desk, phone or text\", which for this visit was 3 PM on September 16. At 14:51, before the deadline, the parent texted the caseworker: \"Please let them know I'm coming\" (R-8c02). This would point to timely confirmation if a text to the caseworker qualifies, but the agreement as quoted does not say who may receive a text. The parent also reported trying to call the desk twice. The call log (R-721b) shows inbound desk calls answered at 13:58 and 14:22, and an unclear entry at 14:31, all before the deadline. It does not identify callers or record what was said, so it only shows a possibility that the parent reached the desk. The 15:20 scheduling entry showing no visible confirmation (R-b320) gives limited support to the statement, but it does not establish that none was made by another permitted route. These records are incomplete and ambiguous rather than incompatible, so the statement cannot be reliably confirmed or rejected.",
+    "unresolved_questions": [
+      "Does a text to the caseworker, including a request to relay the message to the desk, count as confirmation under the agreement or program practice?",
+      "Were any of the September 16 desk calls from the parent's number and, if so, did the parent confirm the visit during an answered call by 3 PM?",
+      "What does the \"14:31 --\" call log entry represent?",
+      "Is there a desk text, voicemail, in-person contact or staff note showing a confirmation by the deadline that is not visible in the scheduling system?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

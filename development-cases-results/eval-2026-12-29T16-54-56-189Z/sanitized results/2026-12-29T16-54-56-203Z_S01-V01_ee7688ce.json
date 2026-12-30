@@ -1,0 +1,54 @@
+{
+  "run_id": "ee7688ce-897f-4fd7-8a9c-93e38613d202",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:54:56.203Z",
+  "finished_at": "2026-12-29T16:55:03.139Z",
+  "total_duration_ms": 6936,
+  "input": {
+    "case_file": "synthetic-cases/S01-V01.json",
+    "case_id": "S01-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1994,
+      "output_tokens": 1009,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6932
+  },
+  "result": {
+    "case_id": "S01-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8977",
+      "R-9d87",
+      "R-7603"
+    ],
+    "reasoning": "The draft does not name a visit date. This assessment takes it to refer to the Thursday, September 17, 2026 visit, the only one with confirmation-related records. R-8977 requires confirmation by phone or text to the visit desk by 3 PM Wednesday, which for this visit was September 16. R-9d87 shows a text from the parent to the visit desk at 2:42 PM that day, 18 minutes before the deadline, saying \"yes i can make tmrw at 3.\" This meets the method, recipient and timing requirements. R-7603 shows the visit desk acknowledging receipt at 3:07 PM; the time of that reply does not change when the parent's text was sent. The blank confirmation field in R-ff52 (September 17, 8:40 AM) shows only that the scheduling log had no entry in that field. It does not show that no confirmation was sent, and it does not outweigh the timestamped message. R-bb6f shows the visit took place with both checked in, but attendance alone would not establish timely confirmation. Separately, R-3522 records a Room B booking for \"family T.\" at 4-5 PM, which differs from the 3-4 PM visit in R-bb6f. The records do not show whether that booking relates to this family, and it does not affect the confirmation question. R-84c1 (a possible pharmacy misdial) and R-9daa (the previous week's visit) do not bear on this confirmation.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": "03aac8ce-42ba-47c8-ac4a-63a6b57b3700",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:53:19.609Z",
+  "finished_at": "2026-12-29T16:53:25.138Z",
+  "total_duration_ms": 5529,
+  "input": {
+    "case_file": "synthetic-cases/S06-V01.json",
+    "case_id": "S06-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2302,
+      "output_tokens": 779,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5526
+  },
+  "result": {
+    "case_id": "S06-V01",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-087e",
+      "R-53ef"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The parent's email to the visit desk (R-087e) says they did not get any paperwork and have not sent anything. The caseworker separately reports checking the inbox, intake register and visit file, with no documentation received (R-53ef). This affirmative statement and documented search together support the draft, so the conclusion does not rest merely on a gap in the file. No supplied record indicates that documentation was submitted. R-087e has no datetime and does not name the visit date, but its reference to an emergency fits the Tuesday, October 20 cancellation (R-821a) and the visit desk's invitation to submit documentation (R-2e16). The finding reflects the position as of the October 23 review at 16:30. It does not determine whether an emergency occurred, or whether an exception should be granted, which the agreement leaves to the supervisor (R-df36).",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

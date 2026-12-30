@@ -1,0 +1,57 @@
+{
+  "run_id": "c5fcb6dd-dce3-4835-8963-b823fdf56b80",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:26:31.330Z",
+  "finished_at": "2026-12-29T15:26:40.442Z",
+  "total_duration_ms": 9112,
+  "input": {
+    "case_file": "synthetic-cases/S03-V03.json",
+    "case_id": "S03-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1907,
+      "output_tokens": 1350,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 9109
+  },
+  "result": {
+    "case_id": "S03-V03",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-e342",
+      "R-119e"
+    ],
+    "contradicting_record_ids": [
+      "R-8594",
+      "R-4998"
+    ],
+    "reasoning": "The statement is inaccurate because the parent did notify staff. At 09:53 on 12 October, before the 10 AM Monday start set in the agreement (R-119e), the parent texted the visit desk that the bus had stalled and they were running late (R-8594). The desk's 10:24 reply, \"Saw your text now\" (R-4998), confirms the text reached the desk, although it indicates it was not seen until then. The agreement accepts a call or text to the visit desk as notice.\n\nThe timing element is partly supported: the parent signed in at 10:22 (R-e342), 22 minutes after the start and beyond the 15-minute mark. However, R-119e says staff may cancel after 15 minutes if the parent has not called or texted about being late. It does not clearly set a maximum lateness that applies when notice has been given. The visit went ahead from 10:29 to 11:00 (R-0ecc).\n\nThe 4-5 PM Room B booking (R-d080) does not state a visit date and does not affect whether notice was sent. The 5 October attendance note (R-051a) concerns an earlier visit.\n\nSuggested wording: \"The parent texted the visit desk at 09:53 to say they were running late and signed in at 10:22, 22 minutes after the 10:00 start. The desk replied at 10:24, indicating the text had just been seen. The visit ran from 10:29 to 11:00.\"",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

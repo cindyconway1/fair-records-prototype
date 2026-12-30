@@ -1,0 +1,64 @@
+{
+  "run_id": "2e937508-4db3-4e26-80f5-9ad0889df3a4",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:28:09.225Z",
+  "finished_at": "2026-12-29T15:28:15.530Z",
+  "total_duration_ms": 6306,
+  "input": {
+    "case_file": "synthetic-cases/S08-V04.json",
+    "case_id": "S08-V04"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2073,
+      "output_tokens": 943,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6304
+  },
+  "result": {
+    "case_id": "S08-V04",
+    "claim_status": "inconclusive",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-9b35",
+      "R-0e54",
+      "R-42ac",
+      "R-3d09",
+      "R-c846"
+    ],
+    "contradicting_record_ids": [
+      "R-a7e2"
+    ],
+    "reasoning": "The review period ends November 17, 2026 (R-b180), so the September 21, October 19 and November 16 visits all fall within the past 90 days. Two parent cancellations are well supported: September 21 by the parent's text (R-9b35) and the attendance log (R-0e54), and October 19 by the parent's text (R-42ac) and the attendance log (R-3d09). The third, November 16, is in direct conflict. The desk note says the parent asked to cancel during a 1:55 PM conference call (R-c846). The caseworker, who reports being on that call, says the desk cancelled because no supervisor was available and that the parent asked to keep the visit and did not request cancellation during the call (R-a7e2). The attendance log confirms the visit was cancelled but records no reason (R-6f21), so it does not settle who cancelled it. The supplied records do not provide a reliable basis for preferring either account. The statement that the parent cancelled three visits therefore cannot be confirmed or ruled out.",
+    "unresolved_questions": [
+      "Who initiated the November 16 cancellation? Any call recording, contemporaneous notes from other participants, or clarification from the desk staff member and caseworker could resolve the conflict between R-c846 and R-a7e2.",
+      "Was a supervisor available for the 3 PM visit on November 16? Staffing or assignment records could help test the two accounts.",
+      "Did the parent ask to cancel the November 16 visit in any communication outside the 1:55 PM call?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "material_conflict",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

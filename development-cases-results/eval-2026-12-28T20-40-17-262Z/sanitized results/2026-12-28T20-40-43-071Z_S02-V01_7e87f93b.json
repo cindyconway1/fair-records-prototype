@@ -1,0 +1,54 @@
+{
+  "run_id": "7e87f93b-6959-4415-8889-dac32976cc52",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:40:43.071Z",
+  "finished_at": "2026-12-28T20:40:49.197Z",
+  "total_duration_ms": 6126,
+  "input": {
+    "case_file": "synthetic-cases/S02-V01.json",
+    "case_id": "S02-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1787,
+      "output_tokens": 886,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6123
+  },
+  "result": {
+    "case_id": "S02-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-42da",
+      "R-50f1",
+      "R-f40e"
+    ],
+    "reasoning": "The statement that the parent did not notify the agency is inaccurate. The schedule (R-f40e) sets the visit for Tuesday 9/29, 4–5 PM, and directs that changes be made by calling or texting the visit desk. At 2:27 PM that day, about 93 minutes before the start time, the parent texted the visit desk that they could not make it and asked to move the visit (R-42da). The desk acknowledged receipt at 2:39 PM (R-50f1). The non-attendance part of the statement is consistent with the records: the parent's message and the 5:01 PM log showing no parent arrival (R-32b3) indicate the visit was not attended. That does not support the disputed assertion of no notice. The parent's 9/28 confirmation (R-a0ed) came before the change and does not conflict with the later notice. The voicemail (R-3324) does not mention this visit. A revised draft could read: \"The parent did not attend the 9/29 visit, having notified the visit desk by text at 2:27 PM that a shift had been extended and asked to move the visit.\" The records show the reason as the parent reported it and do not independently verify it.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

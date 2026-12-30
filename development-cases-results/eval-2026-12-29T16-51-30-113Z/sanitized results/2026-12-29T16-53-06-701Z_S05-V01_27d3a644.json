@@ -1,0 +1,61 @@
+{
+  "run_id": "27d3a644-9927-47cf-aff2-efff067c9c57",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:53:06.701Z",
+  "finished_at": "2026-12-29T16:53:15.207Z",
+  "total_duration_ms": 8506,
+  "input": {
+    "case_file": "synthetic-cases/S05-V01.json",
+    "case_id": "S05-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2391,
+      "output_tokens": 1269,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8503
+  },
+  "result": {
+    "case_id": "S05-V01",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-8fed"
+    ],
+    "contradicting_record_ids": [
+      "R-8fed",
+      "R-5e19",
+      "R-e5e3"
+    ],
+    "reasoning": "The statement has two parts: that the visit was cancelled, and that the parent cancelled it. R-8fed supports the first part, recording \"Visit cxl'd per sup after call.\" On the second, the same note attributes the cancellation to the supervisor's authority, which weighs against parental cancellation. It does not say who was on the call, what was said, or whether the supervisor was acting on a parent's request. At 10:43 the mother wrote that if the child really did not want to come, she did not want to make it worse, and \"Can call when you know\" (R-5e19). This shows conditional hesitation and an expectation of further contact, not an explicit cancellation. R-e5e3 relays her later account that she was waiting on the agency's decision. That is a secondhand report of her own position and does not establish what happened on the call. The records are not incompatible with one another, but they are incomplete. They do not reliably establish whether the parent cancelled, so the statement can be neither confirmed nor ruled out.",
+    "unresolved_questions": [
+      "What does the supervisor's phone note say about the call referred to in R-8fed, including who took part and what each person said?",
+      "Did the supervisor decide to cancel, or record a cancellation requested by the mother or someone else?",
+      "Did the mother have any other contact with the agency between her 10:43 message and the 11:05 desk note in which she cancelled or agreed to cancel?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

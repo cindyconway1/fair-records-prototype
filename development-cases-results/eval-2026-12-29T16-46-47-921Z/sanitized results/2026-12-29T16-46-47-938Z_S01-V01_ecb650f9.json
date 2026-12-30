@@ -1,0 +1,54 @@
+{
+  "run_id": "ecb650f9-659c-4056-b23a-aa92e1a9a87c",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:46:47.938Z",
+  "finished_at": "2026-12-29T16:46:55.168Z",
+  "total_duration_ms": 7229,
+  "input": {
+    "case_file": "synthetic-cases/S01-V01.json",
+    "case_id": "S01-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2386,
+      "output_tokens": 1045,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7221
+  },
+  "result": {
+    "case_id": "S01-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8977",
+      "R-9d87",
+      "R-7603"
+    ],
+    "reasoning": "The visit agreement (R-8977) requires the parent to confirm by phone or text to the visit desk by 3 PM Wednesday. For the Thursday, September 17 visit, that deadline was 3 PM on Wednesday, September 16. The parent texted the visit desk at 2:42 PM that day, \"yes i can make tmrw at 3\" (R-9d87), 18 minutes before the deadline. The desk replied \"Thanks, got it\" (R-7603), acknowledging receipt. The 3:07 PM time on that reply is when the desk responded, not when the parent confirmed. The blank confirmation field in the scheduling log (R-ff52) is missing documentation. It does not assert that no confirmation was sent, so it neither shows a failure to confirm nor conflicts with the text messages. This assessment assumes the draft refers to the September 17 visit, as the draft names no date.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

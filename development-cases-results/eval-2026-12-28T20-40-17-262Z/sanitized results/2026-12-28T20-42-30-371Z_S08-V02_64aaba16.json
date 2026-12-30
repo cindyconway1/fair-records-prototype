@@ -1,0 +1,53 @@
+{
+  "run_id": "64aaba16-638a-4189-a2c6-61c2ae74800f",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:42:30.371Z",
+  "finished_at": "2026-12-28T20:42:37.546Z",
+  "total_duration_ms": 7175,
+  "input": {
+    "case_file": "synthetic-cases/S08-V02.json",
+    "case_id": "S08-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2022,
+      "output_tokens": 1090,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7172
+  },
+  "result": {
+    "case_id": "S08-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-5c74",
+      "R-e1d6",
+      "R-5633",
+      "R-81a7"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "Three cancellations are documented within the Sep 1 to Nov 29, 2026 review period set in the visit agreement (R-7645), which is 90 days inclusive. On Sep 8, the parent texted that training had been added and they needed to cancel (R-5c74). On Oct 6, the parent emailed asking to cancel that day's visit (R-e1d6). On Nov 3, a phone note records that \"Pt\" called to request cancellation because of a work shift conflict (R-5633); \"Pt\" is read here as the parent. The register extract lists the same three dates as cancellations and states that all other visits in the period were completed (R-81a7). The register does not itself say who cancelled, so attribution rests on the three contemporaneous records. Its \"Ocotber 6\" is an evident typo that matches the Oct 6 email. The Oct 27 message reports lateness, not a cancellation (R-0037). The message to family K. concerns a different family (R-4880), and the family T. room booking records no cancellation (R-329f). This finding concerns only who cancelled and how often, not whether the cancellations were justified or how they should be treated under agency policy.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

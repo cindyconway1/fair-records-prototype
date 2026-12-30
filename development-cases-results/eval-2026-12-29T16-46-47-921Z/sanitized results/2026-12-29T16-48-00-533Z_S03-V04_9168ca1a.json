@@ -1,0 +1,58 @@
+{
+  "run_id": "9168ca1a-7c05-4346-9c66-96de44287745",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:48:00.533Z",
+  "finished_at": "2026-12-29T16:48:08.416Z",
+  "total_duration_ms": 7883,
+  "input": {
+    "case_file": "synthetic-cases/S03-V04.json",
+    "case_id": "S03-V04"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2327,
+      "output_tokens": 1190,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7880
+  },
+  "result": {
+    "case_id": "S03-V04",
+    "claim_status": "supported",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-6a09",
+      "R-b723",
+      "R-c2f8",
+      "R-43be"
+    ],
+    "contradicting_record_ids": [
+      "R-8c41"
+    ],
+    "reasoning": "The agreement (R-6a09) sets a 10:00 start on Mondays (19 October 2026 is a Monday) and allows cancellation after 15 minutes if the parent has not called or texted the visit desk about being late. The parent signed in at 10:23 (R-b723), 23 minutes after the start and 8 minutes past the 15-minute limit. On notification, the desk log (R-8c41) records a 9:50 call from the Family T parent, which conflicts with the desk audit (R-43be) and matters to the conclusion. The audit resolves this: the recording shows the caller was from family K, the note was entered under the wrong family, and no call or text from family T was found before sign-in. The parent's own message (R-c2f8) also says they did not call or text before arriving, and gives a dead phone as the reason. The statement is therefore supported on both lateness and lack of notification. This finding does not address fault or whether the cancellation was appropriate.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "material_conflict",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,59 @@
+{
+  "run_id": "3225ae30-a012-40b1-a8f1-6d42899b3abc",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:27:06.400Z",
+  "finished_at": "2026-12-29T15:27:14.594Z",
+  "total_duration_ms": 8194,
+  "input": {
+    "case_file": "synthetic-cases/S05-V01.json",
+    "case_id": "S05-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1999,
+      "output_tokens": 1235,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8192
+  },
+  "result": {
+    "case_id": "S05-V01",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-5e19",
+      "R-e5e3",
+      "R-8fed"
+    ],
+    "reasoning": "The records do not show that the parent cancelled the October 10 visit, scheduled for 11:00 AM (R-e413), but they also do not conclusively rule it out. At 10:31 the caregiver reported that the child was refusing to go and that the caregiver was trying to talk it through (R-5d08). At 10:43 the mother wrote, \"If they really don't want to come I don't want to make it worse. Can call when you know\" (R-5e19). This is conditional and appears to await further information; it is not an explicit cancellation. The caseworker later relayed the mother's account that she was waiting on the agency's decision (R-e5e3). The 11:05 desk note says the visit was cancelled \"per sup after call\" (R-8fed), which points to a supervisor's decision or instruction. It does not say who was on the call, what was said or whether the mother asked to cancel. The records marked as contradicting weigh against the draft but do not establish that it is false. They are not materially inconsistent with one another. The supervisor's phone note, which the caseworker says is still needed (R-e5e3), is not among the supplied records.",
+    "unresolved_questions": [
+      "What does the supervisor's phone note record about the call referred to in the desk note, including who took part and what was said?",
+      "Who made the cancellation decision, and on what basis?",
+      "Did the mother communicate again between 10:43 and 11:05, including any request or agreement to cancel?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

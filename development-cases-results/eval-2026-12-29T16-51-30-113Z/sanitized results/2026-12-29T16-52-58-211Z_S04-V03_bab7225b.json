@@ -1,0 +1,67 @@
+{
+  "run_id": "bab7225b-6e44-4ca8-a44a-055012601449",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:52:58.211Z",
+  "finished_at": "2026-12-29T16:53:06.698Z",
+  "total_duration_ms": 8488,
+  "input": {
+    "case_file": "synthetic-cases/S04-V03.json",
+    "case_id": "S04-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2301,
+      "output_tokens": 1291,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8485
+  },
+  "result": {
+    "case_id": "S04-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-3a58",
+      "R-68c2",
+      "R-98f9"
+    ],
+    "contradicting_record_ids": [
+      "R-3a58",
+      "R-b609",
+      "R-8c77",
+      "R-68c2",
+      "R-98f9"
+    ],
+    "reasoning": "Cancellation: The supervisor's 15:14 email (R-3a58) says the visit was off, which supports that part of the statement.\n\nParent attendance: The plan set the visit for 2–3 PM, with the mother travelling independently (R-98f9). She was not at the front desk at 14:03 (R-68c2), and at 14:09 she asked whether she still needed to head over (R-8c77), so she had apparently not left. This does not establish whether she attended later or why the visit was cancelled.\n\nCause: The statement attributes the cancellation solely to the parent's non-attendance, but other evidence points to a possible transport cause. The agency was responsible for bringing the child (R-98f9). The transport provider logged a vehicle breakdown at 13:26, with a spare driver still being checked and no final status (R-b609). The child was also not at the desk at 14:03 (R-68c2). The mother reported being told not to leave until it was known whether the child could come (R-8c77); the records do not independently confirm that instruction. The supervisor cites issues with both parent and transport without describing them or saying which led to the cancellation (R-3a58).\n\nThese records are incomplete but not incompatible, so there is no material conflict. The causal claim can be neither confirmed nor ruled out.",
+    "unresolved_questions": [
+      "Did the transport provider secure a spare driver, and was the child ever able to get to the visit, and by what time?",
+      "Was the mother told not to leave until the child's transport was confirmed, and if so, by whom and when?",
+      "Did anyone answer the mother's 14:09 text, what was she told, and did she later travel to or arrive at the visit?",
+      "Who cancelled the visit, when, and for what stated reason?",
+      "What parent issue was the supervisor referring to in the 15:14 email?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,53 @@
+{
+  "run_id": "ea4dfc95-31e4-41ec-b935-18ab9e2623aa",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:56:48.752Z",
+  "finished_at": "2026-12-29T16:56:53.958Z",
+  "total_duration_ms": 5207,
+  "input": {
+    "case_file": "synthetic-cases/S06-V02.json",
+    "case_id": "S06-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2015,
+      "output_tokens": 768,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5204
+  },
+  "result": {
+    "case_id": "S06-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-54d1",
+      "R-e5ca"
+    ],
+    "reasoning": "The parent emailed a tow operator receipt to the visit desk on Oct 20 at 16:02 (R-54d1). The desk's intake log confirms that a one-page tow receipt, dated Oct 20 at 10:09 AM, was received and saved to the visit file (R-e5ca). This fits the parent's text that morning reporting that their car had been hit and that they would send the tow receipt (R-b1c0). The statement that no documentation was provided is therefore inaccurate. The receipt itself is not among the supplied records, so this finding does not assess what it shows about the cause of the tow or whether it is sufficient for an exception. The visit agreement leaves the exception decision to the supervisor (R-6787), and the supervisor's note shows the request as pending (R-6669). A more accurate wording would be: \"The parent submitted a tow operator receipt dated Oct 20, which the visit desk received that day; the emergency exception request was pending as of Oct 21.\"",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

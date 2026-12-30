@@ -1,0 +1,53 @@
+{
+  "run_id": "3875c7c1-dcd9-424c-87c1-d7f6c470b426",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:27:25.706Z",
+  "finished_at": "2026-12-29T15:27:30.310Z",
+  "total_duration_ms": 4604,
+  "input": {
+    "case_file": "synthetic-cases/S06-V02.json",
+    "case_id": "S06-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2015,
+      "output_tokens": 713,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 4601
+  },
+  "result": {
+    "case_id": "S06-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-54d1",
+      "R-e5ca"
+    ],
+    "reasoning": "The parent emailed a tow operator receipt to the visit desk on Oct 20 at 16:02 (R-54d1). The visit desk's intake log confirms that a one-page tow receipt, dated Oct 20 at 10:09 AM, was received and saved to the visit file (R-e5ca). This is consistent with the parent's earlier text reporting that their car was hit that morning and promising the tow receipt (R-b1c0). The statement that the parent provided no documentation is therefore inaccurate. This finding does not establish that the receipt is sufficient for an emergency exception. The visit agreement leaves that decision to the supervisor (R-6787), and the supervisor's note shows the request was still pending on Oct 21 (R-6669). A possible revision is: \"The parent submitted a tow receipt on Oct 20; the emergency exception request was pending as of Oct 21.\"",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

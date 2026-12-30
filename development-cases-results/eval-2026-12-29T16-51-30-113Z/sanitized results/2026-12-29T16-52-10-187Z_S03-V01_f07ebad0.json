@@ -1,0 +1,62 @@
+{
+  "run_id": "f07ebad0-6549-441a-b714-936b6558f6b8",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:52:10.187Z",
+  "finished_at": "2026-12-29T16:52:26.875Z",
+  "total_duration_ms": 16688,
+  "input": {
+    "case_file": "synthetic-cases/S03-V01.json",
+    "case_id": "S03-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2480,
+      "output_tokens": 2538,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 16686
+  },
+  "result": {
+    "case_id": "S03-V01",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-18a1",
+      "R-afd4"
+    ],
+    "contradicting_record_ids": [
+      "R-9185",
+      "R-90bb",
+      "R-afd4"
+    ],
+    "reasoning": "The lateness part is supported. The agreement (R-afd4) sets a Monday 10 AM visit and a 15-minute threshold for unannounced arrivals, and reception shows the parent signed in at 10:23 on Monday, October 12 (R-18a1), 23 minutes after the scheduled start. The 'without notifying staff' part cannot be determined. The parent reports leaving a voicemail about traffic around 9:50 (R-9185). The morning clerk separately recalls a late message that morning, 'maybe for the 10', with no name taken, and says the box was then cleared (R-90bb). This is some evidence of notice, but it does not establish who called, when, or what was said. The absence of new messages in the shared voicemail does not show that no message was left, because the clerk clears messages after reading them (R-9185). The 12:20 pharmacy voicemail does not resolve whether an earlier message came from the parent. These records leave a gap but do not make incompatible assertions about notice. The 4-5 PM Room B booking for 'family T.' (R-9930) is not clearly linked to this parent or shown to replace the 10 AM visit. The note that the visit did not start because the room was needed at 11 (R-26fa) does not establish whether notice was given.",
+    "unresolved_questions": [
+      "Was the late message the morning clerk recalls from the parent, and was it about this 10 AM visit? Phone-system call logs, deleted-message recovery or the clerk's further recollection may help.",
+      "Does a voicemail on the shared line count as notifying the visit desk under the agreement?",
+      "Does the 4-5 PM booking for 'family T.' (R-9930) relate to this parent, and if so, had the 10 AM visit been rescheduled?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

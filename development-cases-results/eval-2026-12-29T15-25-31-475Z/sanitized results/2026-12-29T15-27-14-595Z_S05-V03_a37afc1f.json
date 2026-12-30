@@ -1,0 +1,53 @@
+{
+  "run_id": "a37afc1f-b364-4b59-a027-dcf885cad3ac",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:27:14.595Z",
+  "finished_at": "2026-12-29T15:27:19.310Z",
+  "total_duration_ms": 4714,
+  "input": {
+    "case_file": "synthetic-cases/S05-V03.json",
+    "case_id": "S05-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1813,
+      "output_tokens": 660,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 4711
+  },
+  "result": {
+    "case_id": "S05-V03",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-840e",
+      "R-edef"
+    ],
+    "reasoning": "This assumes \"the parent\" means the mother, the only parent identified in the records. At 10:40 she reported being in the waiting room and willing to wait if more time was needed (R-edef). The supervisor's note records that the child declined both a brief doorway greeting and the quiet room and became upset, that the visit attempt was ended, and that the mother remained available (R-840e). This is affirmative evidence that the mother did not cancel. Consistent context: the visit was scheduled for 11 AM with the mother planning to attend (R-03ab), and the caregiver reported before the visit that the child did not want to go in (R-ebba). Suggested neutral wording: \"The visit attempt was ended after the child declined a brief doorway greeting and the quiet room and became upset; the mother remained available.\" This describes what was observed and does not attribute responsibility.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

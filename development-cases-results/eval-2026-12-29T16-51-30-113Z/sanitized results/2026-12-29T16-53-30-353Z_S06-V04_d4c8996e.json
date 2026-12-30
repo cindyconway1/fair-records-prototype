@@ -1,0 +1,59 @@
+{
+  "run_id": "d4c8996e-9a87-4a50-9f00-d3704f576c65",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:53:30.353Z",
+  "finished_at": "2026-12-29T16:53:37.110Z",
+  "total_duration_ms": 6757,
+  "input": {
+    "case_file": "synthetic-cases/S06-V04.json",
+    "case_id": "S06-V04"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2336,
+      "output_tokens": 939,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6754
+  },
+  "result": {
+    "case_id": "S06-V04",
+    "claim_status": "contradicted",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-7a36",
+      "R-e842"
+    ],
+    "contradicting_record_ids": [
+      "R-5c10",
+      "R-2b64",
+      "R-e842"
+    ],
+    "reasoning": "The visit desk asked for the urgent care attendance note by noon on Thursday, Nov 5 (R-e842). Agency reception recorded receiving that note in person at 10:48 that day under Receipt 1842 (R-5c10). The records coordinator matched the receipt to Family M, reviewed the Nov 3 note with a legible date and provider signature, and scanned it into the case record at 11:20 (R-2b64). Both entries are before the deadline. The caseworker note says no emergency documentation had been received by the noon deadline (R-7a36). This materially conflicts with the receipt and register, which settle the point: the requested documentation was received on time. The records do not show why the caseworker note says otherwise. This finding concerns only timely submission, not whether the absence qualifies as an emergency under any agency standard.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "material_conflict",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

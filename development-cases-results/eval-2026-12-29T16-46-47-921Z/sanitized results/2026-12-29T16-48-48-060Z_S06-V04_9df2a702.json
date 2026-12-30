@@ -1,0 +1,59 @@
+{
+  "run_id": "9df2a702-4b3a-444d-90ed-a59e9c1f2519",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:48:48.060Z",
+  "finished_at": "2026-12-29T16:48:53.473Z",
+  "total_duration_ms": 5414,
+  "input": {
+    "case_file": "synthetic-cases/S06-V04.json",
+    "case_id": "S06-V04"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2336,
+      "output_tokens": 685,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5411
+  },
+  "result": {
+    "case_id": "S06-V04",
+    "claim_status": "contradicted",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-7a36",
+      "R-e842"
+    ],
+    "contradicting_record_ids": [
+      "R-5c10",
+      "R-2b64",
+      "R-e842"
+    ],
+    "reasoning": "The visit desk asked for the urgent care attendance note by noon on Thursday, Nov 5 (R-e842). Agency reception recorded receiving it in person at 10:48 that day under Receipt 1842 (R-5c10). The records coordinator matched that receipt to Family M, reviewed the Nov 3 note and scanned it into the case record at 11:20, noting a legible date and provider signature (R-2b64). Both entries precede the deadline. The caseworker's 16:35 note says no documentation had been received by noon (R-7a36). This directly and materially conflicts with the intake and register entries, which are specific, earlier in time and consistent with each other, and so establish that the note was provided on time. The records do not show why the caseworker's note differs. This finding concerns only whether the requested documentation was submitted by the deadline, not any agency decision about the missed visit.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "material_conflict",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

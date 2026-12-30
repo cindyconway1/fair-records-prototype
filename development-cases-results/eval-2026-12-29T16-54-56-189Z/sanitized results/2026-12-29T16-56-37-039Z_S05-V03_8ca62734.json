@@ -1,0 +1,53 @@
+{
+  "run_id": "8ca62734-3b7f-4e76-802d-02091ca1017d",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:56:37.039Z",
+  "finished_at": "2026-12-29T16:56:42.055Z",
+  "total_duration_ms": 5017,
+  "input": {
+    "case_file": "synthetic-cases/S05-V03.json",
+    "case_id": "S05-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1813,
+      "output_tokens": 694,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5014
+  },
+  "result": {
+    "case_id": "S05-V03",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-840e",
+      "R-edef"
+    ],
+    "reasoning": "The mother texted at 10:40 that she was in the waiting room and would wait if more time was needed (R-edef). The 11:14 visit note records that the child declined both a brief doorway greeting and the quiet room and became upset, that the visit attempt was ended, and that the mother remained available (R-840e). This affirmatively shows that the mother attended and stayed available, rather than cancelling. The schedule (R-03ab) and the caregiver's 10:24 text about the child not wanting to go in (R-ebba) are consistent with this account. The caseworker's follow-up about a gradual return (R-bc94) does not indicate any parental cancellation, and the program manager's reminder (R-4b97) is unrelated. A more accurate wording would be: \"The visit attempt was ended after the child declined the offered contact options and became upset; the mother remained available.\" This assumes \"the parent\" refers to the mother, the only parent identified in the records.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

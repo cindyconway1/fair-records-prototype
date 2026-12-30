@@ -1,0 +1,52 @@
+{
+  "run_id": "8210cab4-ac32-4d92-8109-cc893038bed8",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:27:49.358Z",
+  "finished_at": "2026-12-29T15:27:55.501Z",
+  "total_duration_ms": 6143,
+  "input": {
+    "case_file": "synthetic-cases/S07-V03.json",
+    "case_id": "S07-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1824,
+      "output_tokens": 924,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6139
+  },
+  "result": {
+    "case_id": "S07-V03",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-9de2",
+      "R-55ed",
+      "R-5acb"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "R-5acb sets the agreed pickup at the east entrance of the father's apartment at 12:40 PM on Nov 4. R-9de2 records that the driver reached the east entrance at 12:43, waited until 12:55, called twice and found no passenger. In R-55ed, sent at 1:01 PM, the father says he was at the grocery store and missed the car, which corroborates his absence. R-5acb provides the agreed time and place rather than direct evidence of absence. R-52c6 (no vehicle to return before the visit ends) and R-bc33 (visit did not take place) describe what followed and do not independently show where the father was. R-46db lists a 4-5 PM room booking for \"family T.\", while R-5acb gives a 1 PM visit start. The records do not show whether this booking relates to the same visit, and it does not bear on whether the father was at the pickup location. The finding is limited to his absence when the driver arrived. It does not address responsibility for the missed pickup or visit, including any significance of the driver arriving three minutes after the scheduled time.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

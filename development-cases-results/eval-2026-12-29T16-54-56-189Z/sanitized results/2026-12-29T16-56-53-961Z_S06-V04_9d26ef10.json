@@ -1,0 +1,57 @@
+{
+  "run_id": "9d26ef10-0182-456b-97c0-11dae8f2afb3",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:56:53.961Z",
+  "finished_at": "2026-12-29T16:56:59.771Z",
+  "total_duration_ms": 5811,
+  "input": {
+    "case_file": "synthetic-cases/S06-V04.json",
+    "case_id": "S06-V04"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1944,
+      "output_tokens": 833,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5808
+  },
+  "result": {
+    "case_id": "S06-V04",
+    "claim_status": "contradicted",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-7a36"
+    ],
+    "contradicting_record_ids": [
+      "R-5c10",
+      "R-2b64"
+    ],
+    "reasoning": "The visit desk asked for the urgent care attendance note by noon on Thursday, November 5 (R-e842). Agency reception recorded receiving it in person at 10:48 that day under Receipt 1842 (R-5c10), 72 minutes before the deadline. The records coordinator matched that receipt to Family M, reviewed a note dated November 3 with a legible date and provider signature, and scanned it into the case record (R-2b64, 11:20).\n\nThe caseworker's 16:35 entry saying no documentation had been received by noon (R-7a36) directly conflicts with these records. The specific, contemporaneous receipt and register entries outweigh it. The records do not show why the caseworker's note differs; one possibility, not established, is that the caseworker had not checked the emergency documentation tray or the updated case record. R-7a36 should be reconciled or corrected before the draft relies on it.\n\nThis finding addresses only whether the requested note was provided on time. It does not decide whether the agency accepts the note as establishing an emergency or excusing the missed visit. The records show the deadline was set by the visit desk but contain no explicit reply from the parent agreeing to it, so \"requested deadline\" would be more precise wording.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "material_conflict",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

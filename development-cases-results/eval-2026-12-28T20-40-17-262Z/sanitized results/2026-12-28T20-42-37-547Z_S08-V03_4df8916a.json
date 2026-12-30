@@ -1,0 +1,56 @@
+{
+  "run_id": "4df8916a-b30f-4cbd-a982-4a8af9f3cb02",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:42:37.547Z",
+  "finished_at": "2026-12-28T20:42:45.321Z",
+  "total_duration_ms": 7774,
+  "input": {
+    "case_file": "synthetic-cases/S08-V03.json",
+    "case_id": "S08-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1939,
+      "output_tokens": 1166,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7771
+  },
+  "result": {
+    "case_id": "S08-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-3378",
+      "R-d876"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The review period set in R-6962 is Sep 1 to Nov 29, 2026, which is 90 days counting both end dates. The register (R-f961) marks only three visits as cancelled in this system (Sep 8, Oct 6 and Nov 3) and states that all others were completed. The parent's own messages show that the parent cancelled on Sep 8 (R-3378) and Oct 6 (R-d876). These two records support only part of the statement. The Nov 3 desk entry (R-012b) confirms a cancellation but records only \"PS\", which may mean parent scheduling or provider staffing. The register notes that the Nov 3 call notes were not copied into the new system, so the supplied records do not show who cancelled. The statement therefore cannot be confirmed or ruled out. This is an ambiguity and documentation gap rather than a conflict between records. R-8cd8 (a room booking) and R-6924 (an apparent misdialed pharmacy call) do not help determine who cancelled any of the three visits. The records currently support saying that the parent cancelled at least two visits in the period, and that a third visit, on Nov 3, was cancelled with the initiating party unclear.",
+    "unresolved_questions": [
+      "Who initiated the Nov 3 cancellation: the parent or the provider? Possible sources include the original Nov 3 call notes in the old system, the legacy reason-code definitions, the staff member who made the entry, or provider staffing records for that date."
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

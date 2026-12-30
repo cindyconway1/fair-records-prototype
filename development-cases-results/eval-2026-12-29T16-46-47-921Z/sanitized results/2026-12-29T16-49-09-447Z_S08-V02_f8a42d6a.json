@@ -1,0 +1,54 @@
+{
+  "run_id": "f8a42d6a-904c-4260-98e7-431791b4a265",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:49:09.447Z",
+  "finished_at": "2026-12-29T16:49:16.613Z",
+  "total_duration_ms": 7166,
+  "input": {
+    "case_file": "synthetic-cases/S08-V02.json",
+    "case_id": "S08-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2414,
+      "output_tokens": 1032,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7163
+  },
+  "result": {
+    "case_id": "S08-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-5c74",
+      "R-e1d6",
+      "R-5633",
+      "R-81a7",
+      "R-7645"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-7645) sets a weekly Tuesday visit and a cancellation review period of Sep 1 through Nov 29, 2026, which is 90 days inclusive. Three parent cancellations fall within it: Sep 8, by parent text citing added training (R-5c74); Oct 6, by parent email asking to cancel that day's visit (R-e1d6); and Nov 3, by phone for a work shift conflict (R-5633). R-5633 uses \"Pt\", read here as \"parent\" in context. The register (R-81a7) independently lists three cancellations on those dates and reports all other visits in the period as completed. It does not say who cancelled, so attribution rests on the three contemporaneous communications. Its misspelling \"Ocotber 6\" is an evident typo for October 6 and matches the email. The Oct 27 message reports lateness, not a cancellation. The statement concerns only who cancelled and how often, and implies nothing about whether the reasons were justified.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

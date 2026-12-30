@@ -1,0 +1,54 @@
+{
+  "run_id": "bdc75658-fa91-44b4-b162-8e73313f7e14",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:53:25.142Z",
+  "finished_at": "2026-12-29T16:53:30.351Z",
+  "total_duration_ms": 5209,
+  "input": {
+    "case_file": "synthetic-cases/S06-V02.json",
+    "case_id": "S06-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2407,
+      "output_tokens": 756,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5206
+  },
+  "result": {
+    "case_id": "S06-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-b1c0",
+      "R-54d1",
+      "R-e5ca"
+    ],
+    "reasoning": "The parent texted on Oct 20 that their car had been hit that morning, that they could not get there, and that they would send the tow receipt (R-b1c0). Later that day the parent emailed a tow operator receipt (R-54d1), and the visit desk logged receiving a one-page tow receipt dated Oct 20 at 10:09 AM and saved it to the visit file (R-e5ca). These records are consistent and show that documentation relating to the reported emergency was provided, so the statement that none was provided is inaccurate. This finding does not address whether the receipt is sufficient for an emergency exception. That decision belongs to the supervisor, and the request is noted as pending.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,54 @@
+{
+  "run_id": "631583a9-0221-4a0c-8777-4c3e1782a1e6",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:48:42.981Z",
+  "finished_at": "2026-12-29T16:48:48.058Z",
+  "total_duration_ms": 5077,
+  "input": {
+    "case_file": "synthetic-cases/S06-V02.json",
+    "case_id": "S06-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2407,
+      "output_tokens": 736,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5074
+  },
+  "result": {
+    "case_id": "S06-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-54d1",
+      "R-e5ca",
+      "R-b1c0"
+    ],
+    "reasoning": "The parent did provide documentation. On Oct 20 at 11:41, the parent reported that their car had been hit that morning and said a tow receipt would follow (R-b1c0). At 16:02, the parent emailed the visit desk an attached tow operator receipt (R-54d1). At 16:18, the visit desk logged receiving a one-page tow receipt dated Oct 20 at 10:09 AM and saved it to the visit file (R-e5ca). R-b1c0 is not itself documentation, but it links the receipt to the reported emergency. No supplied record indicates that documentation was not provided, and the records do not conflict. This finding does not address whether the receipt is sufficient for an emergency exception, which the supervisor decides.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

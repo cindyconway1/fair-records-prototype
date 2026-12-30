@@ -1,0 +1,55 @@
+{
+  "run_id": "e0d52519-27c2-4d69-9495-de0b8f62390f",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:27:19.311Z",
+  "finished_at": "2026-12-29T15:27:25.704Z",
+  "total_duration_ms": 6393,
+  "input": {
+    "case_file": "synthetic-cases/S06-V01.json",
+    "case_id": "S06-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1910,
+      "output_tokens": 869,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6390
+  },
+  "result": {
+    "case_id": "S06-V01",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-087e",
+      "R-53ef"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The parent's email (R-087e) says they did not get any paperwork and have not sent anything. The caseworker's note (R-53ef, October 23 at 4:30 PM) independently reports that the inbox, intake register and visit file were checked and no documentation had been received. The conclusion therefore rests on affirmative statements and a described search, not merely on a gap in the records. R-821a (parent's October 20 cancellation) and R-2e16 (invitation to submit documentation) give context. R-087e has no datetime; its \"Fri\" header and content are consistent with Friday, October 23, but the exact date is not established. No supplied record conflicts with the statement. The support is limited to documentation provided up to the time of the review. A clearer wording would be: \"As of the October 23, 2026 report review, no documentation of the emergency had been received from the parent.\" This finding does not address whether an emergency occurred or whether an exception should be granted.",
+    "unresolved_questions": [
+      "If the report is finalized or issued after the October 23 review, has the parent submitted any documentation since then?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

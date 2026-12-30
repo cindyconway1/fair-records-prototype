@@ -1,0 +1,53 @@
+{
+  "run_id": "61a37a3f-8fe8-4508-b494-8a2bdbd2e300",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:48:08.418Z",
+  "finished_at": "2026-12-29T16:48:15.772Z",
+  "total_duration_ms": 7354,
+  "input": {
+    "case_file": "synthetic-cases/S04-V02.json",
+    "case_id": "S04-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2353,
+      "output_tokens": 1004,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7350
+  },
+  "result": {
+    "case_id": "S04-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-0ec4",
+      "R-a6f5",
+      "R-0b1b",
+      "R-8b02"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit was planned for 2–3 PM on October 14, with mother arranging her own transportation (R-8b02). The child checked in at 2:08, a room was available, and mother was not there (R-0b1b). At 2:17 mother told the visit desk she was still at work and would not get there that day (R-0ec4). The supervisor recorded that mother was unable to come, ended the wait and sent the child back at 2:24 (R-a6f5). The child's transportation had been delayed, but the child arrived within the plan's 20-minute delay window (R-8b02), and the supervisor noted the ride issue was resolved. The records therefore show the visit did not proceed because mother did not attend. This finding does not assess fault or whether her absence was excused.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

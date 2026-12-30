@@ -1,0 +1,51 @@
+{
+  "run_id": "2e00b449-b749-4ab6-bf51-b5c2e3ba3557",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:48:37.397Z",
+  "finished_at": "2026-12-29T16:48:42.977Z",
+  "total_duration_ms": 5580,
+  "input": {
+    "case_file": "synthetic-cases/S06-V01.json",
+    "case_id": "S06-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2302,
+      "output_tokens": 754,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5578
+  },
+  "result": {
+    "case_id": "S06-V01",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-53ef",
+      "R-087e"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The caseworker's note of 2026-10-23 at 16:30 (R-53ef) records that the inbox, intake register and visit file were checked and no documentation had been received. The parent's email to the visit desk (R-087e) independently states that they did not get any paperwork and had not sent anything. The email has no datetime and shows only \"Fri\", and it does not name the incident date. In context it appears to refer to the 2026-10-20 cancellation (R-821a, R-2e16), and it is consistent with the caseworker's check. No supplied record shows that documentation was provided. The conclusion reflects the records as of the 2026-10-23 review. It does not address whether an emergency occurred, why no documentation was sent, or whether any exception should be granted.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}
