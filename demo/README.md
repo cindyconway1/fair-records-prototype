@@ -19,6 +19,12 @@ npm run dev
 | `npm run build` | Checks types, then builds the static site in `demo/dist/` |
 | `npm run preview` | Serves the built site locally |
 
+The local site opens at `/fair-records-prototype/`, the same path it has on GitHub Pages. Vite prints the full address when it starts.
+
+## Deployment
+
+Each push to `main` tests, builds and publishes the site to GitHub Pages, using [deploy.yml](../.github/workflows/deploy.yml). To publish without a push, open **Actions > Deploy demo to GitHub Pages** on GitHub and choose **Run workflow**. Only `demo/dist/` is published, and no API key or secret is needed.
+
 ## Where the data comes from
 
 The build reads these files directly from the repository, so there is no second copy to maintain:
