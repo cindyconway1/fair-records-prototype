@@ -1,0 +1,54 @@
+{
+  "run_id": "73e2e59a-59b8-4b8f-88b8-7e30cad418dc",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:53:57.704Z",
+  "finished_at": "2026-12-29T16:54:04.241Z",
+  "total_duration_ms": 6537,
+  "input": {
+    "case_file": "synthetic-cases/S08-V02.json",
+    "case_id": "S08-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2414,
+      "output_tokens": 915,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6535
+  },
+  "result": {
+    "case_id": "S08-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-5c74",
+      "R-e1d6",
+      "R-5633",
+      "R-81a7",
+      "R-7645"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "Three parent-initiated cancellations are documented: September 8 (R-5c74, training added), October 6 (R-e1d6, request to cancel that day's visit) and November 3 (R-5633, work shift conflict, reading \"Pt\" as the parent). The register extract (R-81a7) reports a review of all visits from September 1 to November 29, with exactly three cancellations on those dates and the rest completed. Its \"Ocotber 6\" is an evident typo for October 6. The register does not say who cancelled, but the three contemporaneous records supply that attribution. The visit agreement (R-7645) sets the review window as September 1 through November 29, which is 90 days counting both ends, and all three cancellations fall within it. This finding concerns only who cancelled and when, not the justification for the cancellations or any parental fault.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

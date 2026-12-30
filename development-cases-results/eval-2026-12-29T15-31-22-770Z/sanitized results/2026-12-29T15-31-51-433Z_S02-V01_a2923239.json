@@ -1,0 +1,59 @@
+{
+  "run_id": "a2923239-9ab4-4542-9140-b8b9c827dc4e",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:31:51.433Z",
+  "finished_at": "2026-12-29T15:31:57.881Z",
+  "total_duration_ms": 6448,
+  "input": {
+    "case_file": "synthetic-cases/S02-V01.json",
+    "case_id": "S02-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2179,
+      "output_tokens": 909,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6445
+  },
+  "result": {
+    "case_id": "S02-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-32b3",
+      "R-42da",
+      "R-f40e"
+    ],
+    "contradicting_record_ids": [
+      "R-42da",
+      "R-50f1",
+      "R-f40e"
+    ],
+    "reasoning": "The statement has two parts. That the parent missed the visit is supported: a visit was scheduled for 9/29 from 4 to 5 PM (R-f40e), the parent texted that they could not make it (R-42da), and the attendance log records no parent arrival and says the child did not come to the center (R-32b3). That the parent did not notify the agency is contradicted: at 14:27, about an hour and a half before the start time, the parent texted the visit desk that they would not be able to attend and asked to move the visit (R-42da). Text to the visit desk was a listed way to report changes (R-f40e), and the desk acknowledged receipt at 14:39 (R-50f1). The statement as written is therefore inaccurate. The supplied records set no minimum notice period, and this review does not decide whether the notice was timely under any other policy or how the absence should be classified.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

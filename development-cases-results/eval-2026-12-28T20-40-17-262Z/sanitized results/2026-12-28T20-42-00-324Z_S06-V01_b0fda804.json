@@ -1,0 +1,55 @@
+{
+  "run_id": "b0fda804-607e-436d-83d2-60fe10a97256",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:42:00.324Z",
+  "finished_at": "2026-12-28T20:42:07.257Z",
+  "total_duration_ms": 6933,
+  "input": {
+    "case_file": "synthetic-cases/S06-V01.json",
+    "case_id": "S06-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1910,
+      "output_tokens": 1063,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6931
+  },
+  "result": {
+    "case_id": "S06-V01",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-53ef",
+      "R-087e"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The caseworker checked the inbox, intake register and visit file and found no documentation received as of the report review on 2026-10-23 at 16:30 (R-53ef). The parent's email separately states, \"I didnt get any paperwork and havent sent anything\" (R-087e). This is affirmative evidence of non-submission, not just a gap in the file. The email has no datetime and says only \"Fri\", so its exact date is not established (2026-10-23 was a Friday). It is nonetheless consistent with the caseworker's check. The 2026-10-20 messages give context: the parent said something came up at home (R-821a), and the visit desk said documentation could be submitted for supervisor review (R-2e16). No supplied record shows that any was submitted. The finding concerns documentation only. It does not establish whether an emergency occurred, why no paperwork was obtained, or whether an exception should apply. Suggested time-bounded wording: \"As of 2026-10-23 at 16:30, no documentation of the reported emergency had been received from the parent.\"",
+    "unresolved_questions": [
+      "Has the parent submitted any documentation since the 2026-10-23 16:30 file check? If so, the statement would need to be revised."
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

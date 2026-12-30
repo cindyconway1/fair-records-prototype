@@ -1,0 +1,56 @@
+{
+  "run_id": "39444baf-8095-4ccd-a71e-2974bfa23b8a",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:55:20.395Z",
+  "finished_at": "2026-12-29T16:55:26.895Z",
+  "total_duration_ms": 6500,
+  "input": {
+    "case_file": "synthetic-cases/S02-V01.json",
+    "case_id": "S02-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1787,
+      "output_tokens": 919,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6498
+  },
+  "result": {
+    "case_id": "S02-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-32b3"
+    ],
+    "contradicting_record_ids": [
+      "R-42da",
+      "R-50f1"
+    ],
+    "reasoning": "The statement that the parent did not notify the agency is inaccurate. At 14:27 on 9/29, about an hour and a half before the scheduled 4–5 PM visit (R-f40e), the parent texted the visit desk that they would not be able to make it because a shift was extended, and asked to move the visit (R-42da). The visit desk acknowledged receipt at 14:39 (R-50f1). Texting the visit desk is a method the schedule specifies for changes (R-f40e). The non-attendance portion is consistent with the parent's message and the attendance log, which records no parent arrival and says the child did not come to the center (R-32b3). R-32b3 therefore supports only that part, not the claim of no notice. The parent's 9/28 confirmation (R-a0ed) came before the 9/29 cancellation and does not conflict with it. The voicemail from \"Todd\" (R-3324) has no evident connection to this visit. A possible revision is: \"The parent did not attend the 9/29 visit, after notifying the visit desk by text at 2:27 PM that a shift had been extended and asking to move the visit.\" This review does not determine whether the notice met any agency timing requirement or whether the absence should be excused.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

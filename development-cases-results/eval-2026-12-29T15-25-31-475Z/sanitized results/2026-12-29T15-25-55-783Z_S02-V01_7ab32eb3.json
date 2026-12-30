@@ -1,0 +1,57 @@
+{
+  "run_id": "7ab32eb3-5c6b-4c9a-b3c5-0f3b74a8d192",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:25:55.783Z",
+  "finished_at": "2026-12-29T15:26:03.169Z",
+  "total_duration_ms": 7386,
+  "input": {
+    "case_file": "synthetic-cases/S02-V01.json",
+    "case_id": "S02-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1787,
+      "output_tokens": 1045,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7383
+  },
+  "result": {
+    "case_id": "S02-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-32b3"
+    ],
+    "contradicting_record_ids": [
+      "R-42da",
+      "R-50f1",
+      "R-f40e"
+    ],
+    "reasoning": "The claim that the parent did not notify the agency is inaccurate. The schedule (R-f40e) sets the visit for 9/29, 4–5 PM, and directs changes to the visit desk by call or text. At 2:27 PM that day, about 93 minutes before the start, the parent texted the visit desk that they would not be able to make it because a shift was extended, and asked to move the visit (R-42da). The desk acknowledged receipt at 2:39 PM (R-50f1). The non-attendance portion is consistent with the parent's text and the attendance log, which records no parent arrival (R-32b3). R-32b3 supports only that portion, not the statement as a whole. The log's silence about notice does not conflict with the text exchange. The prior-day confirmation (R-a0ed) shows the parent expected to attend but does not change the later notice. A possible revision is: \"The parent notified the visit desk by text at 2:27 PM on 9/29 that they could not attend the 4–5 PM visit because their shift was extended, and asked to move it; the desk acknowledged receipt.\" The records do not show whether the visit was rescheduled or what notice period applies. Separately, the voicemail from \"Todd\" about a safe house drop-off (R-3324) has no evident connection to this visit and was not relied on. It may warrant a check for misfiling and appropriate handling of sensitive information.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

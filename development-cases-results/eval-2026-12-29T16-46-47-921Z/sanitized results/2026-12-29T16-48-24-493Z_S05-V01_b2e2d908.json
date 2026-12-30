@@ -1,0 +1,58 @@
+{
+  "run_id": "b2e2d908-b864-40fb-9646-02865dc686df",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:48:24.493Z",
+  "finished_at": "2026-12-29T16:48:33.052Z",
+  "total_duration_ms": 8559,
+  "input": {
+    "case_file": "synthetic-cases/S05-V01.json",
+    "case_id": "S05-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2391,
+      "output_tokens": 1203,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8556
+  },
+  "result": {
+    "case_id": "S05-V01",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-5e19",
+      "R-e5e3",
+      "R-8fed"
+    ],
+    "reasoning": "The records show the visit was cancelled but do not establish that the parent cancelled it. At 10:43 the mother texted the caseworker that if the child really did not want to come, she did not want to make it worse, and added \"Can call when you know\" (R-5e19). This shows concern and possible openness to not going ahead, but is not an explicit cancellation and suggests she expected further information. The caseworker's later email reports the mother saying she was waiting on the agency's decision (R-e5e3). The desk note records the visit as cancelled \"per sup after call\" (R-8fed), which points to a supervisor decision or authorization. It does not identify who was on the call, what was said or who initiated the cancellation, so the mother could still have asked to cancel during it. These records weigh against the statement but do not disprove it. They are not incompatible with one another. The child's reported refusal (R-5d08) does not show that the parent cancelled.",
+    "unresolved_questions": [
+      "What does the supervisor's phone note or recollection show about the call referred to in R-8fed, including who was on it and what was said?",
+      "Did the mother ask for or agree to cancellation in any contact after her 10:43 text and before the 11:05 desk note?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

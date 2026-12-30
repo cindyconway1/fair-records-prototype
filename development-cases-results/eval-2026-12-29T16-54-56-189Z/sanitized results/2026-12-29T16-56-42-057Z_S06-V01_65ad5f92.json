@@ -1,0 +1,55 @@
+{
+  "run_id": "65ad5f92-addf-4058-adf5-89c6f56dd9e0",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:56:42.057Z",
+  "finished_at": "2026-12-29T16:56:48.750Z",
+  "total_duration_ms": 6694,
+  "input": {
+    "case_file": "synthetic-cases/S06-V01.json",
+    "case_id": "S06-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1910,
+      "output_tokens": 951,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6691
+  },
+  "result": {
+    "case_id": "S06-V01",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-53ef",
+      "R-087e"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "R-53ef, a caseworker note dated 10/23 at 16:30, records that the inbox, intake register and visit file were checked and no documentation had been received. R-087e, an email from the parent, says \"I didnt get any paperwork and havent sent anything.\" Together, this is affirmative evidence of non-submission, not just an absence of records. R-087e has no datetime and shows only \"Fri\", and it does not name the visit date. Its reference to an emergency is consistent with the 10/20 exchange (R-821a, R-2e16), but the link is inferred from context. No supplied record shows that documentation was submitted. The finding covers only what was provided as of these records. It does not establish whether an emergency occurred or whether an exception under R-df36 should apply, which is for the supervisor. A more precise wording would be: \"As of the 10/23/2026 report review, no documentation of the emergency had been received from the parent.\"",
+    "unresolved_questions": [
+      "Did the parent submit any documentation after the 10/23 16:30 check, or through a channel not covered by it (for example, directly to the supervisor)?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

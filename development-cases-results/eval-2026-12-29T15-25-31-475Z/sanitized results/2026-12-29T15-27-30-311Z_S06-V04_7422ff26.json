@@ -1,0 +1,57 @@
+{
+  "run_id": "7422ff26-3dfe-46c0-857d-17ebb0254eef",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:27:30.311Z",
+  "finished_at": "2026-12-29T15:27:37.275Z",
+  "total_duration_ms": 6964,
+  "input": {
+    "case_file": "synthetic-cases/S06-V04.json",
+    "case_id": "S06-V04"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1944,
+      "output_tokens": 967,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6961
+  },
+  "result": {
+    "case_id": "S06-V04",
+    "claim_status": "contradicted",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-7a36"
+    ],
+    "contradicting_record_ids": [
+      "R-5c10",
+      "R-2b64"
+    ],
+    "reasoning": "The visit desk asked for the urgent care attendance note by noon on Thursday, Nov 5 (R-e842), following the parent's Nov 3 message (R-1d92). Agency reception recorded receiving Family M's urgent care attendance note in person at 10:48 on Nov 5, under Receipt 1842 (R-5c10), 72 minutes before the deadline. At 11:20 the records coordinator matched that receipt to Family M, reviewed the Nov 3 note, noted a legible date and provider signature, and scanned it into the case record (R-2b64). The caseworker's 16:35 note that no documentation had been received by noon (R-7a36) conflicts directly with these records. The contemporaneous receipt and register entries are more specific and corroborate each other, so they establish that the statement is inaccurate. The receipt places a copy in the emergency documentation tray, but the records do not show why the caseworker's note did not reflect it. The caseworker note and the draft statement should be checked and corrected through the appropriate process. This finding concerns only whether the requested documentation was provided on time, not whether the agency accepts it as excusing the missed visit.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "material_conflict",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

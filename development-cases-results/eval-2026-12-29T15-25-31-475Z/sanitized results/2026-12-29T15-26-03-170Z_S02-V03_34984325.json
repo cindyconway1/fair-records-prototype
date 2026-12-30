@@ -1,0 +1,61 @@
+{
+  "run_id": "34984325-fd2c-4278-a1e8-280481e38673",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:26:03.170Z",
+  "finished_at": "2026-12-29T15:26:14.352Z",
+  "total_duration_ms": 11181,
+  "input": {
+    "case_file": "synthetic-cases/S02-V03.json",
+    "case_id": "S02-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1989,
+      "output_tokens": 1581,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 11178
+  },
+  "result": {
+    "case_id": "S02-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-84ff"
+    ],
+    "contradicting_record_ids": [
+      "R-67cc"
+    ],
+    "reasoning": "The statement has two parts: that the parent missed the visit, and that she did not notify the agency. On attendance, the schedule (R-9447) sets the visit for 9/29, 4–5 PM, and the attendance log (R-84ff), timed 4:20 PM, records that the child had arrived, the parent was not there, and the visit was cancelled at a supervisor's direction. This supports the parent's absence as of that entry, though not whether she arrived or tried to attend afterward. On notification, the caseworker (R-67cc) reports the parent saying she let the agency know before 4. This is her account as relayed, without a method, recipient, exact time or content, and it does not independently establish that notice was received. The receptionist's note (R-7308) reports no messages on the main line, but it does not cover other channels. The schedule directs changes to the visit desk by call or text, and the records do not show whether that is the main line. A desk backup cell was also signed out at 1 PM with no return recorded (R-52c5 and R-7bcf do not address notice; the sign-out is R-7a5a). The records do not show whether that phone could receive visit desk calls or texts, or what it received. The parent's 9/28 text, \"I'll be there\" (R-1e5d), shows an intent to attend as of the previous day and is not evidence either way about notice of a later change. R-67cc and R-7308 are not necessarily in conflict, since notice could have gone through another channel. R-84ff supports only the absence, and R-67cc disputes only the lack of notice. The available evidence cannot establish that the parent failed to notify the agency.",
+    "unresolved_questions": [
+      "How, when, to whom or to what number does the parent say she gave notice, and what did she say?",
+      "Do call and text records for the visit desk number show any contact from the parent on 9/29 (or after the 9/28 text) before 4 PM?",
+      "Is the main line the same as the visit desk contact, and could the desk backup cell (R-7a5a) receive visit desk calls or texts? If so, what did it receive on 9/29?",
+      "Did J. Ortiz or any other staff member, including the supervisor who directed the cancellation, receive notice from the parent?",
+      "Did the parent arrive or contact the agency about attending after the 4:20 PM entry or during the rest of the scheduled visit time?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

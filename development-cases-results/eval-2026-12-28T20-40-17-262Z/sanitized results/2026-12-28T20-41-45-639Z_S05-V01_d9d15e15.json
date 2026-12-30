@@ -1,0 +1,57 @@
+{
+  "run_id": "d9d15e15-fd36-47c1-b3e3-193f8d0ab28a",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:41:45.639Z",
+  "finished_at": "2026-12-28T20:41:55.135Z",
+  "total_duration_ms": 9496,
+  "input": {
+    "case_file": "synthetic-cases/S05-V01.json",
+    "case_id": "S05-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1999,
+      "output_tokens": 1380,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 9494
+  },
+  "result": {
+    "case_id": "S05-V01",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-5e19",
+      "R-e5e3"
+    ],
+    "reasoning": "The records indicate that the Oct 10, 11:00 visit (R-e413) was cancelled, but they do not establish who cancelled it. At 10:31 the caregiver reported that the child was refusing to go (R-5d08). At 10:43 the mother, taken here to be the parent in the draft, texted the caseworker: \"If they really don't want to come I don't want to make it worse. Can call when you know\" (R-5e19). This shows concern about proceeding if the child did not want to come, but it is conditional, awaits further information and is not an express cancellation. The 13:20 email relays her statement that she was waiting on the agency's decision (R-e5e3). Both weigh against the draft, but they do not disprove it: the text predates the recorded cancellation, and the email is a later, secondhand account of her position. The 11:05 desk note says \"Visit cxl'd per sup after call\" (R-8fed). This suggests supervisor involvement, but does not identify the caller, what was said, or whether the supervisor made the decision or was passing on or acting on someone else's request. The supervisor's phone note is not among the supplied records. The previous week's attendance note, the Thursday fire drill notice and the pharmacy voicemail do not bear on who cancelled. A supportable wording would be: \"The visit was recorded as cancelled per the supervisor after a call; the records do not establish who initiated the cancellation.\"",
+    "unresolved_questions": [
+      "What does the supervisor's phone note for the call referenced in R-8fed show about who was on the call, what was said, and who made the decision to cancel?",
+      "Did the mother have any further contact with the supervisor, caseworker or visit desk, particularly between 10:43 and 11:05, in which she cancelled or agreed to cancel the visit?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

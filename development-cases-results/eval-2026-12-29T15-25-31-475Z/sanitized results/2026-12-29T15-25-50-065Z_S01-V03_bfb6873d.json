@@ -1,0 +1,52 @@
+{
+  "run_id": "bfb6873d-9083-4b25-8c91-ee1df211df63",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:25:50.065Z",
+  "finished_at": "2026-12-29T15:25:55.781Z",
+  "total_duration_ms": 5716,
+  "input": {
+    "case_file": "synthetic-cases/S01-V03.json",
+    "case_id": "S01-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2009,
+      "output_tokens": 827,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5713
+  },
+  "result": {
+    "case_id": "S01-V03",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-cd05",
+      "R-6dd6",
+      "R-87bb"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-cd05) sets Thursday visits at 3 PM and requires confirmation with the visit desk, by text or phone, by 3 PM Wednesday. For the Thursday, September 17 visit, that deadline was 3 PM on Wednesday, September 16. The visit desk note (R-6dd6) records that the first confirmation was received at 5:23 PM, and the parent's text to the desk at 17:23 on September 16 (R-87bb) matches that time, 2 hours 23 minutes after the deadline. The text also acknowledges the 3 PM requirement. The conclusion rests on these affirmative records, not on a lack of documentation. The reminder voicemail (R-cc48) and the September 17 room reassignment email (R-9a37) are consistent context but do not independently establish when confirmation occurred. The remaining records do not bear on the statement. This finding addresses only the timing of confirmation, not the reasons for it, responsibility, or what should follow from it.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

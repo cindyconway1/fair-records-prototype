@@ -1,0 +1,61 @@
+{
+  "run_id": "0a1739d9-0ac6-4018-97cf-d5db5cb3963b",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:32:09.148Z",
+  "finished_at": "2026-12-29T15:32:23.790Z",
+  "total_duration_ms": 14642,
+  "input": {
+    "case_file": "synthetic-cases/S03-V01.json",
+    "case_id": "S03-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2480,
+      "output_tokens": 2164,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 14639
+  },
+  "result": {
+    "case_id": "S03-V01",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-afd4",
+      "R-18a1"
+    ],
+    "contradicting_record_ids": [
+      "R-90bb",
+      "R-9185"
+    ],
+    "reasoning": "Lateness: the agreement (R-afd4) sets a Monday 10 AM visit and refers to a 15-minute threshold for unannounced arrivals. The reception log (R-18a1) records sign-in at 10:23 on Monday, October 12, which is 23 minutes after the start time. This supports that the parent exceeded the limit. Notification: the parent reports leaving a voicemail about traffic around 9:50 (R-9185). The morning clerk's earlier message, quoted in a forwarded email chain (R-90bb), mentions a late message that morning, \"maybe for the 10,\" with no name taken, and says the box was cleared. This is some evidence that the parent may have notified staff, but it does not identify the caller, call time or content. The absence of new messages in the shared voicemail (R-9185) does not show that no call was made, because the clerk clears messages after reading them. The 12:20 pharmacy voicemail (R-0d95) arrived later and does not bear on the reported 9:50 call. The scheduling log shows a 4-5 PM room booking for \"family T.\" (R-9930). The records do not show that this booking replaced the 10 AM visit or refers to the same session, so it is not treated as an established conflict. Overall, the lateness portion is supported, but the claim that the parent did not notify staff cannot be confirmed or disproved.",
+    "unresolved_questions": [
+      "Was the late message the morning clerk mentioned from this parent about the 10 AM visit, and when was it received? The clerk's recollection or phone system call logs may help establish this.",
+      "If the parent did leave a voicemail, was it on a line that counts as notifying the visit desk under the agreement?",
+      "Does the 4-5 PM booking for \"family T.\" (R-9930) relate to this family, and if so, was the 10 AM visit time changed or is this a separate or erroneous booking?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

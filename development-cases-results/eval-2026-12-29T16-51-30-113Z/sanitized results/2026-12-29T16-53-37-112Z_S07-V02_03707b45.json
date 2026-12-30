@@ -1,0 +1,58 @@
+{
+  "run_id": "03707b45-6ebd-468e-a7ad-1d650bc6653f",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:53:37.112Z",
+  "finished_at": "2026-12-29T16:53:51.558Z",
+  "total_duration_ms": 14446,
+  "input": {
+    "case_file": "synthetic-cases/S07-V02.json",
+    "case_id": "S07-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2202,
+      "output_tokens": 1994,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 14443
+  },
+  "result": {
+    "case_id": "S07-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8579",
+      "R-bc0d",
+      "R-53bf",
+      "R-18a6"
+    ],
+    "reasoning": "The agreed pickup location was the apartment's east entrance, with pickup at 12:40 PM (R-8579). The father reported waiting there at 12:35 (R-bc0d), and the caseworker's note places the father there with the caseworker at 12:53 (R-18a6). The dispatch log, timed 12:49, shows the driver stopped at the west entrance and did not locate the passenger (R-53bf). Not finding him at the west entrance is not evidence that he was absent from the east entrance, and no record shows the driver went to the east entrance. No record observes the father at exactly 12:49, so his presence then is inferred from the observations before and after. Taken together with the driver being at a different entrance, the evidence indicates the draft's account is inaccurate. The records do not conflict, since the father could be at the east entrance while the driver was at the west. This finding does not assign responsibility for the missed ride.",
+    "unresolved_questions": [
+      "Did the driver go to the east entrance at any time, and if so, when and what was observed there? Evidence that the father was away from that entrance when the driver was there could change the conclusion."
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

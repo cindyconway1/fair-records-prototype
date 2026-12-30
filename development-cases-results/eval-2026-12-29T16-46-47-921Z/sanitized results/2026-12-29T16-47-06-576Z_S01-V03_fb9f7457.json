@@ -1,0 +1,52 @@
+{
+  "run_id": "fb9f7457-8f0c-46a5-8cb2-d55c67ae2498",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:47:06.576Z",
+  "finished_at": "2026-12-29T16:47:11.290Z",
+  "total_duration_ms": 4714,
+  "input": {
+    "case_file": "synthetic-cases/S01-V03.json",
+    "case_id": "S01-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2401,
+      "output_tokens": 704,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 4711
+  },
+  "result": {
+    "case_id": "S01-V03",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-cd05",
+      "R-6dd6",
+      "R-87bb"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-cd05) requires confirmation to the visit desk by text or phone by 3 PM on the Wednesday before a Thursday visit, which here was 3 PM on September 16, 2026. The visit desk note (R-6dd6) states that the first confirmation was received at 5:23 PM that day. The parent's 5:23 PM text (R-87bb) matches that time and acknowledges the 3 PM requirement. The confirmation was therefore 2 hours 23 minutes late. No supplied record indicates an earlier confirmation or an extension. The reminder voicemail and the room reassignment email do not change the timing assessment. This finding addresses only whether the deadline was met, not the reason it was missed or what should follow.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

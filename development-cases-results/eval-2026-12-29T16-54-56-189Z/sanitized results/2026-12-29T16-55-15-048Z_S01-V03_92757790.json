@@ -1,0 +1,52 @@
+{
+  "run_id": "92757790-f715-44ab-af16-30c1c1e2ddd4",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:55:15.048Z",
+  "finished_at": "2026-12-29T16:55:20.393Z",
+  "total_duration_ms": 5345,
+  "input": {
+    "case_file": "synthetic-cases/S01-V03.json",
+    "case_id": "S01-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2009,
+      "output_tokens": 804,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5343
+  },
+  "result": {
+    "case_id": "S01-V03",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-cd05",
+      "R-87bb",
+      "R-6dd6"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-cd05) sets Thursday visits at 3 PM and requires confirmation with the visit desk, by text or phone, by 3 PM Wednesday. For the Thursday, September 17 visit, that deadline was 3 PM on September 16. The parent's text to the visit desk was sent at 5:23 PM that day (R-87bb), 2 hours 23 minutes late, and acknowledges the 3 PM requirement. The visit desk note records 5:23 PM as the first confirmation received (R-6dd6), which indicates no earlier confirmation by phone or text. The voicemail reminder left at 12:10 PM (R-cc48) gives context but does not itself show whether the parent confirmed. The September 17 scheduler email about room reassignment (R-9a37) does not conflict with this timeline. This finding addresses only whether confirmation was timely, not why it was late, who bears responsibility, or what should follow for the visit.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

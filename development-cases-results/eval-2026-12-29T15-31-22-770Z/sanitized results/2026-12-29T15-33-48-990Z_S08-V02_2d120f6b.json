@@ -1,0 +1,54 @@
+{
+  "run_id": "2d120f6b-1cd9-484c-9bcd-daf6fea083c9",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:33:48.990Z",
+  "finished_at": "2026-12-29T15:33:55.333Z",
+  "total_duration_ms": 6343,
+  "input": {
+    "case_file": "synthetic-cases/S08-V02.json",
+    "case_id": "S08-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2414,
+      "output_tokens": 877,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6341
+  },
+  "result": {
+    "case_id": "S08-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-5c74",
+      "R-e1d6",
+      "R-5633",
+      "R-81a7",
+      "R-7645"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "Three parent-initiated cancellations are documented: September 8, when the parent cited added training (R-5c74); October 6, when the parent emailed asking to cancel that day's visit (R-e1d6); and November 3, when a phone note records a request to cancel due to a work shift conflict (R-5633). The note's \"Pt\" is read as \"parent\", with \"CG\" being notified. The register review of all visits from September 1 to November 29 lists three cancellations on those dates (with October misspelled) and states that the rest were completed (R-81a7). The visit agreement sets that period as the cancellation history review window (R-7645), which spans 90 days counting both end dates. The October 27 message reports running late, not a cancellation. This finding concerns only the number and timing of cancellations and makes no judgment about the reasons for them or parental responsibility.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

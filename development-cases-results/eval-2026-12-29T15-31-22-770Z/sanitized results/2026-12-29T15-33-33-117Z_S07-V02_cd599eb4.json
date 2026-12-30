@@ -1,0 +1,58 @@
+{
+  "run_id": "cd599eb4-7756-4328-a652-8457be2049c3",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:33:33.117Z",
+  "finished_at": "2026-12-29T15:33:43.763Z",
+  "total_duration_ms": 10646,
+  "input": {
+    "case_file": "synthetic-cases/S07-V02.json",
+    "case_id": "S07-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2202,
+      "output_tokens": 1573,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 10644
+  },
+  "result": {
+    "case_id": "S07-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8579",
+      "R-bc0d",
+      "R-53bf",
+      "R-18a6"
+    ],
+    "reasoning": "The agreed pickup was the apartment's east entrance at 12:40 PM (R-8579). The father reported at 12:35 that he was waiting there (R-bc0d). At 12:49 the ride provider logged the driver stopping at the west entrance and not locating the passenger (R-53bf). At 12:53 the caseworker was with the father at the east entrance while calling the driver, who said they could not turn around (R-18a6). No record places the driver at the agreed entrance. The failure to find the father at the west entrance therefore does not show he was absent from the east entrance. No record observes him at exactly 12:49, but the accounts before and shortly after, including the caseworker's firsthand presence, indicate that the statement is inaccurate. The records are compatible: the father could be at the east entrance while the driver was at the west. This finding does not assign responsibility for the missed visit.",
+    "unresolved_questions": [
+      "Do GPS or fuller dispatch records show that the driver also went to the east entrance, and if so, at what time?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

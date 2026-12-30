@@ -1,0 +1,54 @@
+{
+  "run_id": "d6e30fd4-bb35-48e9-897b-c85e43f15c98",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:51:30.126Z",
+  "finished_at": "2026-12-29T16:51:37.345Z",
+  "total_duration_ms": 7219,
+  "input": {
+    "case_file": "synthetic-cases/S01-V01.json",
+    "case_id": "S01-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2386,
+      "output_tokens": 1015,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7215
+  },
+  "result": {
+    "case_id": "S01-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8977",
+      "R-9d87",
+      "R-7603"
+    ],
+    "reasoning": "The visit agreement (R-8977) requires confirmation by phone or text to the visit desk by 3 PM Wednesday. For the Thursday, September 17 visit, the deadline was 3 PM on Wednesday, September 16. The parent texted the visit desk at 2:42 PM that day, \"yes i can make tmrw at 3\" (R-9d87), 18 minutes before the deadline. The desk replied \"Thanks, got it\" at 3:07 PM (R-7603), which corroborates receipt. The reply's later time does not change when the parent's message was sent. The blank confirmation field in the scheduling log (R-ff52) shows only that no confirmation was entered in that field. It does not assert that none was received, so it neither establishes a failure to confirm nor conflicts materially with the text record. The 4-5 PM room booking (R-3522) differs from the 3-4 PM attendance time (R-bb6f), but this has no bearing on whether confirmation was timely.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,58 @@
+{
+  "run_id": "e8359a22-b7da-4398-8358-c9447004bec7",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:52:43.108Z",
+  "finished_at": "2026-12-29T16:52:50.789Z",
+  "total_duration_ms": 7681,
+  "input": {
+    "case_file": "synthetic-cases/S03-V04.json",
+    "case_id": "S03-V04"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2327,
+      "output_tokens": 1094,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7678
+  },
+  "result": {
+    "case_id": "S03-V04",
+    "claim_status": "supported",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-6a09",
+      "R-b723",
+      "R-43be",
+      "R-c2f8"
+    ],
+    "contradicting_record_ids": [
+      "R-8c41"
+    ],
+    "reasoning": "The visit agreement (R-6a09) sets a 10:00 AM start for Monday visits and allows cancellation after 15 minutes if the parent has not called or texted the visit desk about being late. October 19, 2026 was a Monday. The parent signed in at 10:23 (R-b723), 23 minutes after the start and past the 15-minute limit. The desk log (R-8c41) says a Family T parent called at 9:50 to report being late, which is incompatible with the evidence that no notice was given. This conflict is material because such a call would defeat the 'without notifying staff' part of the statement. The desk audit (R-43be) resolves it: review of the call recording showed the caller was from Family K and the note was entered under the wrong family. The audit found no call or text from Family T before sign-in, and the parent's own message (R-c2f8) says they did not call or text before arriving. Both parts of the statement are therefore supported. This finding does not address responsibility for the lateness or whether cancellation was appropriate.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "material_conflict",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

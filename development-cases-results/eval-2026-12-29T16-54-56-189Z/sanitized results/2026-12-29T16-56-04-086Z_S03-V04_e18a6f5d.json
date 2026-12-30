@@ -1,0 +1,55 @@
+{
+  "run_id": "e18a6f5d-2494-4318-a6cd-5ab5b443eeb9",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:56:04.086Z",
+  "finished_at": "2026-12-29T16:56:13.381Z",
+  "total_duration_ms": 9295,
+  "input": {
+    "case_file": "synthetic-cases/S03-V04.json",
+    "case_id": "S03-V04"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1935,
+      "output_tokens": 1328,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 9292
+  },
+  "result": {
+    "case_id": "S03-V04",
+    "claim_status": "supported",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-6a09",
+      "R-b723",
+      "R-43be",
+      "R-c2f8"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-6a09) sets a 10:00 AM start on Mondays (19 October 2026 is a Monday) and allows staff to cancel after 15 minutes if the parent has not called or texted the visit desk. The parent signed in at 10:23 (R-b723), 23 minutes after the start and past the 15-minute limit. The desk log (R-8c41) records a 9:50 lateness call from the Family T parent, which conflicts with the claim of no notification. The later desk audit (R-43be) resolves this: the recording was checked against the family reference, the caller was from family K, and no call or text from family T was found before sign-in. The parent's 10:38 message (R-c2f8) also states that they did not call or text before arriving. R-8c41 is therefore treated as a corrected misattribution, not as contradicting evidence. The supervisor note (R-d514) records cancellation at 10:16, after the 15-minute window. The parent's explanation of a dead phone does not change whether notice was given. This finding addresses only the factual statement, not fault or whether cancellation or any other agency response was appropriate.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "material_conflict"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,59 @@
+{
+  "run_id": "e0aa3d03-3823-431c-b19d-2470397f11c7",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:47:11.292Z",
+  "finished_at": "2026-12-29T16:47:18.138Z",
+  "total_duration_ms": 6846,
+  "input": {
+    "case_file": "synthetic-cases/S02-V01.json",
+    "case_id": "S02-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2179,
+      "output_tokens": 1026,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6843
+  },
+  "result": {
+    "case_id": "S02-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-32b3",
+      "R-42da",
+      "R-f40e"
+    ],
+    "contradicting_record_ids": [
+      "R-42da",
+      "R-50f1",
+      "R-f40e"
+    ],
+    "reasoning": "The schedule (R-f40e) sets the visit for Tuesday 9/29, 4–5 PM, and directs that changes be made by calling or texting the visit desk. The evidence supports that the parent did not attend: the parent wrote that they would not be able to make it (R-42da), and the attendance log records no parent arrival (R-32b3). The log also notes that the child did not come to the center. The claim that the parent did not notify the agency is inaccurate. At 14:27, about 93 minutes before the visit, the parent texted the visit desk that a shift had been extended and asked to move the visit (R-42da). The desk acknowledged receipt at 14:39 (R-50f1). This used a method named in the schedule, and the supplied records state no minimum notice period. The statement as a whole is therefore contradicted. The source records are consistent with one another. This finding does not address whether the absence was excused or whether the visit should be rescheduled.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,67 @@
+{
+  "run_id": "a612a271-09cb-4ca7-ba3e-94b7a8f5dc10",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:48:15.774Z",
+  "finished_at": "2026-12-29T16:48:24.492Z",
+  "total_duration_ms": 8718,
+  "input": {
+    "case_file": "synthetic-cases/S04-V03.json",
+    "case_id": "S04-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2301,
+      "output_tokens": 1240,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8715
+  },
+  "result": {
+    "case_id": "S04-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-3a58",
+      "R-68c2",
+      "R-8c77",
+      "R-98f9"
+    ],
+    "contradicting_record_ids": [
+      "R-b609",
+      "R-8c77",
+      "R-3a58",
+      "R-68c2",
+      "R-98f9"
+    ],
+    "reasoning": "The records support that the visit did not go ahead, but not that the mother's non-attendance was the reason. The plan (R-98f9) set the visit for 2–3 PM, with the agency transporting the child and the mother travelling independently. Some evidence points toward the statement: neither mother nor child was at the front desk at 2:03 PM (R-68c2), the mother's 2:09 PM text indicates she had not yet set out (R-8c77), and the supervisor reported the visit off, saying the parent had issues (R-3a58). Other evidence points to a different or additional cause. The transportation provider logged a vehicle breakdown at 1:26 PM and was still checking for a spare driver, with no final status entered (R-b609). The mother wrote that she had been told not to leave until it was known whether the child could come, and asked whether she should still go (R-8c77). The child was also not at the desk (R-68c2), and the supervisor said transport had issues too (R-3a58). These accounts can all be true, so they do not amount to a direct conflict. They do not establish whether the visit was cancelled because of the transport problem, the mother's absence or both.",
+    "unresolved_questions": [
+      "Was the child's transportation ultimately arranged, cancelled or delayed after the vehicle breakdown, and when?",
+      "Who told the mother not to leave, when, and what follow-up instruction did she receive after her 2:09 PM text?",
+      "Who cancelled the visit, at what time, and for what recorded reason?",
+      "What were the parent's \"issues\" mentioned by the visitation supervisor, and what was the source of that information?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

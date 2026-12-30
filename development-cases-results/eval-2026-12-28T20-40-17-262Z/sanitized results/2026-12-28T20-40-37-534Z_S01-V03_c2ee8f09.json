@@ -1,0 +1,52 @@
+{
+  "run_id": "c2ee8f09-36e3-43a8-aefd-17c552a18bc1",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:40:37.534Z",
+  "finished_at": "2026-12-28T20:40:43.070Z",
+  "total_duration_ms": 5536,
+  "input": {
+    "case_file": "synthetic-cases/S01-V03.json",
+    "case_id": "S01-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2009,
+      "output_tokens": 827,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5534
+  },
+  "result": {
+    "case_id": "S01-V03",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-cd05",
+      "R-6dd6",
+      "R-87bb"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-cd05) requires confirmation with the visit desk, by text or phone, by 3 PM Wednesday for a 3 PM Thursday visit. For the Thursday, 2026-09-17 visit, the deadline was 3 PM on 2026-09-16. The visit desk's note (R-6dd6) records that the first confirmation was received at 5:23 PM, and the parent's text to the visit desk at 17:23 that day (R-87bb) matches it and acknowledges the 3 PM requirement. Confirmation therefore came 2 hours 23 minutes late. The 12:10 reminder voicemail (R-cc48) and the next-day email about the room being reassigned (R-9a37) are context only and do not conflict with this timeline. No supplied record shows an earlier confirmation, an extension or a changed deadline. This conclusion addresses only the timing of confirmation, not the reason for the delay, responsibility, or what should happen to the visit.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

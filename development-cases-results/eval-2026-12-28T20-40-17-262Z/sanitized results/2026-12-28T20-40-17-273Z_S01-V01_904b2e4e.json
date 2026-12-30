@@ -1,0 +1,57 @@
+{
+  "run_id": "904b2e4e-0d8b-4f68-a2c5-e2b371d15940",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:40:17.273Z",
+  "finished_at": "2026-12-28T20:40:25.455Z",
+  "total_duration_ms": 8182,
+  "input": {
+    "case_file": "synthetic-cases/S01-V01.json",
+    "case_id": "S01-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1994,
+      "output_tokens": 1133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8177
+  },
+  "result": {
+    "case_id": "S01-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8977",
+      "R-9d87",
+      "R-7603"
+    ],
+    "reasoning": "This assessment reads the draft as referring to the Thursday, 17 September 2026 visit; the draft itself gives no date. The visit agreement (R-8977) required confirmation by phone or text to the visit desk by 3 PM Wednesday, which for this visit was 16 September. The parent texted the visit desk at 2:42 PM that day, \"yes i can make tmrw at 3\" (R-9d87), 18 minutes before the deadline and by a permitted method. The desk replied at 3:07 PM, \"Thanks, got it\" (R-7603). The reply was sent after 3 PM, but the deadline applies to the parent's confirmation, not the desk's acknowledgment.\n\nThe scheduling log noting a blank confirmation field on 17 September (R-ff52) shows only that the field was not filled in when logged. It does not show that no confirmation was received, and it does not outweigh the timestamped text. The attendance note (R-bb6f) records that the visit took place from 3 to 4 PM and both checked in. This is consistent with the text exchange but does not by itself show when confirmation occurred.\n\nThe 4-5 PM room booking (R-3522) differs from the 3 PM visit time in the agreement and attendance note. This may warrant an administrative check but does not affect whether confirmation was timely. The voicemail (R-84c1) appears unrelated, and the previous week's attendance note (R-9daa) does not address confirmation for the 17 September visit.",
+    "unresolved_questions": [
+      "Does the draft statement refer to the 17 September 2026 visit? If it refers to a different visit, the records supplied here would need to be reassessed, as they contain no confirmation messages for any other date."
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

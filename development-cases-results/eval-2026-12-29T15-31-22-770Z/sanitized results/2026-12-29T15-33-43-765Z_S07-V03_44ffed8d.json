@@ -1,0 +1,52 @@
+{
+  "run_id": "44ffed8d-f5ee-4955-9213-170fce445342",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:33:43.765Z",
+  "finished_at": "2026-12-29T15:33:48.988Z",
+  "total_duration_ms": 5223,
+  "input": {
+    "case_file": "synthetic-cases/S07-V03.json",
+    "case_id": "S07-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2216,
+      "output_tokens": 741,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5220
+  },
+  "result": {
+    "case_id": "S07-V03",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-5acb",
+      "R-9de2",
+      "R-55ed"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-5acb) set the pickup for 12:40 PM at the east entrance of the father's apartment. The ride provider's log (R-9de2) reports that the driver reached the east entrance at 12:43, waited until 12:55, called twice and had no passenger. The father's 1:01 PM message (R-55ed) says he was at the grocery store and missed the car, which corroborates his absence. The driver arrived 3 minutes after the agreed time but waited a further 12 minutes. R-9de2 is timestamped 12:45 yet describes waiting until 12:55, possibly because the entry was opened and later updated, though the records do not say. Given the father's own account, this does not change the conclusion. The finding concerns only his absence from the pickup location and does not address why he was absent or who was responsible for the missed visit.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

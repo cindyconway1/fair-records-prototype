@@ -1,0 +1,52 @@
+{
+  "run_id": "b89b6dda-ac3b-4a00-8c73-2c13b5595772",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:41:29.048Z",
+  "finished_at": "2026-12-28T20:41:36.905Z",
+  "total_duration_ms": 7857,
+  "input": {
+    "case_file": "synthetic-cases/S04-V02.json",
+    "case_id": "S04-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1961,
+      "output_tokens": 1118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7853
+  },
+  "result": {
+    "case_id": "S04-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-0ec4",
+      "R-a6f5",
+      "R-0b1b"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The mother texted at 14:17 that she was still at work and would not get there that day (R-0ec4). The supervisor recorded that she was unable to come, ended the wait and sent the child back at 2:24 (R-a6f5). Reception separately noted that she was not there as of 14:11, while the child was present and a room was available (R-0b1b). The child's transportation was delayed by a van failure (R-2e98), but the child checked in at 2:08 by backup driver, within the 20-minute delay allowance in the plan (R-8b02). The records therefore do not show the child's ride as the reason the visit did not proceed. A booking of Room B for \"family T.\" from 4-5 PM (R-7d49) differs from the planned 2-3 PM time, but the records do not establish that it concerns this visit. It would not materially affect the conclusion, given the mother's statement that she would not get there that day. The October 7 note about a previous visit (R-ee20) does not bear on this statement. The records describe ending the wait rather than using the word \"cancelled\"; more precise wording would be that the visit did not take place because the mother did not attend. This finding addresses attendance only and makes no judgment about fault or whether the absence should be excused.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

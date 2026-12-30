@@ -1,0 +1,64 @@
+{
+  "run_id": "e2638827-a7bb-4846-850a-8d2928bc4e64",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:41:36.906Z",
+  "finished_at": "2026-12-28T20:41:45.638Z",
+  "total_duration_ms": 8731,
+  "input": {
+    "case_file": "synthetic-cases/S04-V03.json",
+    "case_id": "S04-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1909,
+      "output_tokens": 1298,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8728
+  },
+  "result": {
+    "case_id": "S04-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": true,
+    "supporting_record_ids": [
+      "R-3a58",
+      "R-68c2"
+    ],
+    "contradicting_record_ids": [
+      "R-8c77",
+      "R-b609"
+    ],
+    "reasoning": "The records indicate the visit did not go ahead (R-3a58: \"Today's visit off\"), but they do not establish that parental non-attendance was the cause. The supporting evidence is limited. R-68c2 shows that neither mother nor child was at the front desk at 14:03, shortly after the 2 PM start set in R-98f9. It does not show whether either arrived later or why they were absent. R-3a58 mentions a parent issue but also a transport issue, without describing either or saying which led to cancellation. Against the stated cause, R-b609 records a vehicle breakdown at 13:26, and the agency was responsible for transporting the child (R-98f9). The final pickup status was not entered. In R-8c77, sent at 14:09, the mother says she was told not to leave until it was known whether the child could come, and asks whether she should still go. If accurate, this would offer an instructed reason for her not being there and suggests the visit had not, to her knowledge, been cancelled at that time. No supplied record confirms who gave that instruction, or when. These records cast substantial doubt on the draft's causal wording but do not definitively disprove it. A supportable description would be that the visit did not proceed, a transport vehicle breakdown was logged beforehand, and the reason for cancellation is not clearly documented.",
+    "unresolved_questions": [
+      "Did a spare driver collect the child, or could the child otherwise have been brought to the visit?",
+      "Was the mother told to wait before leaving, and if so, by whom and when?",
+      "Who cancelled the visit, when, and for what recorded reason?",
+      "What parent \"issues\" was the visitation supervisor referring to in R-3a58, and what was the source of that information?",
+      "Did anyone reply to the mother's 14:09 message, and did she travel to the visit afterward?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "material_conflict",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

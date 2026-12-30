@@ -1,0 +1,53 @@
+{
+  "run_id": "e116f250-960b-4064-891a-bfdbde6cb77f",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:55:49.271Z",
+  "finished_at": "2026-12-29T16:55:56.079Z",
+  "total_duration_ms": 6808,
+  "input": {
+    "case_file": "synthetic-cases/S03-V02.json",
+    "case_id": "S03-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1911,
+      "output_tokens": 1025,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6805
+  },
+  "result": {
+    "case_id": "S03-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-8ae1",
+      "R-b446",
+      "R-6e6b",
+      "R-6575"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-8ae1) sets Monday visits at 10 AM, with a wait of up to 15 minutes if the parent has not contacted the visit desk to report a delay. October 12, 2026 is a Monday, so the wait period ran to 10:15. At 10:17, reception recorded that the parent had not arrived and that nothing had been received by the visit desk (R-b446). The parent signed in at 10:22, 22 minutes after the scheduled start and after the supervisor had released the child (R-6e6b). The visit supervisor also recorded the parent saying they had not called or texted because the phone was in a bag (R-6575). The parent's reference to traffic offers an explanation but does not change the arrival time or the lack of notice. R-88bd books Room B for \"family T.\" from 4-5 PM but does not identify this visit or show a change to the agreed 10 AM time. The morning arrival and sign-in entries are consistent with the agreement, so this is not treated as a material conflict. The makeup-slot note (R-ab38) and the documentation reminder (R-8c00) do not bear on the statement.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

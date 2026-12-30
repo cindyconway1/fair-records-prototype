@@ -1,0 +1,59 @@
+{
+  "run_id": "c339d475-42ee-4eb6-8b39-12272bf2e568",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:51:53.822Z",
+  "finished_at": "2026-12-29T16:51:59.746Z",
+  "total_duration_ms": 5924,
+  "input": {
+    "case_file": "synthetic-cases/S02-V01.json",
+    "case_id": "S02-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2179,
+      "output_tokens": 886,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5921
+  },
+  "result": {
+    "case_id": "S02-V01",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-32b3",
+      "R-42da",
+      "R-f40e"
+    ],
+    "contradicting_record_ids": [
+      "R-42da",
+      "R-50f1",
+      "R-f40e"
+    ],
+    "reasoning": "The statement has two parts. The missed visit is supported: the schedule (R-f40e) sets a 4–5 PM visit on 9/29, the parent wrote that they would not be able to make it (R-42da), and the 5:01 PM attendance log records no parent arrival (R-32b3). The claim that the agency was not notified is contradicted: at 2:27 PM, about 93 minutes before the visit, the parent texted the visit desk that they could not attend and asked to move it (R-42da). This used a channel the schedule names for changes (R-f40e), and the desk acknowledged receipt at 2:39 PM (R-50f1). The statement as written is therefore inaccurate. A supportable wording would be that the parent did not attend the 9/29 visit and had notified the visit desk by text at 2:27 PM. This finding does not address whether the absence should be excused or the visit rescheduled.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

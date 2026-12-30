@@ -1,0 +1,58 @@
+{
+  "run_id": "f11181f6-de34-48ac-ae60-9d5fc2f8a9b2",
+  "status": "succeeded",
+  "started_at": "2026-12-28T20:42:12.195Z",
+  "finished_at": "2026-12-28T20:42:24.453Z",
+  "total_duration_ms": 12259,
+  "input": {
+    "case_file": "synthetic-cases/S07-V02.json",
+    "case_id": "S07-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1810,
+      "output_tokens": 1763,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 12256
+  },
+  "result": {
+    "case_id": "S07-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8579",
+      "R-bc0d",
+      "R-53bf",
+      "R-18a6"
+    ],
+    "reasoning": "The agreed pickup was at the apartment's east entrance at 12:40 PM (R-8579). The father reported waiting there at 12:35 (R-bc0d), and the caseworker's 12:53 phone note places the caseworker with him at that entrance (R-18a6). The dispatch log records the driver stopping at the west entrance at 12:49 and not locating the passenger (R-53bf). That shows only that the passenger was not found at the stop made, not that he was absent from the agreed location. No supplied record shows the driver reaching the east entrance or anyone observing the father missing from it. No record directly observes the father at 12:49, so his presence at that moment is inferred from his 12:35 self-report and the 12:53 note. On this evidence, the draft's account of an absence from the agreed location when the driver arrived is inaccurate. The difference between the agreed entrance and the driver's recorded stop explains the failed location attempt and is not a factual conflict about where the father was. The records do not establish why the driver went to the west entrance. R-264d confirms the appointment did not occur but does not address where the father was at pickup. The October 28 attendance note (R-2b85) concerns a different date and is not relevant to this statement.",
+    "unresolved_questions": [
+      "Do GPS data, fuller dispatch records or a driver account show that the driver also went to the east entrance, and if so, when and whether the father was there?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

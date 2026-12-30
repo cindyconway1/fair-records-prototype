@@ -1,0 +1,53 @@
+{
+  "run_id": "27f42b38-0952-4cf0-b824-5e45f15ad66e",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:27:55.504Z",
+  "finished_at": "2026-12-29T15:28:02.362Z",
+  "total_duration_ms": 6858,
+  "input": {
+    "case_file": "synthetic-cases/S08-V02.json",
+    "case_id": "S08-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2022,
+      "output_tokens": 992,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6856
+  },
+  "result": {
+    "case_id": "S08-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-81a7",
+      "R-5c74",
+      "R-e1d6",
+      "R-5633"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The register extract (R-81a7) reports a review of all visits from Sep 1 to Nov 29, a 90-day span counting both end dates, with three cancellations (Sep 8, Oct 6 and Nov 3) and the remaining visits completed. Its \"Ocotber 6\" is read as a typo for October 6. Each date has a matching contemporaneous record of the parent cancelling: a parent text on Sep 8 citing added training (R-5c74), a parent email on Oct 6 asking to cancel that day's visit (R-e1d6), and a Nov 3 phone note recording a cancellation request due to a work shift conflict (R-5633), reading \"Pt\" as the parent. The visit agreement (R-7645) sets the same review window, and all three dates fall on Tuesdays, the scheduled visit day. The Oct 27 late-arrival message (R-0037) is not a cancellation. The Nov 29 room booking for family T. (R-329f) and the confirmation request to family K. (R-4880) do not show any additional or withdrawn cancellation. This finding concerns only the number and timing of cancellations, not their justification or any question of fault.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

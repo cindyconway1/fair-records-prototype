@@ -1,0 +1,61 @@
+{
+  "run_id": "b258dfe7-2a58-476c-877e-201ef64c2d5d",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:33:03.609Z",
+  "finished_at": "2026-12-29T15:33:11.610Z",
+  "total_duration_ms": 8001,
+  "input": {
+    "case_file": "synthetic-cases/S05-V01.json",
+    "case_id": "S05-V01"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2391,
+      "output_tokens": 1185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7999
+  },
+  "result": {
+    "case_id": "S05-V01",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-8fed"
+    ],
+    "contradicting_record_ids": [
+      "R-8fed",
+      "R-5e19",
+      "R-e5e3"
+    ],
+    "reasoning": "The desk note (R-8fed, 11:05) shows the visit was cancelled, which supports that part of the statement. Its wording, \"per sup after call,\" points to the supervisor making or relaying the cancellation, but it does not say who was on the call, what was said, or who initiated the cancellation. The mother's 10:43 text (R-5e19), sent after the caregiver reported the child was refusing to go (R-5d08), expresses conditional concern and asks for a call once more is known. It is not an explicit cancellation. The caseworker's email (R-e5e3) reports the mother saying she was waiting on the agency's decision, which is consistent with that text and weighs against her having cancelled. It also shows the supervisor's phone note is still needed. These records do not establish what happened on the call, so the statement cannot be confirmed or ruled out. They are not incompatible with one another; the gap is missing information.",
+    "unresolved_questions": [
+      "What does the supervisor's phone note record about the call referred to in R-8fed?",
+      "Who took part in that call, and did the mother say anything during it, or in any other contact before 11:05, that cancelled or declined the visit?",
+      "Did the supervisor decide to cancel, or only record or approve a cancellation requested by someone else?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

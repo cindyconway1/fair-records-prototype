@@ -1,0 +1,52 @@
+{
+  "run_id": "46ae6134-1952-499d-91c5-ea067da089c3",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:56:13.382Z",
+  "finished_at": "2026-12-29T16:56:19.732Z",
+  "total_duration_ms": 6350,
+  "input": {
+    "case_file": "synthetic-cases/S04-V02.json",
+    "case_id": "S04-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1961,
+      "output_tokens": 922,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6347
+  },
+  "result": {
+    "case_id": "S04-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-a6f5",
+      "R-0ec4",
+      "R-0b1b"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The mother texted the visit desk at 14:17 that she was still at work and would not get there that day (R-0ec4). The supervisor recorded that she was unable to come, ended the wait and sent the child back with the driver at 2:24 (R-a6f5). The reception log independently shows she had not arrived by 14:11, although the room was available and the child had checked in at 2:08 (R-0b1b). The child's transportation had a problem (R-2e98), but a backup van brought the child within the 20-minute hold period in the visitation plan (R-8b02), and the supervisor noted the ride issue was resolved. The records therefore support the parent's non-attendance, not the child's delay, as the reason the visit did not take place. The Room B booking for \"family T.\" at 4-5 PM (R-7d49) is not shown to relate to this visit and does not materially conflict with the 2-3 PM plan. The October 7 note (R-ee20) concerns an earlier visit. This finding addresses only what happened and why the visit did not proceed; it does not assess parental fault or whether the absence should be treated as excused.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

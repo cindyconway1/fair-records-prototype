@@ -1,0 +1,58 @@
+{
+  "run_id": "eb69e7d6-a755-4237-93a6-32d9769a5ca5",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:48:53.476Z",
+  "finished_at": "2026-12-29T16:49:04.188Z",
+  "total_duration_ms": 10713,
+  "input": {
+    "case_file": "synthetic-cases/S07-V02.json",
+    "case_id": "S07-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2202,
+      "output_tokens": 1530,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 10710
+  },
+  "result": {
+    "case_id": "S07-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8579",
+      "R-bc0d",
+      "R-53bf",
+      "R-18a6"
+    ],
+    "reasoning": "The agreed pickup was the apartment's east entrance at 12:40 PM (R-8579). The ride provider's log places the driver at the west entrance at 12:49 PM (R-53bf), so the failure to locate the passenger there does not show that the father was absent from the agreed location. The father reported waiting at the east entrance at 12:35 PM (R-bc0d), and the caseworker's 12:53 PM note places the caseworker with him there (R-18a6). No record shows him at the east entrance at exactly 12:49, and the 12:35 text is his own report. Taken together, however, the records indicate he was at the agreed location around the pickup time and that the driver went to a different entrance. The statement's account of him being absent from the agreed pickup location is therefore inaccurate. These records are compatible with one another: the father could be at the east entrance while the driver was at the west entrance. This conclusion does not assign responsibility for the missed pickup or visit.",
+    "unresolved_questions": [
+      "Do GPS data, driver notes or other ride-provider records show that the driver also went to the east entrance, and if so, at what time and was the father there?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

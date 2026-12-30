@@ -1,0 +1,52 @@
+{
+  "run_id": "c99887c6-ed03-449a-9108-c0bfac6d06b2",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:31:45.596Z",
+  "finished_at": "2026-12-29T15:31:51.432Z",
+  "total_duration_ms": 5836,
+  "input": {
+    "case_file": "synthetic-cases/S01-V03.json",
+    "case_id": "S01-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2401,
+      "output_tokens": 848,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5832
+  },
+  "result": {
+    "case_id": "S01-V03",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-cd05",
+      "R-6dd6",
+      "R-87bb"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-cd05) sets Thursday visits at 3 PM and requires confirmation by text or phone to the visit desk by 3 PM Wednesday. For the Thursday, September 17 visit, the deadline was 3 PM on Wednesday, September 16. The visit desk note (R-6dd6) records that the first confirmation was received at 5:23 PM, and the parent's text to the visit desk at 17:23 on September 16 (R-87bb) acknowledges the 3 PM requirement and says they can still make the visit. The confirmation therefore came 2 hours and 23 minutes after the deadline, and no supplied record shows an earlier one. This finding concerns only the timing of the confirmation, not the reason for the delay, parental fault or what should follow from it.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

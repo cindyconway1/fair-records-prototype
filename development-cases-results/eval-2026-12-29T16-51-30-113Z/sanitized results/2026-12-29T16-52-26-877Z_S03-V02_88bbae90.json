@@ -1,0 +1,53 @@
+{
+  "run_id": "88bbae90-922e-468f-940f-a1c05af3ed8e",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:52:26.877Z",
+  "finished_at": "2026-12-29T16:52:33.325Z",
+  "total_duration_ms": 6448,
+  "input": {
+    "case_file": "synthetic-cases/S03-V02.json",
+    "case_id": "S03-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2303,
+      "output_tokens": 948,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6445
+  },
+  "result": {
+    "case_id": "S03-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-8ae1",
+      "R-b446",
+      "R-6e6b",
+      "R-6575"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-8ae1) sets Monday visits at 10 AM, with a wait of up to 15 minutes if the parent has not contacted the visit desk to report a delay. On Monday, October 12, that limit was 10:15. The 10:17 reception entry (R-b446) records that the parent had not arrived and that a check with the visit desk showed nothing received. The reception log (R-6e6b) shows the parent signed in at 10:22, 7 minutes past the limit. The supervisor's note (R-6575) records the parent saying they had not called or texted because their phone was in their bag, which is consistent with the desk check. Together these support both parts of the statement. The 4-5 PM room booking for \"family T.\" (R-88bd) is not clearly tied to this visit and does not establish a conflicting visit time. The reason given for the delay does not change whether the limit was exceeded or staff were notified, and this finding does not assign fault.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

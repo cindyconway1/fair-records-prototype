@@ -1,0 +1,60 @@
+{
+  "run_id": "70b5deed-4e0f-4ffb-b349-2d8c6d7fd1b9",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:54:04.242Z",
+  "finished_at": "2026-12-29T16:54:11.796Z",
+  "total_duration_ms": 7554,
+  "input": {
+    "case_file": "synthetic-cases/S08-V03.json",
+    "case_id": "S08-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2331,
+      "output_tokens": 1149,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7552
+  },
+  "result": {
+    "case_id": "S08-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-3378",
+      "R-d876",
+      "R-012b",
+      "R-f961",
+      "R-6962"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The agreement (R-6962) sets a cancellation review period of Sep 1 to Nov 29, 2026, which is 90 days. The register (R-f961) marks cancellations on Sep 8, Oct 6 and Nov 3 only, with all other visits completed, so three cancellations within the period are supported. The parent's own messages show that the parent cancelled on Sep 8 (R-3378) and Oct 6 (R-d876). Who cancelled on Nov 3 is not established. The desk entry (R-012b) records \"Cancelled, PS\" and says the initials may mean parent scheduling or provider staffing. The register does not say who cancelled and notes that the Nov 3 call notes were not copied into the new system. This ambiguity does not show that the provider cancelled, and it is not a conflict between records. It does prevent confirming that the parent cancelled all three visits.",
+    "unresolved_questions": [
+      "Who initiated the Nov 3 cancellation: the parent or the provider?",
+      "Can the Nov 3 call notes be retrieved from the old system, or can another contemporaneous record or staff member clarify what \"PS\" meant in that entry?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

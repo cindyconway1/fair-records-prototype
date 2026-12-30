@@ -1,0 +1,62 @@
+{
+  "run_id": "2878af34-cd22-487c-904c-824e64698f5e",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:55:26.897Z",
+  "finished_at": "2026-12-29T16:55:38.362Z",
+  "total_duration_ms": 11466,
+  "input": {
+    "case_file": "synthetic-cases/S02-V03.json",
+    "case_id": "S02-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1989,
+      "output_tokens": 1673,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 11463
+  },
+  "result": {
+    "case_id": "S02-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-9447",
+      "R-84ff",
+      "R-7308"
+    ],
+    "contradicting_record_ids": [
+      "R-67cc"
+    ],
+    "reasoning": "The absence is adequately supported: the schedule (R-9447) sets a visit for 9/29 from 4 to 5 PM, and the 4:20 PM attendance log (R-84ff) records that the parent was not there, the child had arrived, and the visit was cancelled at a supervisor's direction. The claim that the parent gave no notice is not established. R-7308 reports no messages on the main line, but the schedule directs changes to the visit desk by call or text, and the records do not show that the main line is that channel. A desk backup cell was checked out at about 1 PM for home visits, with no return recorded (R-7a5a). The records do not say whether that phone receives visit desk calls or texts, or whether anyone checked it for messages. The caseworker reports that the parent says she let the agency know before 4 (R-67cc). This is a relayed, uncorroborated account that gives no method, recipient or exact time, so it does not establish that notice was given. It is not necessarily inconsistent with R-7308, since notice could have gone through another channel. The 9/28 text, \"I'll be there\" (R-1e5d), shows a prior confirmation to the visit desk but does not show whether notice was given on 9/29. The mileage log (R-52c5) and documentation reminder (R-7bcf) do not bear on the statement. As drafted, the statement combines a supported absence with an unverified lack of notice. Wording limited to what is documented would be: \"The parent was not present for the scheduled 9/29 visit, per the 4:20 PM attendance log. The parent reportedly states she notified the agency before 4 PM; this has not been verified.\"",
+    "unresolved_questions": [
+      "What do the 9/29 call, text and voicemail logs for the visit desk show before 4 PM?",
+      "Does the desk backup cell receive visit desk calls or texts, and does it, or J. Ortiz, have any message from the parent on 9/29?",
+      "How, when and whom does the parent say she notified, and can she provide a phone log or message showing it?",
+      "What information led the supervisor to direct the cancellation, and had the supervisor or any other staff member heard from the parent?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

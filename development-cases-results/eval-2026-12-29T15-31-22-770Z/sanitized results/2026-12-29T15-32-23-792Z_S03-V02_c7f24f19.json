@@ -1,0 +1,53 @@
+{
+  "run_id": "c7f24f19-e7c1-4aa2-b5a9-da8490956f80",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:32:23.792Z",
+  "finished_at": "2026-12-29T15:32:30.446Z",
+  "total_duration_ms": 6654,
+  "input": {
+    "case_file": "synthetic-cases/S03-V02.json",
+    "case_id": "S03-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2303,
+      "output_tokens": 1003,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6651
+  },
+  "result": {
+    "case_id": "S03-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-8ae1",
+      "R-b446",
+      "R-6e6b",
+      "R-6575"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-8ae1) sets Monday visits at 10:00 AM, with a wait of up to 15 minutes if the parent has not contacted the visit desk to report a delay. October 12, 2026 is a Monday, so the limit was 10:15. At 10:17 reception recorded that the parent had not arrived and that the visit desk had received nothing (R-b446). The parent signed in at 10:22, 22 minutes after the scheduled start (R-6e6b). The supervisor's note records the parent saying they had not called or texted because their phone was in their bag (R-6575), which is consistent with the reception check. Both parts of the statement, exceeding the limit and not notifying staff, are therefore supported. The 4-5 PM room booking for \"family T.\" (R-88bd) does not show that this visit was moved or that notice was given, and is not treated as a material conflict. The parent's traffic explanation does not change the timing or notification facts, and no finding of fault is made.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

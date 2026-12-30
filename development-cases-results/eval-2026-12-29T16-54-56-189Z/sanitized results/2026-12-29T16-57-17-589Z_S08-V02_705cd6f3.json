@@ -1,0 +1,53 @@
+{
+  "run_id": "705cd6f3-5543-488a-9e2a-acf15f34e532",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:57:17.589Z",
+  "finished_at": "2026-12-29T16:57:25.238Z",
+  "total_duration_ms": 7649,
+  "input": {
+    "case_file": "synthetic-cases/S08-V02.json",
+    "case_id": "S08-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2022,
+      "output_tokens": 1098,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 7646
+  },
+  "result": {
+    "case_id": "S08-V02",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-5c74",
+      "R-e1d6",
+      "R-5633",
+      "R-81a7"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "Three parent-initiated cancellations are documented: September 8 by text, citing added training (R-5c74); October 6 by email asking to cancel that day's visit (R-e1d6); and November 3 by phone, citing a work shift conflict (R-5633, reading \"Pt\" as the parent). The scheduler's review of September 1 to November 29 lists the same three dates as the only cancellations, with all other visits completed (R-81a7). Its \"Ocotber 6\" is an evident typo for October 6. The register does not say who cancelled, so attribution to the parent rests on the three contemporaneous records. The period matches the review window in the visit agreement (R-7645) and spans 90 days counting both end dates. The October 27 late-arrival message (R-0037) is not a cancellation. R-329f and R-4880 name family T and family K and do not bear on the count; check whether either belongs to a different family's file. This finding concerns only the number of cancellations and who requested them, not whether they were justified or excused.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,58 @@
+{
+  "run_id": "899fb779-d951-43cd-92aa-c31352da9e30",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:52:33.326Z",
+  "finished_at": "2026-12-29T16:52:43.107Z",
+  "total_duration_ms": 9781,
+  "input": {
+    "case_file": "synthetic-cases/S03-V03.json",
+    "case_id": "S03-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2299,
+      "output_tokens": 1421,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 9778
+  },
+  "result": {
+    "case_id": "S03-V03",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-119e",
+      "R-e342"
+    ],
+    "contradicting_record_ids": [
+      "R-119e",
+      "R-8594",
+      "R-4998"
+    ],
+    "reasoning": "The statement has two parts, and only the first is supported. Lateness: the agreement sets a 10 AM Monday start and a 15-minute threshold (R-119e), and the parent signed in at 10:22 on Monday, October 12 (R-e342), 22 minutes after the start. Notification: the parent texted the visit desk at 9:53, before the start time, saying the bus had stalled and they were running late (R-8594). The desk's 10:24 reply acknowledges seeing a text (R-4998). The agreement provides for calling or texting the visit desk (R-119e), so the assertion that the parent did not notify staff is inaccurate. That the desk appears to have seen the message only later does not change when it was sent. The scheduling log's 4-5 PM room booking (R-d080) gives no visit date and is not necessarily incompatible with the 10 AM start. The sign-in, messages and supervisor note all concern a morning visit on October 12.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

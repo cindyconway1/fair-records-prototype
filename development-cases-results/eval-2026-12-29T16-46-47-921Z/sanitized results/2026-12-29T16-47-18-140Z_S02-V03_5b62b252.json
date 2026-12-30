@@ -1,0 +1,62 @@
+{
+  "run_id": "5b62b252-e127-420e-85cd-c867e83ddfda",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:47:18.140Z",
+  "finished_at": "2026-12-29T16:47:28.838Z",
+  "total_duration_ms": 10699,
+  "input": {
+    "case_file": "synthetic-cases/S02-V03.json",
+    "case_id": "S02-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2381,
+      "output_tokens": 1565,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 10696
+  },
+  "result": {
+    "case_id": "S02-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-9447",
+      "R-84ff",
+      "R-7308"
+    ],
+    "contradicting_record_ids": [
+      "R-9447",
+      "R-67cc"
+    ],
+    "reasoning": "The statement has two parts. Absence: the schedule (R-9447) set the visit for 4–5 PM on 9/29, and the 4:20 PM attendance log (R-84ff) records that the parent was not there, the child had arrived, and the visit was cancelled at a supervisor's direction. This supports that the parent missed the visit. Notification: this part is not established either way. The caseworker reports the parent saying she \"let us know before 4\" (R-67cc). This is evidence against the claim, but it is a secondhand account of the parent's own statement, gives no method or recipient, and is not confirmed by any supplied message. The receptionist's note of no messages on the main line (R-7308) gives limited support, but the schedule directs changes to the visit desk by call or text (R-9447), and the records do not show that the main line is that channel. The two accounts are therefore not necessarily incompatible. The 9/28 \"I'll be there\" text (R-1e5d) predates the visit and does not show whether notice was given on 9/29. A desk backup cell was signed out from 1 PM with no return recorded (R-7a5a), but nothing shows whether it receives visit desk calls or texts. The lack of a documented message does not prove that none was sent.",
+    "unresolved_questions": [
+      "Do the visit desk's call and text logs for 9/29 show any contact from the parent before 4 PM, or later that day?",
+      "What number or device receives visit desk calls and texts, and is it the desk backup cell signed out to J. Ortiz? If so, were its messages and call history checked?",
+      "How, when and to whom does the parent say she notified the agency, and do her phone records or any staff member's records confirm it?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

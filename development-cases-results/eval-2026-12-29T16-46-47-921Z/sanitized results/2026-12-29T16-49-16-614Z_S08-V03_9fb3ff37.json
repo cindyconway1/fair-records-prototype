@@ -1,0 +1,60 @@
+{
+  "run_id": "9fb3ff37-29fc-4757-addc-8e93b07c9185",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:49:16.614Z",
+  "finished_at": "2026-12-29T16:49:25.189Z",
+  "total_duration_ms": 8575,
+  "input": {
+    "case_file": "synthetic-cases/S08-V03.json",
+    "case_id": "S08-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2331,
+      "output_tokens": 1287,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8573
+  },
+  "result": {
+    "case_id": "S08-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-3378",
+      "R-d876",
+      "R-012b",
+      "R-f961",
+      "R-6962"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The agreement sets a cancellation-history review period of Sep 1 to Nov 29, 2026, which is 90 days counting both ends (R-6962). The register marks exactly three visits cancelled, on Sep 8, Oct 6 and Nov 3, and records all other visits as completed (R-f961). The parent's own messages show that the parent cancelled on Sep 8 (R-3378) and Oct 6 (R-d876). The desk entry confirms a Nov 3 cancellation but records only \"PS,\" which may mean parent scheduling or provider staffing (R-012b). The Nov 3 call notes were not copied into the new system (R-f961). Three cancellations are therefore documented, but the records do not establish that the parent made the third. They also do not show that the provider made it, so the statement is neither established nor disproved. The Nov 29 room booking and the pharmacy voicemail do not bear on who cancelled.",
+    "unresolved_questions": [
+      "Who cancelled the Nov 3 visit? The original call notes, phone or message logs, or provider staffing records for that date could answer this.",
+      "What did \"PS\" mean as used in the Nov 3 desk entry: parent scheduling or provider staffing?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

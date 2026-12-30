@@ -1,0 +1,54 @@
+{
+  "run_id": "970c96d3-ccb9-4c28-ae80-1fa6b4bf6416",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:55:56.080Z",
+  "finished_at": "2026-12-29T16:56:04.085Z",
+  "total_duration_ms": 8006,
+  "input": {
+    "case_file": "synthetic-cases/S03-V03.json",
+    "case_id": "S03-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1907,
+      "output_tokens": 1117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 8003
+  },
+  "result": {
+    "case_id": "S03-V03",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8594",
+      "R-4998",
+      "R-119e"
+    ],
+    "reasoning": "The statement is inaccurate because the parent did notify staff. The parent texted the visit desk at 09:53 on 12 October, before the 10:00 start, saying the bus had stalled and they were running late (R-8594). The visit desk's 10:24 reply, \"Saw your text now,\" confirms the text was received, although it appears to have been seen only then (R-4998). The agreement accepts a call or text to the visit desk as notice (R-119e). The lateness itself is supported: sign-in at 10:22 was 22 minutes after the agreed start and beyond the 15-minute mark (R-e342, R-119e). As written, the agreement lets staff cancel after 15 minutes only if the parent has not called or texted. The visit went ahead from 10:29 to 11:00 (R-0ecc). A scheduling entry books Room B for a family T. visit from 4 to 5 PM that day (R-d080), which differs from the 10 AM start. The records do not explain whether it concerns this visit, but it does not affect the notification finding, and the agreement, sign-in, text and supervisor note are consistent with a morning visit. A more accurate wording would be: \"The parent texted the visit desk at 09:53 to say they were running late and signed in at 10:22, 22 minutes after the scheduled 10:00 start.\"",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,58 @@
+{
+  "run_id": "9e99c458-93f8-449e-82bc-1d23a1ddf324",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:47:49.369Z",
+  "finished_at": "2026-12-29T16:48:00.531Z",
+  "total_duration_ms": 11162,
+  "input": {
+    "case_file": "synthetic-cases/S03-V03.json",
+    "case_id": "S03-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2299,
+      "output_tokens": 1507,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 11159
+  },
+  "result": {
+    "case_id": "S03-V03",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-119e",
+      "R-e342"
+    ],
+    "contradicting_record_ids": [
+      "R-119e",
+      "R-8594",
+      "R-4998"
+    ],
+    "reasoning": "The statement is only partly borne out. The agreement (R-119e) sets a Monday 10:00 start and allows cancellation after 15 minutes if the parent has not called or texted the visit desk about being late. Reception records sign-in at 10:22 on Monday, October 12 (R-e342), 22 minutes after the start and past the 15-minute mark. However, the claim that this happened without notifying staff is inaccurate. The parent texted the visit desk at 09:53, before the scheduled start, saying the bus had stalled and they were running late (R-8594). The desk's 10:24 reply acknowledges the text (R-4998). The reply suggests the desk may not have seen it until then, but the agreement's condition refers to the parent calling or texting, not to when staff read the message. The statement as a whole is therefore contradicted. A scheduling log books Room B for a family T. visit from 4 to 5 PM (R-d080), which does not match the 10:00 time in the agreement. The log does not give enough context to show whether it is an error, a separate booking or a schedule change. The text, sign-in and 10:29 visit start are consistent with a morning visit. The discrepancy does not change the overall conclusion, because the parent did send notice under either time.",
+    "unresolved_questions": [],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "mixed_evidence"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

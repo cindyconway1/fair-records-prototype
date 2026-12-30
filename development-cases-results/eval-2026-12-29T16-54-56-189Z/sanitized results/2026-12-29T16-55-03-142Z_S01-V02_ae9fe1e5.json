@@ -1,0 +1,61 @@
+{
+  "run_id": "ae9fe1e5-9c96-4fca-9071-a10b2ae7b528",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:55:03.142Z",
+  "finished_at": "2026-12-29T16:55:15.046Z",
+  "total_duration_ms": 11904,
+  "input": {
+    "case_file": "synthetic-cases/S01-V02.json",
+    "case_id": "S01-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2029,
+      "output_tokens": 1803,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 11902
+  },
+  "result": {
+    "case_id": "S01-V02",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-b320"
+    ],
+    "contradicting_record_ids": [
+      "R-8c02"
+    ],
+    "reasoning": "The agreement (R-b0ef) requires confirmation by 3 PM Wednesday \"through visit desk, phone or text.\" For the Thursday 9/17 visit, that deadline was 3 PM on 9/16. The record IDs listed as supporting and contradicting give only limited evidence each way; neither is decisive.\n\nFor the statement: a 3:20 PM scheduling entry shows no confirmation visible in the scheduling system (R-b320). This does not show that no confirmation was made by phone, text or another route.\n\nAgainst the statement: at 2:51 PM, before the deadline, the parent texted the caseworker, \"I'm coming,\" and asked that the desk be told (R-8c02). The agreement does not say whether a text to the caseworker counts. The caseworker reports not seeing the message until later (R-dfcf), and the records do not show whether it had to be received or read by the deadline.\n\nPhone evidence: the parent reports trying to call the desk twice (R-8c02). The call log (R-721b) shows answered desk calls at 1:58, 2:22 and 3:00 PM, an unclear 2:31 entry and a missed call at 3:03 PM. It does not identify callers or call content, so none of these can be attributed to the parent or treated as a confirmation. The 3:00 call may also raise a timing question about whether it met the \"by 3 PM\" deadline.\n\nThese records are not necessarily inconsistent with one another. The uncertainty comes from missing call details and the unclear application of the confirmation rule.\n\nThe room booking for \"family T.\" (R-abec) is not clearly linked to this parent and does not show that a confirmation was received. The prior-week attendance note (R-db5b) and visit-note reminder (R-57a4) do not bear on this confirmation.",
+    "unresolved_questions": [
+      "Does a text to the caseworker satisfy the agreement's text confirmation method, or must it go to the visit desk?",
+      "If a caseworker text is acceptable, is it enough that it was sent before the deadline, or must it have been read or relayed by then?",
+      "Did any of the desk calls, including the unclear 2:31 PM entry, come from the parent's number?",
+      "If the parent reached the desk, what was said, and did staff record it elsewhere (for example, desk notes or voicemail)?",
+      "Did the desk receive a text or in-person confirmation before 3 PM that was not entered in the scheduling system?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

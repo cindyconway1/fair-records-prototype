@@ -1,0 +1,52 @@
+{
+  "run_id": "3ff4624a-a071-4fd9-a87f-3641d286c4f7",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:51:48.682Z",
+  "finished_at": "2026-12-29T16:51:53.820Z",
+  "total_duration_ms": 5138,
+  "input": {
+    "case_file": "synthetic-cases/S01-V03.json",
+    "case_id": "S01-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2401,
+      "output_tokens": 751,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 5135
+  },
+  "result": {
+    "case_id": "S01-V03",
+    "claim_status": "supported",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-cd05",
+      "R-6dd6",
+      "R-87bb"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "The visit agreement (R-cd05) requires confirmation with the visit desk, by text or phone, by 3 PM Wednesday for a Thursday visit. For the Thursday, September 17 visit, the deadline was 3 PM on Wednesday, September 16. The visit desk recorded the first confirmation at 5:23 PM that day (R-6dd6), 2 hours 23 minutes after the deadline. The parent's 5:23 PM text to the visit desk (R-87bb) matches that time and acknowledges the 3 PM requirement. No supplied record indicates an earlier confirmation or a changed deadline. This finding addresses only the timing of confirmation, not the reason for the delay, responsibility, or what should follow from it.",
+    "unresolved_questions": [],
+    "review_rules_triggered": false
+  },
+  "human_review_triggers": [],
+  "human_action_required": false,
+  "rejected_assessment": null,
+  "error": null
+}

@@ -1,0 +1,58 @@
+{
+  "run_id": "b840e3f1-4f0e-47bb-aff1-345400ad175d",
+  "status": "succeeded",
+  "started_at": "2026-12-29T15:27:37.276Z",
+  "finished_at": "2026-12-29T15:27:49.356Z",
+  "total_duration_ms": 12079,
+  "input": {
+    "case_file": "synthetic-cases/S07-V02.json",
+    "case_id": "S07-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1810,
+      "output_tokens": 1671,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 12077
+  },
+  "result": {
+    "case_id": "S07-V02",
+    "claim_status": "contradicted",
+    "material_conflict": false,
+    "supporting_record_ids": [],
+    "contradicting_record_ids": [
+      "R-8579",
+      "R-bc0d",
+      "R-53bf",
+      "R-18a6"
+    ],
+    "reasoning": "The agreed pickup was the apartment's east entrance at 12:40 PM on Nov 4 (R-8579), but the dispatch log places the driver at the west entrance, in an entry timed 12:49 PM (R-53bf). The driver's failure to locate a passenger there does not show that the father was absent from the east entrance. The father reported waiting at the east entrance at 12:35 (R-bc0d), and the caseworker's 12:53 note places him there with the caseworker (R-18a6). No supplied record shows the driver reaching the east entrance. Taken together, the records show the draft statement is inaccurate as written. These records are consistent with one another: the discrepancy is between the agreed entrance and where the driver stopped. One limit is that no record directly observes the father's location at 12:49. The 12:35 message is his own report, and the 12:53 observation is after the logged stop. R-264d concerns the missed appointment, not where he was at pickup, and R-2b85 concerns a different date and matter. This conclusion does not assign responsibility for the missed pickup. Suggested wording: \"The ride provider logged that the driver stopped at the west entrance and did not locate the passenger; the agreed pickup location was the east entrance.\"",
+    "unresolved_questions": [
+      "Did the driver also go to the east entrance at any time, for example as shown by GPS data or a driver statement? If so, when, and was the father there?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "contradicted",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

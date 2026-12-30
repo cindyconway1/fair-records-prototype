@@ -1,0 +1,62 @@
+{
+  "run_id": "dda2fe00-fb63-4407-8074-a5f9db7ae6d0",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:51:37.348Z",
+  "finished_at": "2026-12-29T16:51:48.681Z",
+  "total_duration_ms": 11333,
+  "input": {
+    "case_file": "synthetic-cases/S01-V02.json",
+    "case_id": "S01-V02"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v2",
+    "prompt_sha256": "dd79ccb34e2cee31f22ee5408c48e40866054a580dfa6032dc62a9c6d68310a5",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 2421,
+      "output_tokens": 1651,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 11331
+  },
+  "result": {
+    "case_id": "S01-V02",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-b320",
+      "R-b0ef"
+    ],
+    "contradicting_record_ids": [
+      "R-8c02",
+      "R-b0ef"
+    ],
+    "reasoning": "The visit agreement (R-b0ef) requires confirmation by 3 PM Wednesday through the \"visit desk, phone or text.\" For the Thursday 9/17 visit, the deadline was 3 PM on 9/16. At 2:51 PM, before the deadline, the parent texted the caseworker, \"I'm coming,\" and asked that the desk be told (R-8c02). This is evidence of a timely confirmation, but the agreement does not say whether a text to the caseworker counts or whether it must reach the desk. The caseworker reports not seeing the message until the following day (R-dfcf).\n\nThe 3:20 PM scheduling entry showing no visible confirmation (R-b320) gives limited support to the statement. It does not establish that no confirmation was made by phone, text or another route.\n\nThe call log (R-721b) shows answered desk calls at 1:58 PM, 2:22 PM and 3:00 PM, an entry at 2:31 PM with no readable status, and a missed call at 3:03 PM. It gives no caller identity or call content, so none of these calls can be attributed to the parent or treated as a confirmation. The parent's statement about calling twice does not say the calls went unanswered, so it is not incompatible with the log. The records therefore leave a gap and an ambiguity about the agreement's terms rather than a direct factual conflict.",
+    "unresolved_questions": [
+      "Does a text to the caseworker satisfy the agreement's confirmation requirement, or must the confirmation reach the visit desk by the deadline?",
+      "Were any of the desk-line calls on 9/16 from the parent's number, and if so, at what times?",
+      "If the parent reached desk staff by 3 PM, did the parent confirm attendance, and did staff record it anywhere outside the scheduling system?",
+      "What does the \"--\" status for the 2:31 PM call mean, and was that call from the parent?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}

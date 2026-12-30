@@ -1,0 +1,59 @@
+{
+  "run_id": "6ca068ac-bea4-4a43-b43d-5931a64ee8cc",
+  "status": "succeeded",
+  "started_at": "2026-12-29T16:57:25.239Z",
+  "finished_at": "2026-12-29T16:57:32.029Z",
+  "total_duration_ms": 6789,
+  "input": {
+    "case_file": "synthetic-cases/S08-V03.json",
+    "case_id": "S08-V03"
+  },
+  "settings": {
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "thinking": "not set (model default: adaptive)",
+    "max_tokens": 16000,
+    "prompt_version": "v1",
+    "prompt_sha256": "d43bc27998bec51988f04435d6a3b68e7db368c6e6ba4aa313e3edb65d372a3c",
+    "schema_version": "v1",
+    "fallbacks": "disabled",
+    "sdk_max_retries": 0,
+    "sdk_version": "1.25.0"
+  },
+  "api": {
+    "model_responded": "claude-sonnet-5-6",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 1939,
+      "output_tokens": 979,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "duration_ms": 6787
+  },
+  "result": {
+    "case_id": "S08-V03",
+    "claim_status": "inconclusive",
+    "material_conflict": false,
+    "supporting_record_ids": [
+      "R-3378",
+      "R-d876",
+      "R-f961"
+    ],
+    "contradicting_record_ids": [],
+    "reasoning": "Two parent cancellations are directly documented: September 8 (R-3378, \"please cancel today\") and October 6 (R-d876, \"I have to cancel today's visit\"). The register (R-f961) shows that only three visits were marked cancelled (September 8, October 6 and November 3) and that all others were completed. All three dates fall within the September 1 to November 29 review period (R-6962). R-f961 supports the total and timing of cancellations, but not who cancelled on November 3. The only desk entry for that date reads \"Cancelled, PS\" and states that the initials may mean parent scheduling or provider staffing (R-012b). The November 3 call notes were not copied into the new system (R-f961). The missing notes do not show that the parent did not cancel, but the available records also do not establish that the parent did. The statement that the parent cancelled three visits therefore cannot be confirmed or ruled out. The records do support that three visits were marked cancelled in the period, at least two of them by the parent.",
+    "unresolved_questions": [
+      "Who initiated the November 3 cancellation: the parent or the provider?",
+      "Can the November 3 call notes be retrieved from the old system, or does another contemporaneous record (such as a message, phone log or staffing roster) show the reason?",
+      "What did \"PS\" mean in the retired reason codes or in the usage of the staff member who made the entry?"
+    ],
+    "review_rules_triggered": true
+  },
+  "human_review_triggers": [
+    "inconclusive",
+    "unresolved_questions"
+  ],
+  "human_action_required": true,
+  "rejected_assessment": null,
+  "error": null
+}
