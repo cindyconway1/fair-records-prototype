@@ -60,14 +60,6 @@ async function showRecord(recordId: string) {
     </section>
 
     <div class="columns">
-      <RecordList
-        v-model:filter="recordFilter"
-        :records="records"
-        :supporting-ids="saved?.result.supporting_record_ids ?? []"
-        :contradicting-ids="saved?.result.contradicting_record_ids ?? []"
-        :highlighted-id="highlightedId"
-      />
-
       <section class="assessment" aria-labelledby="assessment-title">
         <h2 id="assessment-title" class="section-title">Why the AI reached this conclusion</h2>
         <!-- Keyed by case only, so expanded reasoning stays open while comparing runs. -->
@@ -79,6 +71,14 @@ async function showRecord(recordId: string) {
           </button>
         </div>
       </section>
+
+      <RecordList
+        v-model:filter="recordFilter"
+        :records="records"
+        :supporting-ids="saved?.result.supporting_record_ids ?? []"
+        :contradicting-ids="saved?.result.contradicting_record_ids ?? []"
+        :highlighted-id="highlightedId"
+      />
     </div>
   </main>
 
@@ -127,9 +127,9 @@ main {
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: start;
-  gap: 24px 40px;
+  gap: 32px 56px;
 }
 
 /* Stays in view while the records scroll, so a citation and its record can be read together. */

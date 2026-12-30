@@ -5,7 +5,7 @@ const record = (record_id: string, datetime: string) => ({ record_id, datetime, 
 
 describe("formatRecordTime", () => {
   it("shows the time as written", () => {
-    expect(formatRecordTime("2026-10-12T10:24:00")).toMatch(/^10\/12\/2026, 10:24\sAM$/);
+    expect(formatRecordTime("2026-10-12T10:24:00")).toMatch(/^Oct 12, 10:24\sAM$/);
   });
   it("says when a record has no date", () => {
     expect(formatRecordTime("")).toBe("Date not recorded");

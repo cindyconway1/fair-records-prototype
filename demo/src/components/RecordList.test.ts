@@ -20,30 +20,32 @@ it.each<[RecordFilter, string[]]>([
   ["background", ["R-4d"]],
   ["all", ["R-1a", "R-2b", "R-3c", "R-4d"]],
 ])("filters by %s", (filter, expected) => {
-  const wrapper = render(filter);
-  expect(shown(wrapper)).toEqual(expected);
-  expect(wrapper.get("h2").text()).toContain(`${expected.length} of 4`);
+  expect(shown(render(filter))).toEqual(expected);
 });
 
+const button = (wrapper: Wrapper, label: string) =>
+  wrapper.findAll("[aria-pressed]").find((b) => b.text().startsWith(label))!;
+
 it("shows how many records are in each group", () => {
-  expect(render("cited").findAll("option").map((o) => o.text())).toEqual([
-    "All cited (3)",
+  expect(render("cited").findAll("[aria-pressed]").map((b) => b.text())).toEqual([
+    "Cited (3)",
     "Supports (2)",
     "Contradicts (2)",
     "Background (1)",
-    "All records (4)",
+    "All (4)",
   ]);
 });
 
 it("reports the chosen filter", async () => {
   const wrapper = render("cited");
-  await wrapper.get("select").setValue("background");
+  expect(button(wrapper, "Cited").attributes("aria-pressed")).toBe("true");
+  await button(wrapper, "Background").trigger("click");
   expect(wrapper.emitted("update:filter")).toEqual([["background"]]);
 });
 
 it("disables an empty group, and shows every record if it was selected", () => {
   const wrapper = render("supports", [], ["R-3c"]);
-  expect(wrapper.get("option[value=supports]").attributes("disabled")).toBeDefined();
-  expect(wrapper.get("select").element.value).toBe("all");
+  expect(button(wrapper, "Supports").attributes("disabled")).toBeDefined();
+  expect(button(wrapper, "All").attributes("aria-pressed")).toBe("true");
   expect(shown(wrapper)).toHaveLength(4);
 });

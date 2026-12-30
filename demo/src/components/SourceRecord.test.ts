@@ -18,10 +18,11 @@ const render = (citedAs: CitationSide[] = [], highlighted = false, datetime = "2
     },
   });
 
-it("shows the message, then its type and source, then its ID and time", () => {
-  const lines = render().findAll("p").map((p) => p.text());
-  expect(lines.slice(0, 2)).toEqual(["Bus stalled.", "Text message · Parent to visit desk"]);
-  expect(lines[2]).toMatch(/^R-8594 ·\s10\/12\/2026, 9:53\sAM$/);
+it("shows the record's type, time, message, source and ID", () => {
+  const wrapper = render();
+  expect(wrapper.get("h3").text()).toBe("Text message");
+  expect(wrapper.get("time").text()).toMatch(/^Oct 12, 9:53\sAM$/);
+  expect(wrapper.findAll("p").map((p) => p.text())).toEqual(["“Bus stalled.”", "Parent to visit desk · R-8594"]);
 });
 
 it("says which side cites the record", () => {
