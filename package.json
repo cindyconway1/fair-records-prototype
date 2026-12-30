@@ -11,7 +11,7 @@
     "review": "tsx src/cli.ts",
     "evaluate": "tsx src/eval/cli.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --dir test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
