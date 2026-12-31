@@ -94,7 +94,8 @@ I reviewed all 28 distinct citation differences across the three v2 runs. Of the
 | --- | --- | --- |
 | Agreements, rules and review periods | 14 | Many were missing from my keys under the new citation rules. |
 | Unclear identity | 5 | The model attributed evidence to the wrong subject in S03-V04. |
-| Partial, indirect or ambiguous evidence | 9 | Some were missing from my keys. Others need stricter guidance. |
+| Evidence for part of a statement | 5 | Likely missing from my keys. v2 asks for evidence for every part of the statement. |
+| Indirect or ambiguous evidence | 4 | The prompt needs stricter guidance on what counts as directly helpful. |
 
 I then checked the answer keys of the held-out records for the same gaps.
 
